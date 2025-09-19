@@ -3,6 +3,9 @@
 .project
 .classpath
 
+#Intellij
+.idea
+
 #Maven
 target
 
