@@ -66,9 +66,9 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * Getter that gives you the [the what you may ask, idk atm] Version
+     * Getter that gives you the HTTP's Version  god knows
      *
-     * @return
+     * @return HTTP version 
      */
     public String getVersion() {
         return this.version;
@@ -76,8 +76,9 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * setter that sets or HTTP's version
      *
-     * @param version
+     * @param version the version currently on use
      */
     public void setVersion(String version) {
         this.version = version;
@@ -85,8 +86,9 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Getter that provides you with the HTTP's response contents
      *
-     * @return
+     * @return the content or the response
      */
     public String getContent() {
         return this.content;
@@ -94,8 +96,10 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Setter that sets the contents or the HTTP response
+     * This getter also add automatically the content's size header so you don't have to add it manually
      *
-     * @param content
+     * @param content the contens you want to send as an HTTP Response
      */
     public void setContent(String content) {
         this.content = content;
@@ -105,8 +109,9 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Getter that gives you all the HTTP response parameters
      *
-     * @return
+     * @return A Map with all the URL's parameters
      */
     public Map<String, String> getParameters() {
         return this.parameters;
@@ -114,9 +119,10 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Adds a new parameter to the current map of parameteters
      *
-     * @param name
-     * @param value
+     * @param name name of the parameter (Key)
+     * @param value Value of the corresponding parameter (Value)
      * @return
      */
     public String putParameter(String name, String value) {
@@ -125,9 +131,10 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     *
-     * @param name
-     * @return
+     * Checks wether a chain has a certain parameter checking on the Map of parameters
+     * 
+     * @param name Name (Key) of the parameter you want to look for
+     * @return Returns wether the parameter exists in the Map or not
      */
     public boolean containsParameter(String name) {
         return this.parameters.containsKey(name);
@@ -135,9 +142,10 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Removes a parameter from the Map of parameters
      *
-     * @param name
-     * @return
+     * @param name Name (Key) of the parameter to look for to delete
+     * @return Returns the name of the deleted parameter or null if said parameter never existed
      */
     public String removeParameter(String name) {
         return this.parameters.remove(name);
@@ -145,6 +153,7 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Removes all the parameters from the Map of parameters
      *
      */
     public void clearParameters() {
@@ -153,8 +162,9 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * Lists all the parameters that are in the Map of parameters
      *
-     * @return
+     * @return A list with al the parameters and they corresponding values
      */
     public List<String> listParameters() {
         List<String> toRet = new ArrayList<>(this.parameters.size());
