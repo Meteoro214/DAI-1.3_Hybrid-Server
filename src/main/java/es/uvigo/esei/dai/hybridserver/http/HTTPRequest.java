@@ -17,8 +17,11 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.text.ParseException;
+import java.util.HashMap;
 import java.util.Map;
 
 public class HTTPRequest {
@@ -40,10 +43,9 @@ public class HTTPRequest {
      * @throws HTTPParseException
      */
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
-        // TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
         //Estructura de una HTTP REQUEST
         /*
-            Metodo Objetivo(Una URL, propiamente es la resourceChain)  version\r\n
+            Metodo Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
             RequestHeader: Valor\r\n (tantos como toquen)
             \r\n
             Cuerpo (SOLO EN POST, puede contener los resourceParameters)
@@ -60,6 +62,84 @@ public class HTTPRequest {
             resourcePath = {dir,index.php}
             resourceParameters = param1=value1 y city=Ourense
          */
+
+        contentLength = 0;
+        content = null;
+        resourceParameters = new HashMap<String, String>();
+        headerParameters = new HashMap<String, String>();
+        try(BufferedReader br = new BufferedReader(reader)) {
+            //Parsear la linea de request
+            String requestLine = br.readLine();
+            if(requestLine == null) throw new HTTPParseException();
+            String[] requestParts = requestLine.split(" ");
+            if(requestParts.length != 3) throw new HTTPParseException();
+            //Parsear el metodo
+            switch (requestParts[0]) {
+                case "HEAD" :
+                    this.method = HTTPRequestMethod.HEAD;
+                    break;
+                case "GET" :
+                    this.method = HTTPRequestMethod.GET;
+                    break;
+                case "POST" :
+                    this.method = HTTPRequestMethod.POST;
+                    break;
+                case "PUT" :
+                    this.method = HTTPRequestMethod.PUT;
+                    break;
+                case "DELETE" :
+                    this.method = HTTPRequestMethod.DELETE;
+                    break;
+                case "TRACE" :
+                    this.method = HTTPRequestMethod.TRACE;
+                    break;
+                case "OPTIONS" :
+                    this.method = HTTPRequestMethod.OPTIONS;
+                    break;
+                case "CONNECT" :
+                    this.method = HTTPRequestMethod.CONNECT;
+                    break;
+                default :
+                    throw new HTTPParseException();
+            }
+        //Parsear la resourceChain
+
+
+
+
+
+
+
+        //Parsear la version
+//        if(!requestParts[2].equals(HTTPHeaders.HTTP_1_1.getHeader())) throw new HTTPParseException();
+  //se permiten versiones mas modernas??
+        this.HttpVersion = requestParts[2];
+
+        //Parsear las request headers (si no esta vacio es request, si esta vacio es separador)
+        String headerLine = br.readLine();
+        while(!headerLine.isEmpty()) { //Repite hasta llegar al body
+            String[] headerParts = headerLine.split(": ");
+            if(headerParts.length != 2) throw new HTTPParseException();
+            if (headerParts[0].equals(HTTPHeaders.CONTENT_LENGTH.getHeader())){
+                this.contentLength = Integer.parseInt(headerParts[1]);
+            }else{
+                headerParameters.put(headerParts[0], headerParts[1]);
+            }
+        }
+
+        //Parsear cuerpo si existe
+        if(contentLength != 0 ){
+            StringBuilder sb = new StringBuilder();
+            String read;
+            while ((read = br.readLine()) != null) {
+                sb.append(read);
+            }
+            this.content = sb.toString();
+            if(content.length() != contentLength) throw new HTTPParseException();
+        }
+        } catch (NumberFormatException e) {
+            throw new HTTPParseException();
+        }
     }
 
     /**
