@@ -29,16 +29,16 @@ public class HTTPResponse {
 
 
   /**
-   * TODO Completar
+   *
    *
    */
   public HTTPResponse() {
   }
 
   /**
-   * Implemented.
+   * Getter that provides you with the Response Status given by the server
    *
-   * @return
+   * @return the HTTP Response Status (usually 200 OK)
    */
   public HTTPResponseStatus getStatus() {
     return status;
@@ -46,16 +46,16 @@ public class HTTPResponse {
 
 
   /**
-   * Implemented
+   * Setter that sets the Response Status to the specified status
    *
-   * @param status
+   * @param status The Response Status of the Request
    */
   public void setStatus(HTTPResponseStatus status) {
     this.status = status;
   }
 
   /**
-   * TODO Completar
+   * Getter that gives you the [the what you may ask, idk atm] Version
    *
    * @return
    */
