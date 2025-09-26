@@ -24,70 +24,147 @@ import java.util.List;
 import java.util.Map;
 
 public class HTTPResponse {
+
+  private HTTPResponseStatus status;
+
+
+  /**
+   * TODO Completar
+   *
+   */
   public HTTPResponse() {
-    // TODO Completar
   }
 
+  /**
+   * Implemented.
+   *
+   * @return
+   */
   public HTTPResponseStatus getStatus() {
-    // TODO Completar
-    return null;
+    return status;
   }
 
+
+  /**
+   * Implemented
+   *
+   * @param status
+   */
   public void setStatus(HTTPResponseStatus status) {
-    // TODO Completar
+    this.status = status;
   }
 
+  /**
+   * TODO Completar
+   *
+   * @return
+   */
   public String getVersion() {
-    // TODO Completar
     return null;
   }
 
+  /**
+   * TODO Completar
+   *
+   * @param version
+   */
   public void setVersion(String version) {
-    // TODO Completar
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @return
+   */
   public String getContent() {
-    // TODO Completar
     return null;
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @param content
+   */
   public void setContent(String content) {
-    // TODO Completar
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @return
+   */
   public Map<String, String> getParameters() {
-    // TODO Completar
     return null;
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @param name
+   * @param value
+   * @return
+   */
   public String putParameter(String name, String value) {
-    // TODO Completar
     return null;
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @param name
+   * @return
+   */
   public boolean containsParameter(String name) {
-    // TODO Completar
     return false;
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @param name
+   * @return
+   */
   public String removeParameter(String name) {
-    // TODO Completar
     return null;
   }
 
+
+  /**
+   * TODO Completar
+   */
   public void clearParameters() {
-    // TODO Completar
   }
 
+
+  /**
+   * TODO Completar
+   *
+   * @return
+   */
   public List<String> listParameters() {
-    // TODO Completar
     return null;
   }
 
+
+  /**
+   * TODO Completar
+   * @param writer
+   * @throws IOException
+   */
   public void print(Writer writer) throws IOException {
-    // TODO Completar
   }
 
+  /**
+   * Pre-Implemented
+   * @return this HTTPResponse, as a String
+   * @throws RuntimeException if something goes wrong
+   */
   @Override
   public String toString() {
     try (final StringWriter writer = new StringWriter()) {
