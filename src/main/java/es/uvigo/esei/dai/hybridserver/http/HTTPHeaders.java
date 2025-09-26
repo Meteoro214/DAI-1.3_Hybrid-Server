@@ -17,6 +17,10 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+/**
+ * Pre-Implemented,
+ * Enum class to hold HTTP Headers.
+ */
 public enum HTTPHeaders {
   CONTENT_LENGTH("Content-Length"),
   CONTENT_TYPE("Content-Type"),

@@ -17,6 +17,10 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+/**
+ * Pre-Implemented.
+ * Enum class to hold MIME types.
+ */
 public enum MIME {
   APPLICATION_XML("application/xml"),
   FORM("application/x-www-form-urlencoded"),

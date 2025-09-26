@@ -17,6 +17,10 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+/**
+ * Pre-Implemented.
+ * Enum class to hold HTTP response codes.
+ */
 public enum HTTPResponseStatus {
   S100("Continue"),
   S101("Switching Protocols"),

@@ -17,6 +17,10 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+/**
+ * Pre-Implemented.
+ * Exception to throw when HTTPRequest parsing fails
+ */
 public class HTTPParseException extends Exception {
   private static final long serialVersionUID = 1L;
 

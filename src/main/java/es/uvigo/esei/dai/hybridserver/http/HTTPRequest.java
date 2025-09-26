@@ -22,50 +22,96 @@ import java.io.Reader;
 import java.util.Map;
 
 public class HTTPRequest {
-  public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
+
+
+
+
+    /**
+     * TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
+     * @param reader
+     * @throws IOException
+     * @throws HTTPParseException
+     */
+    public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
     // TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public HTTPRequestMethod getMethod() {
     // TODO Completar
     return null;
   }
 
+    /**
+     *  TODO
+     * @return
+     */
   public String getResourceChain() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public String[] getResourcePath() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public String getResourceName() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public Map<String, String> getResourceParameters() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public String getHttpVersion() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public Map<String, String> getHeaderParameters() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public String getContent() {
     // TODO Completar
     return null;
   }
 
+    /**
+     * TODO
+     * @return
+     */
   public int getContentLength() {
     // TODO Completar
     return -1;

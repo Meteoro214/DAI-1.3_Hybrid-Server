@@ -28,22 +28,41 @@ public class HybridServer implements AutoCloseable {
   private Thread serverThread;
   private boolean stop;
 
+    /**
+     * TODO Inicializar con los parámetros por defecto
+     */
   public HybridServer() {
     // TODO Inicializar con los parámetros por defecto
   }
 
+    /**
+     * TODO Inicializar con la base de datos en memoria conteniendo "pages"
+     * @param pages
+     */
   public HybridServer(Map<String, String> pages) {
     // TODO Inicializar con la base de datos en memoria conteniendo "pages"
   }
 
+    /**
+     * TODO Inicializar con los parámetros recibidos
+     * @param properties
+     */
   public HybridServer(Properties properties) {
     // TODO Inicializar con los parámetros recibidos
   }
 
+    /**
+     * Pre-Implemented.
+     *
+     * @return
+     */
   public int getPort() {
     return SERVICE_PORT;
   }
 
+    /**
+     * TODO
+     */
   public void start() {
     this.serverThread = new Thread() {
       @Override
@@ -67,6 +86,10 @@ public class HybridServer implements AutoCloseable {
     this.serverThread.start();
   }
 
+    /**
+     * Pre-Implemented.
+     *
+     */
   @Override
   public void close() {
     // TODO Si es necesario, añadir el código para liberar otros recursos.

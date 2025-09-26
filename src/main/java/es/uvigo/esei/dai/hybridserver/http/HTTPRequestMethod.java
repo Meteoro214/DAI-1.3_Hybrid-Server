@@ -17,6 +17,10 @@
  */
 package es.uvigo.esei.dai.hybridserver.http;
 
+/**
+ * Pre-Implemented,
+ * Enum class to hold HTTP Request Methods.
+ */
 public enum HTTPRequestMethod {
   HEAD,
   GET,
