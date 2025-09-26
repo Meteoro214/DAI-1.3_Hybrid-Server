@@ -173,7 +173,7 @@ public class HTTPResponse {
         //La estructura de un HTTPResponse es:
       /*
         Version Codigo Status \r\n
-        Header: ValorDeHeader \r\n
+        Header: ValorDeHeader \r\n (tantos como toquen)
         (Si existe contenido)
         \r\n Contenido
 

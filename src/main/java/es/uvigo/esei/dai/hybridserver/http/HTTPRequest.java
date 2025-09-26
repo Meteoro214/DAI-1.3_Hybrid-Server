@@ -41,6 +41,25 @@ public class HTTPRequest {
      */
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
         // TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
+        //Estructura de una HTTP REQUEST
+        /*
+            Metodo Objetivo(Una URL, propiamente es la resourceChain)  version\r\n
+            RequestHeader: Valor\r\n (tantos como toquen)
+            \r\n
+            Cuerpo (SOLO EN POST, puede contener los resourceParameters)
+
+            version es HTTP/1.1, metodo hay 8 distintos pero usamos 3 :  GET POST DELETE
+            dependiendo del metodo la estructura varia un poco (get va sin body y resourceParameters cambian de sitio)
+            Los resourceParameters pueden ir en el cuerpo (en post) o en la resourceChain (post o get, separados por el ?)
+
+            el objetivo, o request target,es el path, puede tener distintas formas
+
+            por ejemplo METODO  /dir/index.php?param1=value1&city=Ourense  VERSION
+            resourceChain = /dir/index.php?param1=value1
+            resourceName = dir/index.php
+            resourcePath = {dir,index.php}
+            resourceParameters = param1=value1 y city=Ourense
+         */
     }
 
     /**
