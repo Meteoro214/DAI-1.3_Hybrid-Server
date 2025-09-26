@@ -71,6 +71,10 @@ public class HTTPRequest {
     return -1;
   }
 
+  /**
+   * Pre-Implemented.
+   * @return this HTTPRequest, as a String
+   */
   @Override
   public String toString() {
     final StringBuilder sb = new StringBuilder().append(this.getMethod().name()).append(' ')

@@ -170,12 +170,13 @@ public class HTTPResponse {
     //Meterle al writer la HTTPResponse, buscar el formato y tal
     //la excepcion ni idea cuando salta
 
+    //Copiarle la estrucutra del toString de request
 
 
   }
 
   /**
-   * Pre-Implemented
+   * Pre-Implemented.
    * @return this HTTPResponse, as a String
    * @throws RuntimeException if something goes wrong
    */
