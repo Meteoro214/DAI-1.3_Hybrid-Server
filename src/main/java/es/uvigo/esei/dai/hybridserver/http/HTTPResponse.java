@@ -20,22 +20,32 @@ package es.uvigo.esei.dai.hybridserver.http;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class HTTPResponse {
 
   private HTTPResponseStatus status;
+  private String version;
+  private String content;
+  private final Map<String, String> parameters;
 
 
   /**
-   *
+   * Implemented.
    *
    */
   public HTTPResponse() {
+    this.status = null;
+    this.version = null;
+    this.content = null;
+    this.parameters = new HashMap<>();
   }
 
   /**
+   * Implemented.
    * Getter that provides you with the Response Status given by the server
    *
    * @return the HTTP Response Status (usually 200 OK)
@@ -44,8 +54,8 @@ public class HTTPResponse {
     return status;
   }
 
-
   /**
+   * Implemented.
    * Setter that sets the Response Status to the specified status
    *
    * @param status The Response Status of the Request
@@ -55,109 +65,113 @@ public class HTTPResponse {
   }
 
   /**
+   * Implemented.
    * Getter that gives you the [the what you may ask, idk atm] Version
    *
    * @return
    */
   public String getVersion() {
-    return null;
+    return this.version;
   }
 
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @param version
    */
   public void setVersion(String version) {
+     this.version = version;
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @return
    */
   public String getContent() {
-    return null;
+    return this.content;
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @param content
    */
   public void setContent(String content) {
+    this.content = content;
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @return
    */
   public Map<String, String> getParameters() {
-    return null;
+    return this.parameters;
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @param name
    * @param value
    * @return
    */
   public String putParameter(String name, String value) {
-    return null;
+    return this.parameters.put(name,value);
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @param name
    * @return
    */
   public boolean containsParameter(String name) {
-    return false;
+    return this.parameters.containsKey(name);
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @param name
    * @return
    */
   public String removeParameter(String name) {
-    return null;
+    return this.parameters.remove(name);
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
+   *
    */
   public void clearParameters() {
+    this.parameters.clear();
   }
 
-
   /**
-   * TODO Completar
+   * Implemented.
    *
    * @return
    */
   public List<String> listParameters() {
-    return null;
+    List<String> toRet = new ArrayList<>(this.parameters.size());
+      toRet.addAll(this.parameters.keySet());
+    return toRet;
   }
-
 
   /**
    * TODO Completar
+   *
    * @param writer
    * @throws IOException
    */
   public void print(Writer writer) throws IOException {
+    //Meterle al writer la HTTPResponse, buscar el formato y tal
+    //la excepcion ni idea cuando salta
+
+
+
   }
 
   /**
