@@ -169,7 +169,7 @@ public class HTTPRequest {
                     //Parsear caracteres no alfanumericos
                     //Si aparece un %, es un caracter escapado
                     //los espacios se convierten a +
-                    content = content.replaceAll("+"," ");
+                    content = content.replaceAll("\\+"," ");
                     int index = 0;
                     char c;
                     while (index < content.length()) {
