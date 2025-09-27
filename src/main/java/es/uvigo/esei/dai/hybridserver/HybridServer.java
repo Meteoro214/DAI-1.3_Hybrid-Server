@@ -17,61 +17,74 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.DataInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class HybridServer implements AutoCloseable {
   private static final int SERVICE_PORT = 8888;
   private Thread serverThread;
   private boolean stop;
 
-    /**
-     * TODO Inicializar con los parámetros por defecto
-     */
+  /**
+   * TODO Inicializar con los parámetros por defecto
+   */
   public HybridServer() {
     // TODO Inicializar con los parámetros por defecto
   }
 
-    /**
-     * TODO Inicializar con la base de datos en memoria conteniendo "pages"
-     * @param pages
-     */
+  /**
+   * TODO Inicializar con la base de datos en memoria conteniendo "pages"
+   * 
+   * @param pages
+   */
   public HybridServer(Map<String, String> pages) {
     // TODO Inicializar con la base de datos en memoria conteniendo "pages"
   }
 
-    /**
-     * TODO Inicializar con los parámetros recibidos
-     * @param properties
-     */
+  /**
+   * TODO Inicializar con los parámetros recibidos
+   * 
+   * @param properties
+   */
   public HybridServer(Properties properties) {
     // TODO Inicializar con los parámetros recibidos
   }
 
-    /**
-     * Pre-Implemented.
-     *
-     * @return
-     */
+  /**
+   * Pre-Implemented.
+   *
+   * @return
+   */
   public int getPort() {
     return SERVICE_PORT;
   }
 
-    /**
-     * TODO
-     */
+  /**
+   * TODO
+   */
   public void start() {
     this.serverThread = new Thread() {
       @Override
       public void run() {
         try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
+          ExecutorService executor = Executors.newFixedThreadPool(50);
           while (true) {
             try (Socket socket = serverSocket.accept()) {
-              if (stop)
-                break;
+              if (stop) break;
+              else {
+                ClientManager client = new ClientManager(socket);
+                executor.submit(client);
+              }
 
               // TODO Responder al cliente
             }
@@ -86,10 +99,10 @@ public class HybridServer implements AutoCloseable {
     this.serverThread.start();
   }
 
-    /**
-     * Pre-Implemented.
-     *
-     */
+  /**
+   * Pre-Implemented.
+   *
+   */
   @Override
   public void close() {
     // TODO Si es necesario, añadir el código para liberar otros recursos.
