@@ -127,7 +127,8 @@ public class HTTPRequest {
                     resourceParameters.put(paramSplit[0], paramSplit[1]);
                 }
             }
-            // "".split(Char)   devuelve [""]
+            // "".split(Char) devuelve [""] se pide que devuelva []
+            // ES UN EDGE-CASE DE JAVA (Normalmente se carga las posiciones mas a la derecha vacias),
             if (resourceName.isEmpty()) resourcePath = " ".split(" ");
             else resourcePath = resourceName.split("/");
 
