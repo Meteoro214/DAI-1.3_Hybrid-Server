@@ -168,6 +168,8 @@ public class HTTPRequest {
                         && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
                     //Parsear caracteres no alfanumericos
                     //Si aparece un %, es un caracter escapado
+                    //los espacios se convierten a +
+                    content = content.replaceAll("+"," ");
                     int index = 0;
                     char c;
                     while (index < content.length()) {
@@ -179,7 +181,7 @@ public class HTTPRequest {
                             String parsed = Character.toString(ascii);
                             System.out.println("\n\n\n\n\n"+toParse+"   "+ascii+"    "+parsed);
                             //Si se remplazan todos de golpe puede llegar a intentar reemplazar un % ya reemplazado
-                            content = content.substring(0,index) + parsed + content.substring(index+4);
+                            content = content.substring(0,index) + parsed + content.substring(index+3);
                         }
                         index++;
                     }
