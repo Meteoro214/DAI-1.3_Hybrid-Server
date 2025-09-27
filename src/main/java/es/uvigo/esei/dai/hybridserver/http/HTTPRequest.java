@@ -20,6 +20,8 @@ package es.uvigo.esei.dai.hybridserver.http;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -169,7 +171,9 @@ public class HTTPRequest {
                     //Parsear caracteres no alfanumericos
                     //Si aparece un %, es un caracter escapado
                     //los espacios se convierten a +
-                    content = content.replaceAll("\\+"," ");
+                    content = URLDecoder.decode(content, StandardCharsets.UTF_8);
+                    //GRACIAS STACK OVERFLOW
+                    /*                    content = content.replaceAll("\\+"," ");
                     int index = 0;
                     char c;
                     while (index < content.length()) {
@@ -185,6 +189,7 @@ public class HTTPRequest {
                         }
                         index++;
                     }
+  */
                 }
                 if (method == HTTPRequestMethod.POST) {
                     //Puede haber resourceParameters
