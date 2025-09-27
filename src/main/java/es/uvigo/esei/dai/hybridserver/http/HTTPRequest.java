@@ -20,19 +20,18 @@ package es.uvigo.esei.dai.hybridserver.http;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
-import java.text.ParseException;
 import java.util.HashMap;
 import java.util.Map;
 
 public class HTTPRequest {
 
     private HTTPRequestMethod method;
-    private String resourceChain;
-    private String[] resourcePath;
-    private String resourceName;
-    private Map<String, String> resourceParameters;
-    private String HttpVersion;
-    private Map<String, String> headerParameters;
+    private final String resourceChain;
+    private final String[] resourcePath;
+    private final String resourceName;
+    private final Map<String, String> resourceParameters;
+    private final String HttpVersion;
+    private final Map<String, String> headerParameters;
     private String content;
     private int contentLength;
 
@@ -69,8 +68,8 @@ public class HTTPRequest {
         method = null;
         contentLength = 0;
         content = null;
-        resourceParameters = new HashMap<String, String>();
-        headerParameters = new HashMap<String, String>();
+        resourceParameters = new HashMap<>();
+        headerParameters = new HashMap<>();
 
         try (BufferedReader br = new BufferedReader(reader)) {
             //Parsear la linea de request
@@ -113,7 +112,7 @@ public class HTTPRequest {
             if (requestParts[1].isEmpty()) throw new HTTPParseException();
             this.resourceChain = requestParts[1];
 
-            String[] resourceSplit = resourceChain.substring(1).split("?");
+            String[] resourceSplit = resourceChain.substring(1).split("\\?");
             if (resourceSplit.length > 2) throw new HTTPParseException();
             this.resourceName = resourceSplit[0];
             if (resourceSplit.length == 2) {
@@ -126,7 +125,9 @@ public class HTTPRequest {
                     resourceParameters.put(paramSplit[0], paramSplit[1]);
                 }
             }
-            resourcePath = resourceName.split("/");
+            // "".split(Char)   devuelve [""]
+            if (resourceName.isEmpty()) resourcePath = " ".split(" ");
+            else resourcePath = resourceName.split("/");
 
 
             //Parsear la version
@@ -144,10 +145,11 @@ public class HTTPRequest {
                     if (contentLength != 0) throw new HTTPParseException(); //Aparece varias veces
                     this.contentLength = Integer.parseInt(headerParts[1]);
                     if (contentLength < 0) throw new HTTPParseException();
-                } else {
-                    //Si esta repetido el header esta mal formado
-                    if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
                 }
+                //Si esta repetido el header esta mal formado
+                if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
+
+                headerLine = br.readLine();
             }
             if (headerLine == null) throw new HTTPParseException();
 
@@ -159,6 +161,7 @@ public class HTTPRequest {
                     sb.append(read);
                 }
                 this.content = sb.toString();
+
                 if (content.length() != contentLength) throw new HTTPParseException();
 
                 if (method == HTTPRequestMethod.POST) {
@@ -173,8 +176,9 @@ public class HTTPRequest {
             } else { //No se espera content pero aun queda para leer
                 if (br.readLine() != null) throw new HTTPParseException();
             }
-        } catch (NumberFormatException e) { //Content length existe, pero no es un numero
-            throw new HTTPParseException();
+        } catch (Exception e) { //Content length existe, pero no es un numero
+            if (e instanceof IOException || e instanceof HTTPParseException) throw e;
+            else throw new HTTPParseException();
         }
     }
 
