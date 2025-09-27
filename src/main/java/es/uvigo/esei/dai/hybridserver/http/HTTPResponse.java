@@ -20,10 +20,7 @@ package es.uvigo.esei.dai.hybridserver.http;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class HTTPResponse {
 
@@ -35,7 +32,7 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * 
+     * <p>
      * Creates and initialises an HTTPResponse
      *
      */
@@ -43,7 +40,7 @@ public class HTTPResponse {
         this.status = null;
         this.version = null;
         this.content = null;
-        this.parameters = new HashMap<>();
+        this.parameters = new LinkedHashMap<>();
     }
 
     /**
@@ -70,7 +67,7 @@ public class HTTPResponse {
      * Implemented.
      * Getter that gives you the HTTP's Version  god knows
      *
-     * @return HTTP version 
+     * @return HTTP version
      */
     public String getVersion() {
         return this.version;
@@ -123,7 +120,7 @@ public class HTTPResponse {
      * Implemented.
      * Adds a new parameter to the current map of parameteters
      *
-     * @param name name of the parameter (Key)
+     * @param name  name of the parameter (Key)
      * @param value Value of the corresponding parameter (Value)
      * @return
      */
@@ -134,7 +131,7 @@ public class HTTPResponse {
     /**
      * Implemented.
      * Checks wether a chain has a certain parameter checking on the Map of parameters
-     * 
+     *
      * @param name Name (Key) of the parameter you want to look for
      * @return Returns wether the parameter exists in the Map or not
      */
@@ -178,7 +175,7 @@ public class HTTPResponse {
      * TODO Completar
      * Creates a StringBuilder with the corresponding HTTPResponse and sends it to the writer
      *
-     * @param writer 
+     * @param writer
      * @throws IOException This is thrown in case something goes wrong with the writer.write() instruction
      */
     public void print(Writer writer) throws IOException {
@@ -204,7 +201,7 @@ public class HTTPResponse {
         }
         //La linea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
         sb.append("\r\n");
-        if(this.getContent() != null) {
+        if (this.getContent() != null) {
             sb.append(this.getContent());
         }
         //la excepcion salta del writer.write si falla algo

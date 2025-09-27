@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class HTTPRequest {
@@ -47,16 +47,16 @@ public class HTTPRequest {
      * @throws HTTPParseException This exception is thrown whenever something goes wrong while processing the new request
      */
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
-        //Estructura de una HTTP REQUEST
+        //Estructura de un HTTP REQUEST
         /*
             Metodo Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
             RequestHeader: Valor\r\n (tantos como toquen)
             \r\n
             Cuerpo (SOLO EN POST, puede contener los resourceParameters)
 
-            version es HTTP/1.1, metodo hay 8 distintos pero usamos 3 :  GET POST DELETE
-            dependiendo del metodo la estructura varia un poco (get va sin body y resourceParameters cambian de sitio)
-            Los resourceParameters pueden ir en el cuerpo (en post) o en la resourceChain (post o get, separados por el ?)
+           version es HTTP/1.1, metodo hay 8 distintos, pero usamos 3: GET POST DELETE
+            dependiendo del metodo la estructura varía un poco (get va sin body y resourceParameters cambian de sitio)
+            Los resourceParameters pueden ir en el cuerpo (en post) o en la resourceChain (post o get, separados por él?)
 
             el objetivo, o request target,es el path, puede tener distintas formas
 
@@ -70,8 +70,8 @@ public class HTTPRequest {
         method = null;
         contentLength = 0;
         content = null;
-        resourceParameters = new HashMap<>();
-        headerParameters = new HashMap<>();
+        resourceParameters = new LinkedHashMap<>();
+        headerParameters = new LinkedHashMap<>();
 
         try (BufferedReader br = new BufferedReader(reader)) {
             //Parsear la linea de request
@@ -166,32 +166,14 @@ public class HTTPRequest {
 
                 if (content.length() != contentLength) throw new HTTPParseException();
 
-                if (method == HTTPRequestMethod.POST && headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
-                        && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
-                    //Parsear caracteres no alfanumericos
-                    //Si aparece un %, es un caracter escapado
-                    //los espacios se convierten a +
-                    content = URLDecoder.decode(content, StandardCharsets.UTF_8);
-                    //GRACIAS STACK OVERFLOW
-                    /*                    content = content.replaceAll("\\+"," ");
-                    int index = 0;
-                    char c;
-                    while (index < content.length()) {
-                        c = content.charAt(index);
-                        if (c == '%') {
-                            String toParse = content.substring(index, index + 3);
-                            //recupera los 2 caracteres hexadecimales que representan el char escapado
-                            int ascii = Integer.parseInt(toParse.substring(1), 16);
-                            String parsed = Character.toString(ascii);
-                            System.out.println("\n\n\n\n\n"+toParse+"   "+ascii+"    "+parsed);
-                            //Si se remplazan todos de golpe puede llegar a intentar reemplazar un % ya reemplazado
-                            content = content.substring(0,index) + parsed + content.substring(index+3);
-                        }
-                        index++;
-                    }
-  */
-                }
                 if (method == HTTPRequestMethod.POST) {
+                    if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
+                            && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
+                        //Parsear caracteres no alfanumericos
+                        //Si aparece un %, es un caracter escapado
+                        //los espacios se convierten a +
+                        content = URLDecoder.decode(content, StandardCharsets.UTF_8);
+                    }
                     //Puede haber resourceParameters
                     String[] params = content.split("&");
                     for (String param : params) {
