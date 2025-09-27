@@ -38,9 +38,12 @@ public class HTTPRequest {
 
     /**
      * TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
+     * 
+     * Creates and initializes a new HTTPRequest object
+     * 
      * @param reader
-     * @throws IOException
-     * @throws HTTPParseException
+     * @throws IOException This Exception is thrown if something goes wrong and is not related to the HTTPRequest
+     * @throws HTTPParseException This exception is thrown whenever something goes wrong while processing the new request
      */
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
         //Estructura de una HTTP REQUEST
@@ -144,8 +147,9 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gets the Method of the HTTPRequest (GET, POST or DELETE)
      *
-     * @return
+     * @return Returns the method used on the request
      */
     public HTTPRequestMethod getMethod() {
         return this.method;
@@ -153,8 +157,9 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gets the full URL with all the parameters
      *
-     * @return
+     * @return return the full URL
      */
     public String getResourceChain() {
         return this.resourceChain;
@@ -162,8 +167,9 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gives you an array with all the URL separated by steps (file in file explorer)
      *
-     * @return
+     * @return an array with all the path steps
      */
     public String[] getResourcePath() {
         return this.resourcePath;
@@ -171,8 +177,9 @@ public class HTTPRequest {
 
     /**
      * Implemented.
-     *
-     * @return
+     * getter that gives you the URI of the request
+     * 
+     * @return the Request's URI as a String
      */
     public String getResourceName() {
         return this.resourceName;
@@ -180,8 +187,10 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gives you the full Map or Parameters
+     * Will give a null value if there are no parameters
      *
-     * @return
+     * @return Request's Map of parameters or null if there are no parameters
      */
     public Map<String, String> getResourceParameters() {
         return this.resourceParameters;
@@ -189,8 +198,9 @@ public class HTTPRequest {
 
     /**
      * Implemented.
-     *
-     * @return
+     * Getter that gives you the current HTTP version used on the request
+     * 
+     * @return Request's HTTP version (normally it will return 1.1)
      */
     public String getHttpVersion() {
         return this.HttpVersion;
@@ -198,8 +208,10 @@ public class HTTPRequest {
 
     /**
      * Implemented.
-     *
-     * @return
+     * Getter that gives you the headers of all of the request's parameters
+     * Will give a null value if there are no parameter headers
+     * 
+     * @return Request's Map of Parameter Headers or null if there are no parameter headers
      */
     public Map<String, String> getHeaderParameters() {
         return this.headerParameters;
@@ -207,8 +219,10 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gives you the Request's content
+     * Will give a null value if the Request came with no content attached
      *
-     * @return
+     * @return Request's content as a String or a null value if there's no content
      */
     public String getContent() {
         return this.content;
@@ -216,8 +230,10 @@ public class HTTPRequest {
 
     /**
      * Implemented.
+     * Getter that gives you the Request's content lenght
+     * Will give a null value if the request came with no content, meaning there is no content lenght
      *
-     * @return
+     * @return Request's content lenght as a int or a null value if there's no content (no content = no content lenght)
      */
     public int getContentLength() {
         return this.contentLength;
@@ -225,6 +241,8 @@ public class HTTPRequest {
 
     /**
      * Pre-Implemented.
+     * Formats the HTTPRequest as a human-readable text
+     * 
      * @return this HTTPRequest, as a String
      */
     @Override

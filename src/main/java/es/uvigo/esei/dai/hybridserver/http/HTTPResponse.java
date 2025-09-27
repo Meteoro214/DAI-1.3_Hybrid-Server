@@ -35,6 +35,8 @@ public class HTTPResponse {
 
     /**
      * Implemented.
+     * 
+     * Creates and initialises an HTTPResponse
      *
      */
     public HTTPResponse() {
@@ -174,9 +176,10 @@ public class HTTPResponse {
 
     /**
      * TODO Completar
+     * Creates a StringBuilder with the corresponding HTTPResponse and sends it to the writer
      *
-     * @param writer
-     * @throws IOException
+     * @param writer 
+     * @throws IOException This is thrown in case something goes wrong with the writer.write() instruction
      */
     public void print(Writer writer) throws IOException {
         //Crea un sb con la HTTPResponse y luego lo escribe en el writer
@@ -210,6 +213,7 @@ public class HTTPResponse {
 
     /**
      * Pre-Implemented.
+     * Formats the HTTPResponse as a readable String
      *
      * @return this HTTPResponse, as a String
      * @throws RuntimeException if something goes wrong
