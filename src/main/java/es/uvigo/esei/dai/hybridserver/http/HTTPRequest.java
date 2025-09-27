@@ -164,6 +164,26 @@ public class HTTPRequest {
 
                 if (content.length() != contentLength) throw new HTTPParseException();
 
+                if (method == HTTPRequestMethod.POST && headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
+                        && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
+                    //Parsear caracteres no alfanumericos
+                    //Si aparece un %, es un caracter escapado
+                    int index = 0;
+                    char c;
+                    while (index < content.length()) {
+                        c = content.charAt(index);
+                        if (c == '%') {
+                            String toParse = content.substring(index, index + 3);
+                            //recupera los 2 caracteres hexadecimales que representan el char escapado
+                            int ascii = Integer.parseInt(toParse.substring(1), 16);
+                            String parsed = Character.toString(ascii);
+                            System.out.println("\n\n\n\n\n"+toParse+"   "+ascii+"    "+parsed);
+                            //Si se remplazan todos de golpe puede llegar a intentar reemplazar un % ya reemplazado
+                            content = content.substring(0,index) + parsed + content.substring(index+4);
+                        }
+                        index++;
+                    }
+                }
                 if (method == HTTPRequestMethod.POST) {
                     //Puede haber resourceParameters
                     String[] params = content.split("&");
