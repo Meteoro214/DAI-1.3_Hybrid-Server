@@ -132,11 +132,11 @@ public class HTTPRequest {
             if (resourceName.isEmpty()) resourcePath = " ".split(" ");
             else resourcePath = resourceName.split("/");
 
-
             //Parsear la version
             if (!requestParts[2].equals(HTTPHeaders.HTTP_1_1.getHeader())) throw new HTTPParseException();
             //se permiten versiones mas modernas??
             this.HttpVersion = requestParts[2];
+            System.out.println("Post version");
 
 
             //Parsear las request headers (si no esta vacio es request, si esta vacio es separador de body), si es null es malformado
@@ -155,9 +155,10 @@ public class HTTPRequest {
                 headerLine = br.readLine();
             }
             if (headerLine == null) throw new HTTPParseException();
-
+            System.out.println("Pre body");
             //Parsear cuerpo si existe
             if (contentLength != 0) {
+                System.out.println("IF");
                 StringBuilder sb = new StringBuilder();
                 String read;
                 while ((read = br.readLine()) != null) {
@@ -184,12 +185,18 @@ public class HTTPRequest {
                     }
                 }
             } else { //No se espera content pero aun queda para leer
-                if (br.readLine() != null) throw new HTTPParseException();
+                System.out.println("ELSE");
+                if (br.readLine() != null) {
+                    System.out.println("THROW");
+                    throw new HTTPParseException();
+                }System.out.println("ELSE FIN");
             }
+            System.out.println("FIN TRY");
         } catch (Exception e) { //Content length existe, pero no es un numero
             if (e instanceof IOException || e instanceof HTTPParseException) throw e;
             else throw new HTTPParseException();
         }
+        System.out.println("FIN CONSTRUCTOR");
     }
 
     /**

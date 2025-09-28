@@ -25,5 +25,11 @@ public class Launcher {
      */
   public static void main(String[] args) {
     // TODO Ejecutar el servidor
+      System.out.println("Iniciando aplicacion");
+      /*try(HybridServer hybridServer = new HybridServer()){
+          hybridServer.start(); Se cierra solo faltaria un while
+      }*/
+      new HybridServer().start();
+      System.out.println("Finalizando aplicacion");
   }
 }

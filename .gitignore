@@ -13,3 +13,4 @@ target
 bak
 *.tar.gz
 
+*.class
