@@ -73,6 +73,7 @@ public class HTTPRequest {
         resourceParameters = new LinkedHashMap<>();
         headerParameters = new LinkedHashMap<>();
 
+        //Nunca salta null porque nunca hay EOF
         try (BufferedReader br = new BufferedReader(reader)) {
             //Parsear la linea de request
             String requestLine = br.readLine();

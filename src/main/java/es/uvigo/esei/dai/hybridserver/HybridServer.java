@@ -31,21 +31,14 @@ public class HybridServer implements AutoCloseable {
     private static final int SERVICE_PORT = 8888;
     private Thread serverThread;
     private boolean stop;
-    private static final String DEFAULT_PAGE = "<!DOCTYPE html>\n"+
-            "<html>\n"+
-            "<head>\n"+
-            "<title>Bienvenida</title>\n"+
-            "<meta charset='UTF-8'>\n"+
-            "</head>\n"+
-            "<body>\n"+
-            "<h1>HYBRID SERVER</h1>\n"+
-            "<h2>GRUPO 1.3</h2>\n"+
-            "<h3>DESARROLLADO POR:\n"+
-            "\tDaniel Fabián Rodríguez Lorenzo\n"+
-            "\tTatiana María Quintas Rodríguez\n"+
-            "</h3>\n"+
-            "</body>\n"+
-            "</html>\n";
+    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>"+
+            "<title>Bienvenida</title></head><body>"+
+            "<h1>HYBRID SERVER</h1><br>"+
+            "<h2>GRUPO 1.3</h2><br>"+
+            "<h3>DESARROLLADO POR:<br>"+
+            "Daniel Fabián Rodríguez Lorenzo<br>"+
+            "Tatiana María Quintas Rodríguez<br>"+
+            "</h3></body></html>";
 
     /**
      * TODO Inicializar con los parámetros por defecto
@@ -102,21 +95,16 @@ public class HybridServer implements AutoCloseable {
                             // TODO Responder al cliente
                             try (Reader reader = new InputStreamReader(socket.getInputStream());
                                  Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
-                                System.out.println("3");
-                                HTTPRequest request = new HTTPRequest(reader);
-                                System.out.println("4");
+                                //  HTTPRequest request = new HTTPRequest(reader);
                                 HTTPResponse response = new HTTPResponse();
                                 //Procesamiento
                                 //Ejercicio 1: devuelve la misma pagina a toda request
-                                System.out.println("2");
                                 response.setStatus(HTTPResponseStatus.S200);
                                 response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
                                 response.setContent(DEFAULT_PAGE);
-                                System.out.println("1");
                                 response.print(writer);
-                                System.out.println("5");
-                            } catch (HTTPParseException e) {
-                                e.printStackTrace();
+                            //} catch (HTTPParseException e) {
+                              //  e.printStackTrace();
                             }
                             System.out.println("FINALIZANDO CONEXION");
                         }
