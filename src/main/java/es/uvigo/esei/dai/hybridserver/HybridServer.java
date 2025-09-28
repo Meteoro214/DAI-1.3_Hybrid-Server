@@ -103,6 +103,8 @@ public class HybridServer implements AutoCloseable {
                                 response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
                                 response.setContent(DEFAULT_PAGE);
                                 response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(),MIME.TEXT_HTML.getMime());
+                                response.putParameter(HTTPHeaders.CONTENT_LENGTH.getHeader(),Integer.toString(DEFAULT_PAGE.length()));
+                                response.putParameter(HTTPHeaders.CONNECTION.getHeader(),"close");
                                 response.print(writer);
 
                                 //igual hace falta el close conection
