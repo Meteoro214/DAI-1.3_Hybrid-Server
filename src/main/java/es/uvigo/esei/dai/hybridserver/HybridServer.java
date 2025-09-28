@@ -33,9 +33,9 @@ public class HybridServer implements AutoCloseable {
     private boolean stop;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>"+
             "<title>Bienvenida</title></head><body>"+
-            "<h1>HYBRID SERVER</h1><br>"+
-            "<h2>GRUPO 1.3</h2><br>"+
-            "<h3>DESARROLLADO POR:<br>"+
+            "<h1>Hybrid Server</h1><br>"+
+            "<h2>Grupo 1.3</h2><br>"+
+            "<h3>Desarrollado por:<br>"+
             "Daniel Fabián Rodríguez Lorenzo<br>"+
             "Tatiana María Quintas Rodríguez<br>"+
             "</h3></body></html>";
@@ -102,7 +102,10 @@ public class HybridServer implements AutoCloseable {
                                 response.setStatus(HTTPResponseStatus.S200);
                                 response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
                                 response.setContent(DEFAULT_PAGE);
+                                response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(),MIME.TEXT_HTML.getMime());
                                 response.print(writer);
+
+                                //igual hace falta el close conection
                             //} catch (HTTPParseException e) {
                               //  e.printStackTrace();
                             }
