@@ -3,14 +3,18 @@ package es.uvigo.esei.dai.hybridserver.dao;
 import java.util.List;
 
 public interface DAO {
-    public void create(String contenido); // Debe asignárse el id generado
 
-  public void update(String employee) throws PageNotFoundException;
+    /**
+     * Returns the id
+     * @param contenido
+     * @return
+     */
+    public String create(String contenido); // Debe asignárse el id generado
 
-  public void delete(int id) throws PageNotFoundException;
+    public void delete(String id) throws PageNotFoundException;
 
-  public String get(int id) throws PageNotFoundException;
+    public String get(String id) throws PageNotFoundException;
 
-  public List<String> list();
+    public List<String> list();
 
 }
