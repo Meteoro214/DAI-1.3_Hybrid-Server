@@ -1,10 +1,7 @@
 package es.uvigo.esei.dai.hybridserver;
 
 
-import es.uvigo.esei.dai.hybridserver.http.HTTPHeaders;
-import es.uvigo.esei.dai.hybridserver.http.HTTPResponse;
-import es.uvigo.esei.dai.hybridserver.http.HTTPResponseStatus;
-import es.uvigo.esei.dai.hybridserver.http.MIME;
+import es.uvigo.esei.dai.hybridserver.http.*;
 
 import java.io.*;
 import java.net.Socket;
@@ -15,6 +12,8 @@ import java.net.Socket;
 public class ClientManager implements Runnable {
 
     private final Socket socket;
+    private HTTPRequest request;
+    private HTTPResponse response;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
@@ -25,6 +24,7 @@ public class ClientManager implements Runnable {
             "</h3></body></html>";
 
     /**
+     * Implemented.
      *
      * @param socket
      */
@@ -33,20 +33,19 @@ public class ClientManager implements Runnable {
     }
 
     /**
-     *
+     * TODO
      */
     @Override
     public void run() { //No funciona porque el socket se cierra al estar en un try catch
         System.out.println("CONEXION ESTABLECIDA");
-        // TODO Responder al cliente
         try (Reader reader = new InputStreamReader(socket.getInputStream());
              Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
 
-            //HTTPRequest request = new HTTPRequest(reader);
+            // request = new HTTPRequest(reader);
 
             //Procesamiento
-            //Ejercicio 1: devuelve la misma pagina a toda request
-            HTTPResponse response = this.crearDefaultResponse();
+            this.procesarRequest();
+
             response.print(writer);
             //                  } catch (HTTPParseException e) {
             //                    throw new RuntimeException(e);
@@ -57,18 +56,71 @@ public class ClientManager implements Runnable {
     }
 
     /**
+     * Implemented.
+     *
+     */
+    private void procesarRequest() {
+        switch (this.request.getMethod()) {
+            case GET:
+                this.GET();
+                break;
+            case POST:
+                this.POST();
+                break;
+            case DELETE:
+                this.DELETE();
+                break;
+            case HEAD:
+            case PUT:
+            case TRACE:
+            case OPTIONS:
+            case CONNECT:
+                this.crearResponseNIMethod();
+        }
+    }
+
+    /**
+     * TODO
+     */
+    private void GET() {
+        crearDefaultResponse();
+    }
+
+    /**
+     * TODO
+     */
+    private void POST() {
+    }
+
+    /**
+     * TODO
+     */
+    private void DELETE() {
+    }
+
+    /**
+     * Implemented.
      *
      * @return
      */
-    private HTTPResponse crearDefaultResponse() {
-        HTTPResponse response = new HTTPResponse();
+    private void crearDefaultResponse() {
+        response = new HTTPResponse();
         response.setStatus(HTTPResponseStatus.S200);
         response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        response.setContent(ClientManager.DEFAULT_PAGE);
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-        return response;
+        response.setContent(ClientManager.DEFAULT_PAGE);
     }
 
+    /**
+     * Implemented.
+     *
+     */
+    private void crearResponseNIMethod() {
+        response = new HTTPResponse();
+        response.setStatus(HTTPResponseStatus.S501);
+        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
+        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+    }
 }
 
