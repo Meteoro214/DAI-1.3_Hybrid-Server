@@ -102,7 +102,7 @@ public class HybridServer implements AutoCloseable {
                         try (Socket socket = serverSocket.accept()) {
                             if (stop) break;
                             else {
-                                ClientManager client = new ClientManager(socket);
+                                ClientManager client = new ClientManager(socket,this.dao);
                                 executor.submit(client);
                             }
                         }
