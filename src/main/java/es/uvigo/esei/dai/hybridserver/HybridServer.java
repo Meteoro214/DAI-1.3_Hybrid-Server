@@ -26,12 +26,14 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class HybridServer implements AutoCloseable {
     private static final int SERVICE_PORT = 8888;
     private Thread serverThread;
     private boolean stop;
-
+    private static final int THREAD_NUMBER = 50;
+    private ExecutorService executor;
     /**
      * TODO Inicializar con los parámetros por defecto
      */
@@ -75,29 +77,14 @@ public class HybridServer implements AutoCloseable {
             public void run() {
                 System.out.println("Iniciando hilo servidor");
                 try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
-                    //  ExecutorService executor = Executors.newFixedThreadPool(50);
+                    executor = Executors.newFixedThreadPool(THREAD_NUMBER);
                     while (true) {
                         try (Socket socket = serverSocket.accept()) {
                             if (stop) break;
-/*              else {
-                ClientManager client = new ClientManager(socket);
-                executor.submit(client);
-              }*/
-                            System.out.println("CONEXION ESTABLECIDA");
-                            // TODO Responder al cliente
-                            try (Reader reader = new InputStreamReader(socket.getInputStream());
-                                 Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
-
-                                //HTTPRequest request = new HTTPRequest(reader);
-
-                                //Procesamiento
-                                //Ejercicio 1: devuelve la misma pagina a toda request
-                                HTTPResponse response = crearDefaultResponse();
-                                response.print(writer);
-                                //                  } catch (HTTPParseException e) {
-                                //                    throw new RuntimeException(e);
+                            else {
+                                ClientManager client = new ClientManager(socket);
+                                executor.submit(client);
                             }
-                            System.out.println("FINALIZANDO CONEXION");
                         }
                     }
                 } catch (IOException e) {
@@ -113,18 +100,22 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Pre-Implemented.
-     *
+     * Modified.
      */
     @Override
     public void close() {
         // TODO Si es necesario, añadir el código para liberar otros recursos.
         this.stop = true;
 
+
         try (Socket socket = new Socket("localhost", SERVICE_PORT)) {
             // Esta conexión se hace, simplemente, para "despertar" el hilo servidor
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        // Equivalente a .join sobre los hilos del Executor
+        this.shutdownExecutor();
 
         try {
             this.serverThread.join();
@@ -135,22 +126,21 @@ public class HybridServer implements AutoCloseable {
         this.serverThread = null;
     }
 
-    private HTTPResponse crearDefaultResponse() {
-        String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-                "<title>Bienvenida</title></head><body>" +
-                "<h1>Hybrid Server</h1><br>" +
-                "<h2>Grupo 1.3</h2><br>" +
-                "<h3>Desarrollado por:<br>" +
-                "Daniel Fabián Rodríguez Lorenzo<br>" +
-                "Tatiana María Quintas Rodríguez<br>" +
-                "</h3></body></html>";
-
-        HTTPResponse response = new HTTPResponse();
-        response.setStatus(HTTPResponseStatus.S200);
-        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        response.setContent(DEFAULT_PAGE);
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-        return response;
+    /**
+     *
+     */
+    //Equivale a join
+    private void shutdownExecutor() {
+        this.executor.shutdown(); // Impide que se ejecuten nuevas tareas
+        try {
+            // Espera un tiempo a que las tareas existentes acaben
+            if (!this.executor.awaitTermination(3, TimeUnit.MINUTES)) {
+                this.executor.shutdownNow(); // Interrumpe las tareas en ejecucion
+            }
+        } catch (InterruptedException ie) {
+            this.executor.shutdownNow();
+            // Mantiene flag de interrupt
+            Thread.currentThread().interrupt();
+        }
     }
 }
