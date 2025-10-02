@@ -222,6 +222,14 @@ public class HTTPRequest {
     }
 
     /**
+     * Auxiliary.
+     * @return the lenght of the resourcePath
+     */
+    public int getResourcePathSize(){
+        return this.resourcePath.length;
+    }
+
+    /**
      * Implemented.
      * getter that gives you the URI of the request
      *

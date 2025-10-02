@@ -24,6 +24,11 @@ public class ClientManager implements Runnable {
             "Daniel Fabián Rodríguez Lorenzo<br>" +
             "Tatiana María Quintas Rodríguez<br>" +
             "</h3></body></html>";
+    private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>Delete</title></head><body>" +
+            "<h3>Se ha borrado la pagina con ID: "; // + id
+    private static final String DELETE_PAGE_ENDING = "</h3></body></html>";
+
 
     /**
      * Implemented.
@@ -78,7 +83,7 @@ public class ClientManager implements Runnable {
             case TRACE:
             case OPTIONS:
             case CONNECT:
-                this.crearResponseNIMethod();
+                this.crearResponseNIM();
         }
     }
 
@@ -86,7 +91,7 @@ public class ClientManager implements Runnable {
      * TODO
      */
     private void GET() {
-        crearDefaultResponse();
+        crearResponseDefault();
     }
 
     /**
@@ -99,19 +104,29 @@ public class ClientManager implements Runnable {
      * TODO
      */
     private void DELETE() {
+        switch (getResource()) {
+            case "html":
+                break;
+                //un case para si accede a la raiz?
+            case "xml":
+            default:
+                this.crearResponseBR();
+                break;
+        }
     }
 
     /**
      * Implemented.
      *
-     * @return
      */
-    private void crearDefaultResponse() {
+    private void crearResponseDefault() {
         response = new HTTPResponse();
-        response.setStatus(HTTPResponseStatus.S200);
-        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
+        
+        response.setStatus(HTTPResponseStatus.S200);
+        
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(ClientManager.DEFAULT_PAGE);
     }
 
@@ -119,11 +134,39 @@ public class ClientManager implements Runnable {
      * Implemented.
      *
      */
-    private void crearResponseNIMethod() {
+    private void crearResponseBR() {
         response = new HTTPResponse();
-        response.setStatus(HTTPResponseStatus.S501);
         response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
         response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+    
+        response.setStatus(HTTPResponseStatus.S400);
+    }
+
+    /**
+     * Implemented.
+     *
+     */
+    private void crearResponseNIM() {
+        response = new HTTPResponse();
+        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
+        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+
+        response.setStatus(HTTPResponseStatus.S501);
+    }
+
+    /**
+     *
+     * @return
+     */
+    private String getResource(){
+        String toRet;
+        int tam =request.getResourcePathSize();
+        if(tam==0){
+            toRet = "/";
+        }else{
+            toRet = request.getResourcePath()[tam];
+        }
+        return toRet;
     }
 }
 
