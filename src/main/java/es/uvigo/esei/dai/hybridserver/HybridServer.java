@@ -31,14 +31,6 @@ public class HybridServer implements AutoCloseable {
     private static final int SERVICE_PORT = 8888;
     private Thread serverThread;
     private boolean stop;
-    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>"+
-            "<title>Bienvenida</title></head><body>"+
-            "<h1>Hybrid Server</h1><br>"+
-            "<h2>Grupo 1.3</h2><br>"+
-            "<h3>Desarrollado por:<br>"+
-            "Daniel Fabián Rodríguez Lorenzo<br>"+
-            "Tatiana María Quintas Rodríguez<br>"+
-            "</h3></body></html>";
 
     /**
      * TODO Inicializar con los parámetros por defecto
@@ -95,21 +87,15 @@ public class HybridServer implements AutoCloseable {
                             // TODO Responder al cliente
                             try (Reader reader = new InputStreamReader(socket.getInputStream());
                                  Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
-                                //  HTTPRequest request = new HTTPRequest(reader);
-                                HTTPResponse response = new HTTPResponse();
+
+                                //HTTPRequest request = new HTTPRequest(reader);
+
                                 //Procesamiento
                                 //Ejercicio 1: devuelve la misma pagina a toda request
-                                response.setStatus(HTTPResponseStatus.S200);
-                                response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-                                response.setContent(DEFAULT_PAGE);
-                                response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(),MIME.TEXT_HTML.getMime());
-                                response.putParameter(HTTPHeaders.CONTENT_LENGTH.getHeader(),Integer.toString(DEFAULT_PAGE.length()));
-                                response.putParameter(HTTPHeaders.CONNECTION.getHeader(),"close");
+                                HTTPResponse response = crearDefaultResponse();
                                 response.print(writer);
-
-                                //igual hace falta el close conection
-                            //} catch (HTTPParseException e) {
-                              //  e.printStackTrace();
+                                //                  } catch (HTTPParseException e) {
+                                //                    throw new RuntimeException(e);
                             }
                             System.out.println("FINALIZANDO CONEXION");
                         }
@@ -147,5 +133,24 @@ public class HybridServer implements AutoCloseable {
         }
 
         this.serverThread = null;
+    }
+
+    private HTTPResponse crearDefaultResponse() {
+        String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+                "<title>Bienvenida</title></head><body>" +
+                "<h1>Hybrid Server</h1><br>" +
+                "<h2>Grupo 1.3</h2><br>" +
+                "<h3>Desarrollado por:<br>" +
+                "Daniel Fabián Rodríguez Lorenzo<br>" +
+                "Tatiana María Quintas Rodríguez<br>" +
+                "</h3></body></html>";
+
+        HTTPResponse response = new HTTPResponse();
+        response.setStatus(HTTPResponseStatus.S200);
+        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
+        response.setContent(DEFAULT_PAGE);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
+        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+        return response;
     }
 }

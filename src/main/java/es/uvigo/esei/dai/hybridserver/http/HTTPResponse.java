@@ -103,7 +103,7 @@ public class HTTPResponse {
     public void setContent(String content) {
         this.content = content;
         // Añade el header de tamaño de contenido, NO se espera que se introduzca manualmente
-        this.putParameter(HTTPHeaders.CONTENT_LENGTH.getHeader(), Integer.toString(content.length()));
+        this.putParameter(HTTPHeaders.CONTENT_LENGTH.getHeader(), Integer.toString(content.getBytes().length));
     }
 
     /**
@@ -172,7 +172,7 @@ public class HTTPResponse {
     }
 
     /**
-     * TODO Completar
+     * Implemented,
      * Creates a StringBuilder with the corresponding HTTPResponse and sends it to the writer
      *
      * @param writer

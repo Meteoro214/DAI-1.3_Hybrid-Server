@@ -17,19 +17,27 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
 public class Launcher {
 
     /**
      * TODO Ejecutar el servidor
+     *
      * @param args
      */
     public static void main(String[] args) {
-        // TODO Ejecutar el servidor
-        System.out.println("Iniciando aplicacion");
-      /*try(HybridServer hybridServer = new HybridServer()){
-          hybridServer.start(); Se cierra solo faltaria un while
-      }*/
-        new HybridServer().start();
+        System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
+        try (HybridServer hybridServer = new HybridServer()) {
+            hybridServer.start();
+            BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
+            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
+        } catch (IOException e) {
+            System.err.println("Se ha producido un error de IO:");
+            e.printStackTrace();
+        }
         System.out.println("Finalizando aplicacion");
     }
 }
