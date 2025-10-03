@@ -33,6 +33,7 @@ import java.util.stream.Stream;
 import static java.util.stream.Collectors.toMap;
 
 public class HybridServer implements AutoCloseable {
+    //estos hardcodeados quitarlos
     private static final int SERVICE_PORT = 8888;
     private Thread serverThread;
     private boolean stop;
@@ -102,7 +103,7 @@ public class HybridServer implements AutoCloseable {
                         try (Socket socket = serverSocket.accept()) {
                             if (stop) break;
                             else {
-                                ClientManager client = new ClientManager(socket,this.dao);
+                                ClientManager client = new ClientManager(socket,dao);
                                 executor.submit(client);
                             }
                         }
@@ -151,7 +152,7 @@ public class HybridServer implements AutoCloseable {
      */
     //Equivale a join
     private void shutdownExecutor() {
-        
+
         this.executor.shutdownNow(); // Impide que se ejecuten nuevas tareas
 
         try {
@@ -163,3 +164,6 @@ public class HybridServer implements AutoCloseable {
 
     }
 }
+
+//<Tener una clase HTML controller y por debajo la HTML DAO
+//Habra 1 para cada recurso
