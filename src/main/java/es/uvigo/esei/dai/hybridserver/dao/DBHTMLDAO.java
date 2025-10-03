@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-class DBDAO implements DAO {
+class DBHTMLDAO implements HTMLDAO {
 
     private final Connection conn;
 
-    public DBDAO(Connection con) {
+    public DBHTMLDAO(Connection con) {
         this.conn = con;
     }
 
@@ -47,10 +47,10 @@ class DBDAO implements DAO {
      */ 
     @Override
     public void delete(String id) throws PageNotFoundException {
-         try (PreparedStatement statement = this.conn.prepareStatement("DELETE FROM HTTP WHERE id = ?")) {
+        try (PreparedStatement statement = this.conn.prepareStatement("DELETE FROM HTTP WHERE id = ?")) {
             statement.setString(1, id);
             int res = statement.executeUpdate();
-            if(res == -1) throw new PageNotFoundException();
+            if (res == -1) throw new PageNotFoundException();
         } catch (SQLException b) {
             b.printStackTrace();
         } catch(PageNotFoundException e){
@@ -87,7 +87,7 @@ class DBDAO implements DAO {
         } catch (SQLException b) {
             b.printStackTrace();
         }
-        return content; 
+        return content;
     }
 
     /**
@@ -103,7 +103,7 @@ class DBDAO implements DAO {
         try (PreparedStatement statement = this.conn.prepareStatement("SELECT * FROM HTTP")) {
 
             ResultSet res = statement.executeQuery();
-            while(res.next()){
+            while (res.next()) {
                 list.add(res.getString("content"));
             }
         } catch (SQLException b) {

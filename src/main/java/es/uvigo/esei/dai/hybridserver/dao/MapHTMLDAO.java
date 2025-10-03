@@ -2,15 +2,15 @@ package es.uvigo.esei.dai.hybridserver.dao;
 
 import java.util.*;
 
-public class MapDAO implements DAO {
+public class MapHTMLDAO implements HTMLDAO {
 
     private Map<String, String> map;
 
-    public MapDAO() {
+    public MapHTMLDAO() {
         this(new HashMap<>());
     }
 
-    public MapDAO(Map<String, String> map) {
+    public MapHTMLDAO(Map<String, String> map) {
         this.map = map;
     }
 

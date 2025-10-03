@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver;
 
 
+import es.uvigo.esei.dai.hybridserver.controller.ResourceController;
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.http.*;
 
@@ -15,7 +16,7 @@ public class ClientManager implements Runnable {
     private final Socket socket;
     private HTTPRequest request;
     private HTTPResponse response;
-    private DAO dao;
+    private ResourceController controller;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
@@ -37,9 +38,9 @@ public class ClientManager implements Runnable {
      * @param socket a client's socket
      * @param DAO Data Access Object
      */
-    ClientManager(Socket socket, DAO dao) {
+    ClientManager(Socket socket, ResourceController controller) {
         this.socket = socket;
-        this.dao = dao;
+        this.controller = controller;
     }
 
     /**
