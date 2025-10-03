@@ -151,16 +151,15 @@ public class HybridServer implements AutoCloseable {
      */
     //Equivale a join
     private void shutdownExecutor() {
-        this.executor.shutdown(); // Impide que se ejecuten nuevas tareas
+        
+        this.executor.shutdownNow(); // Impide que se ejecuten nuevas tareas
+
         try {
             // Espera un tiempo a que las tareas existentes acaben
-            if (!this.executor.awaitTermination(3, TimeUnit.MINUTES)) {
-                this.executor.shutdownNow(); // Interrumpe las tareas en ejecucion
-            }
-        } catch (InterruptedException ie) {
-            this.executor.shutdownNow();
-            // Mantiene flag de interrupt
-            Thread.currentThread().interrupt();
+            this.executor.awaitTermination(Long.MAX_VALUE, TimeUnit.DAYS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
+
     }
 }
