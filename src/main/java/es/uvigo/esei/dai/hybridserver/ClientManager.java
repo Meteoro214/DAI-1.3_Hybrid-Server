@@ -32,8 +32,10 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
-     *
-     * @param socket
+     * Constructor that initialices an Instace of ClientManager
+     * 
+     * @param socket a client's socket
+     * @param DAO a saber dios que es esto (TODO) 
      */
     ClientManager(Socket socket, DAO dao) {
         this.socket = socket;
@@ -65,7 +67,8 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
-     *
+     * After getting a request, tthis function gets the method used and sends it to the
+     * coresponding functions to fulfill that request.
      */
     private void procesarRequest() {
         switch (this.request.getMethod()) {
@@ -117,7 +120,7 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
-     *
+     * Creates a default HTTPResponse 
      */
     private void crearResponseDefault() {
         response = new HTTPResponse();
@@ -132,6 +135,7 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
+     * Creates an error 4xx HTTPResponse
      *
      */
     private void crearResponseBR() {
@@ -144,6 +148,7 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
+     * Creates an error 5xx HTTResponse
      *
      */
     private void crearResponseNIM() {
@@ -155,8 +160,9 @@ public class ClientManager implements Runnable {
     }
 
     /**
-     *
-     * @return
+     * Using the array with all teh steps that form an URL to format it so the full URL is a string and not an array of steps.
+     * 
+     * @return Returns and String the is te fully formatted URL with all the steps from the Path array.
      */
     private String getResource(){
         String toRet;
