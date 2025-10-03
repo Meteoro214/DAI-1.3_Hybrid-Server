@@ -43,6 +43,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * TODO Inicializar con los parámetros por defecto
+     * Initializes a HybridServer instance with the default parameters
      */
     public HybridServer() {
        /* TODO cuando funcione la db descomentar
@@ -72,8 +73,8 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     *
-     * @param pages
+     * Initializes a HybridServer instance with a set of pages (set by user) so the user can go through them
+     * @param pages a map with all the server's available pages
      */
     public HybridServer(Map<String, String> pages) {
         this.configurar(8888,50);
@@ -102,7 +103,7 @@ public class HybridServer implements AutoCloseable {
     /**
      * Pre-Implemented.
      *
-     * @return
+     * @return service port
      */
     public int getPort() {
         return SERVICE_PORT;
@@ -165,8 +166,8 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     * Created.
-     *
+     *  Created.
+     *  This function stops the Executor so it does not create any more Client Threads
      */
     private void shutdownExecutor() {
         //El metodo equivale a un join
