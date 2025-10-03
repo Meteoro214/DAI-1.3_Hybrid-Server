@@ -97,16 +97,16 @@ public class HybridServer implements AutoCloseable {
             @Override
             public void run() {
                 System.out.println("Iniciando hilo servidor");
-                try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
+                try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) { //el try cierra el socket antes que se ejecute el hilo, arreglar
                     executor = Executors.newFixedThreadPool(THREAD_NUMBER);
                     while (true) {
-                        try (Socket socket = serverSocket.accept()) {
+                        Socket socket = serverSocket.accept(); //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                             if (stop) break;
-                            else {
+                            else {                            //modificar try cerrar socket al acabar en el hilo TODO meter flush donde haga falta
                                 ClientManager client = new ClientManager(socket,dao);
                                 executor.submit(client);
                             }
-                        }
+
                     }
                 } catch (IOException e) {
                     e.printStackTrace();

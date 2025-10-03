@@ -54,13 +54,19 @@ public class ClientManager implements Runnable {
             // request = new HTTPRequest(reader);
 
             //Procesamiento
-            this.procesarRequest();
-
+           // this.procesarRequest();
+            this.crearResponseDefault();
             response.print(writer);
             //                  } catch (HTTPParseException e) {
             //                    throw new RuntimeException(e);
         } catch (IOException e) { //del print
             e.printStackTrace();
+        }finally {
+            try { //provisional
+                socket.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
         System.out.println("FINALIZANDO CONEXION");
     }
