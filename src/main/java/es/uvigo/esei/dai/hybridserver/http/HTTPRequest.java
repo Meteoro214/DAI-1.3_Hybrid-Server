@@ -135,7 +135,7 @@ public class HTTPRequest {
 
             //Parsear la version
             if (!requestParts[2].equals(HTTPHeaders.HTTP_1_1.getHeader())) throw new HTTPParseException();
-            //se permiten versiones mas modernas??
+            //se permiten versiones mas modernas??  se asume que son 1.1 siempre
             this.HttpVersion = requestParts[2];
 
 
