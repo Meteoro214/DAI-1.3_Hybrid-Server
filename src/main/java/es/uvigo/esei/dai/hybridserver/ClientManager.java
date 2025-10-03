@@ -35,7 +35,7 @@ public class ClientManager implements Runnable {
      * Constructor that initialices an Instace of ClientManager
      * 
      * @param socket a client's socket
-     * @param DAO Una base de datos con las diferentes páginas
+     * @param DAO Data Access Object
      */
     ClientManager(Socket socket, DAO dao) {
         this.socket = socket;

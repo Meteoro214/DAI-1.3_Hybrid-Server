@@ -16,13 +16,12 @@ class DBDAO implements DAO {
     @Override
     public String create(String contenido) {
         char[] uuid = new char[36];
-        try (PreparedStatement statement = this.conn.prepareStatement("INSERT INTO HTML" +
+        try (PreparedStatement statement = this.conn.prepareStatement("INSERT INTO HTTP" +
                 "(uuid ,content) VALUES (?,?)")) {
 
             // Hacer sets en base a cómo se organiza la base de datos
             uuid = UUID.randomUUID().toString().toCharArray();
-            statement.setCharacterStream(0, null);
-            ;
+            statement.setString(1, uuid.toString());
             statement.setString(1, contenido);
 
             int result = statement.executeUpdate();
@@ -37,14 +36,13 @@ class DBDAO implements DAO {
 
     @Override
     public void delete(String id) throws PageNotFoundException {
-         try (PreparedStatement statement = this.conn.prepareStatement("DELETE * FROM HTTP WHERE id = ?")) {
+         try (PreparedStatement statement = this.conn.prepareStatement("DELETE FROM HTTP WHERE id = ?")) {
             statement.setString(1, id);
-            int res = statement.executeUpdate;
+            int res = statement.executeUpdate();
             if(res == -1) throw new PageNotFoundException();
         } catch (SQLException b) {
             b.printStackTrace();
         }
-        return list;
     }
     
 
