@@ -74,10 +74,11 @@ public class HybridServer implements AutoCloseable {
     /**
      * Implemented.
      * Initializes a HybridServer instance with a set of pages (set by user) so the user can go through them
+     *
      * @param pages a map with all the server's available pages
      */
     public HybridServer(Map<String, String> pages) {
-        this.configurar(8888,50);
+        this.configurar(8888, 50);
         dao = new MapDAO(pages);
     }
 
@@ -87,7 +88,7 @@ public class HybridServer implements AutoCloseable {
      * @param properties
      */
     public HybridServer(Properties properties) {
-       this.configurar(Integer.parseInt(properties.getProperty("service.port")),Integer.parseInt(properties.getProperty("numClients")));
+        this.configurar(Integer.parseInt(properties.getProperty("service.port")), Integer.parseInt(properties.getProperty("numClients")));
         //TODO Usar parametros de DB con el dao
     }
 
@@ -95,7 +96,7 @@ public class HybridServer implements AutoCloseable {
      * Created.
      *
      */
-    private void configurar(int port,int numClients){
+    private void configurar(int port, int numClients) {
         this.SERVICE_PORT = port;
         executor = Executors.newFixedThreadPool(numClients);
     }
@@ -122,11 +123,11 @@ public class HybridServer implements AutoCloseable {
                     while (true) {
                         Socket socket = serverSocket.accept();
                         //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
-                            if (stop) break;
-                            else {
-                                ClientManager client = new ClientManager(socket,dao);
-                                executor.submit(client);
-                            }
+                        if (stop) break;
+                        else {
+                            ClientManager client = new ClientManager(socket, dao);
+                            executor.submit(client);
+                        }
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -166,8 +167,8 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     *  Created.
-     *  This function stops the Executor so it does not create any more Client Threads
+     * Created.
+     * This function stops the Executor so it does not create any more Client Threads
      */
     private void shutdownExecutor() {
         //El metodo equivale a un join
