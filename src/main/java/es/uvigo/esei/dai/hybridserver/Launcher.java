@@ -47,11 +47,14 @@ public class Launcher {
             lanzarPorDefecto();
         }
 
-
     }
 
     /**
      * Created.
+     * Starts the server with it's default settings, listening in case the keyword"quit" is used
+     * If the keyword is used the server halts it's operation
+     * 
+     * The server will also halt it's operations if an exception occurs
      */
     private static void lanzarPorDefecto() {
         System.out.println("Configuracion por defecto: ");
@@ -64,7 +67,8 @@ public class Launcher {
         try (HybridServer hybridServer = new HybridServer()) {
             hybridServer.start();
             BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
-            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
+            while (!teclado.readLine().equalsIgnoreCase("quit"))
+                ;
         } catch (IOException e) {
             System.err.println("Se ha producido un error de IO:");
             e.printStackTrace();
@@ -74,18 +78,22 @@ public class Launcher {
 
     /**
      * Created.
-     *
+     * Starts the server with non-default settings, listening in case the keyword "quit" is used
+     * If the keyword is used the server halts it's operation
+     * 
+     * The server will also halt it's operations if an exception occurs
      */
     private static void lanzarConConfiguracion(Properties prop) {
         System.out.println("Configuracion a usar: ");
-        for(String key : prop.stringPropertyNames()){
-            System.out.println(key+"="+prop.getProperty(key));
+        for (String key : prop.stringPropertyNames()) {
+            System.out.println(key + "=" + prop.getProperty(key));
         }
         System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
         try (HybridServer hybridServer = new HybridServer(prop)) {
             hybridServer.start();
             BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
-            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
+            while (!teclado.readLine().equalsIgnoreCase("quit"))
+                ;
         } catch (IOException e) {
             System.err.println("Se ha producido un error de IO:");
             e.printStackTrace();
@@ -95,24 +103,24 @@ public class Launcher {
 
     /**
      * Created.
-     *
-     * @return
+     * Precesses all the properties in the case the server is started with non-default settings
+     * @return Returns a set of properties formated for its use
      */
     private static Properties procesarProperties(String path) {
         Properties toRet = new Properties();
         try {
             toRet.load(new FileInputStream(path));
-            String[] expectedParams = new String[]{"numClients", "port", "db.port", "db.user", "db.password"};
+            String[] expectedParams = new String[] { "numClients", "port", "db.port", "db.user", "db.password" };
             int expected = expectedParams.length;
             int i = 0;
-            while (toRet != null && i<expected){
-                if(!toRet.containsKey(expectedParams[i])){ //faltan parametros
+            while (toRet != null && i < expected) {
+                if (!toRet.containsKey(expectedParams[i])) { // faltan parametros
                     toRet = null;
                 }
                 i++;
             }
         } catch (Exception e) {
-            //Fallo al cargar, indica a main() que cargue parametros por defecto
+            // Fallo al cargar, indica a main() que cargue parametros por defecto
             toRet = null;
         }
         return toRet;
@@ -120,7 +128,7 @@ public class Launcher {
 
     /**
      * Created.
-     *
+     * Custom error message that will show in case you start the server with default settings
      */
     private static void mensajeError() {
         System.err.println("El Launcher debe lanzarse con 0-1 parametros");

@@ -13,6 +13,11 @@ class DBDAO implements DAO {
         this.conn = con;
     }
 
+    /**
+     * Creates a new entry for the server's database
+     * 
+     * @throws SQLException in case something goes wrong during the insertion
+     */ 
     @Override
     public String create(String contenido) {
         char[] uuid = new char[36];
@@ -34,6 +39,12 @@ class DBDAO implements DAO {
         return uuid.toString();
     }
 
+    /**
+     * Deletes a new entry for the server's database
+     * 
+     * @throws SQLException if something goes wrong during the deletion
+     * @throws PageNotFoundException in case the page you're trying to delete does no exists (nothing gets done on the database, no entries get harmed)
+     */ 
     @Override
     public void delete(String id) throws PageNotFoundException {
          try (PreparedStatement statement = this.conn.prepareStatement("DELETE FROM HTTP WHERE id = ?")) {
@@ -42,10 +53,21 @@ class DBDAO implements DAO {
             if(res == -1) throw new PageNotFoundException();
         } catch (SQLException b) {
             b.printStackTrace();
+        } catch(PageNotFoundException e){
+            e.printStackTrace();
         }
     }
     
-
+    /**
+     * Gets the content of an entry 
+     * 
+     * @param id The uuid of the content we want to look for/obtain
+     * 
+     * @throws SQLException if something goes wrong during the Query
+     * @throws PageNotFoundException in case the page you're trying to get something that does not exist (no entries get harmed)
+     * 
+     * @return Returns the content you were looking for
+     */ 
     @Override
     public String get(String id) throws PageNotFoundException {
         String content = null;
@@ -68,6 +90,13 @@ class DBDAO implements DAO {
         return content; 
     }
 
+    /**
+     * Gets all the contents from the database
+     * 
+     * @throws SQLException in case something goes wrong during the Query
+     * 
+     * @return Returns a List with all the contents stored on the database
+     */ 
     @Override
     public List<String> list() {
         List<String> list = new ArrayList<>();
