@@ -18,17 +18,49 @@
 package es.uvigo.esei.dai.hybridserver;
 
 import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Properties;
 
 public class Launcher {
 
     /**
-     * TODO Ejecutar el servidor
+     * Implemented.
      *
      * @param args
      */
     public static void main(String[] args) {
+        if (args.length > 1) {
+            mensajeError();
+        } else if (args.length == 1) {
+            System.out.println("Procesando la configuracion proporcionada...");
+            Properties prop = procesarProperties(args[0]);
+            if (prop != null) {
+                System.out.println("Configuracion aceptada");
+                lanzarConConfiguracion(prop);
+            } else {
+                System.out.println("Configuracion incompleta o mal formateada, se usara la configuracion por defecto");
+                lanzarPorDefecto();
+            }
+        } else {
+            System.out.println("Se usara la configuracion por defecto");
+            lanzarPorDefecto();
+        }
+
+
+    }
+
+    /**
+     * Created.
+     */
+    private static void lanzarPorDefecto() {
+        System.out.println("Configuracion por defecto: ");
+        System.out.println("numClients=50\n" +
+                "port=8888\n" +
+                "db.url=jdbc:mysql://localhost:3306/hstestdb\n" +
+                "db.user=hsdb\n" +
+                "db.password=hsdbpass\n");
         System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
         try (HybridServer hybridServer = new HybridServer()) {
             hybridServer.start();
@@ -39,5 +71,62 @@ public class Launcher {
             e.printStackTrace();
         }
         System.out.println("Finalizando aplicacion");
+    }
+
+    /**
+     * Created.
+     *
+     */
+    private static void lanzarConConfiguracion(Properties prop) {
+        System.out.println("Configuracion a usar: ");
+        for(String key : prop.stringPropertyNames()){
+            System.out.println(key+"="+prop.getProperty(key));
+        }
+        System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
+        try (HybridServer hybridServer = new HybridServer(prop)) {
+            hybridServer.start();
+            BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
+            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
+        } catch (IOException e) {
+            System.err.println("Se ha producido un error de IO:");
+            e.printStackTrace();
+        }
+        System.out.println("Finalizando aplicacion");
+    }
+
+    /**
+     * Created.
+     *
+     * @return
+     */
+    private static Properties procesarProperties(String path) {
+        Properties toRet = new Properties();
+        try {
+            toRet.load(new FileInputStream(path));
+            String[] expectedParams = new String[]{"numClients", "port", "db.port", "db.user", "db.password"};
+            int expected = expectedParams.length;
+            int i = 0;
+            while (toRet != null && i<expected){
+                if(!toRet.containsKey(expectedParams[i])){ //faltan parametros
+                    toRet = null;
+                }
+                i++;
+            }
+        } catch (Exception e) {
+            //Fallo al cargar, indica a main() que cargue parametros por defecto
+            toRet = null;
+        }
+        return toRet;
+    }
+
+    /**
+     * Created.
+     *
+     */
+    private static void mensajeError() {
+        System.err.println("El Launcher debe lanzarse con 0-1 parametros");
+        System.err.println("Sin parametros se lanzara el HybridServer con la configuracion por defecto");
+        System.err.println("1 parametro lanzara el HybridServer con la configuracion indicada");
+        System.err.println("El parametro pasado debe ser un archivo con la configuracion");
     }
 }
