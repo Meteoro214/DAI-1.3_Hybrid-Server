@@ -37,9 +37,16 @@ class DBDAO implements DAO {
 
     @Override
     public void delete(String id) throws PageNotFoundException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+         try (PreparedStatement statement = this.conn.prepareStatement("DELETE * FROM HTTP WHERE id = ?")) {
+            statement.setString(1, id);
+            int res = statement.executeUpdate;
+            if(res == -1) throw new PageNotFoundException();
+        } catch (SQLException b) {
+            b.printStackTrace();
+        }
+        return list;
     }
+    
 
     @Override
     public String get(String id) throws PageNotFoundException {
