@@ -1,0 +1,5 @@
+numClients=51
+port=8887
+db.url=jdbc:mysql://localhost:3306/hstestdb
+db.user=hsdb
+db.password=hsdbpass

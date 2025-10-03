@@ -40,8 +40,7 @@ public class Launcher {
                 System.out.println("Configuracion aceptada");
                 lanzarConConfiguracion(prop);
             } else {
-                System.out.println("Configuracion incompleta o mal formateada, se usara la configuracion por defecto");
-                lanzarPorDefecto();
+                System.out.println("Se ha producido un error al procesar la configuracion, abortando ejecucion");
             }
         } else {
             System.out.println("Se usara la configuracion por defecto");
