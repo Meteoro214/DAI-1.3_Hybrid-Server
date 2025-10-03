@@ -18,7 +18,6 @@
 package es.uvigo.esei.dai.hybridserver;
 
 import es.uvigo.esei.dai.hybridserver.dao.*;
-import es.uvigo.esei.dai.hybridserver.http.*;
 
 import java.io.*;
 import java.net.ServerSocket;
@@ -79,7 +78,7 @@ public class HybridServer implements AutoCloseable {
      */
     public HybridServer(Map<String, String> pages) {
         this.configurar(8888, 50);
-        dao = new MapDAO(pages);
+        dao = new MapHTMLDAO(pages);
     }
 
     /**

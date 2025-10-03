@@ -1,7 +1,13 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
-public interface ResourceController {
+import es.uvigo.esei.dai.hybridserver.dao.DAO;
+
+public abstract class ResourceController {
+    protected DAO dao;
 }
+
+//Plantear como hacer controller
+//procesar directamente en controller todo?
 
 
 //Manejar el http en el clientmanager el resto en el controller?

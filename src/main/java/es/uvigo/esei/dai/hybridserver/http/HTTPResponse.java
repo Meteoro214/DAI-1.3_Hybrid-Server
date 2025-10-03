@@ -32,9 +32,7 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * <p>
      * Creates and initialises an HTTPResponse
-     *
      */
     public HTTPResponse() {
         this.status = null;
@@ -75,7 +73,7 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * setter that sets or HTTP's version
+     * Setter that sets or HTTP's version
      *
      * @param version the version currently on use
      */
@@ -98,7 +96,7 @@ public class HTTPResponse {
      * Setter that sets the contents or the HTTP response
      * This getter also add automatically the content's size header so you don't have to add it manually
      *
-     * @param content the contens you want to send as an HTTP Response
+     * @param content the contents you want to send as an HTTP Response
      */
     public void setContent(String content) {
         this.content = content;
@@ -118,11 +116,11 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * Adds a new parameter to the current map of parameteters
+     * Adds a new parameter to the current map of parameters
      *
      * @param name  name of the parameter (Key)
      * @param value Value of the corresponding parameter (Value)
-     * @return
+     * @return previous value, or null
      */
     public String putParameter(String name, String value) {
         return this.parameters.put(name, value);
@@ -130,10 +128,10 @@ public class HTTPResponse {
 
     /**
      * Implemented.
-     * Checks wether a chain has a certain parameter checking on the Map of parameters
+     * Checks whenever a chain has a certain parameter checking on the Map of parameters
      *
      * @param name Name (Key) of the parameter you want to look for
-     * @return Returns wether the parameter exists in the Map or not
+     * @return Returns whether the parameter exists in the Map or not
      */
     public boolean containsParameter(String name) {
         return this.parameters.containsKey(name);
@@ -163,7 +161,7 @@ public class HTTPResponse {
      * Implemented.
      * Lists all the parameters that are in the Map of parameters
      *
-     * @return A list with al the parameters and they corresponding values
+     * @return A list with all the parameters and their corresponding values
      */
     public List<String> listParameters() {
         List<String> toRet = new ArrayList<>(this.parameters.size());
@@ -182,15 +180,15 @@ public class HTTPResponse {
         //Crea un sb con la HTTPResponse y luego lo escribe en el writer
         //La estructura de un HTTPResponse es:
       /*
-        Version Codigo Status \r\n
+        Version Código Status \r\n
         Header: ValorDeHeader \r\n (tantos como toquen)
         (Si existe contenido)
         \r\n Contenido
 
 
-       Version es HTTP/1.1, Codigo 200 por ejemplo, Status se corresponde al codigo, por ejemplo OK
+       Version es HTTP/1.1, Código 200 por ejemplo, Status se corresponde al código, por ejemplo OK
        Puede haber muchos headers
-       La linea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
+       La línea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
        */
 
         final StringBuilder sb = new StringBuilder();
@@ -199,12 +197,12 @@ public class HTTPResponse {
         for (Map.Entry<String, String> entry : this.getParameters().entrySet()) {
             sb.append(entry.getKey()).append(": ").append(entry.getValue()).append("\r\n");
         }
-        //La linea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
+        //La línea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
         sb.append("\r\n");
         if (this.getContent() != null) {
             sb.append(this.getContent());
         }
-        //la excepcion salta del writer.write si falla algo
+        //la excepción salta del writer.write si falla algo
         writer.write(sb.toString());
     }
 

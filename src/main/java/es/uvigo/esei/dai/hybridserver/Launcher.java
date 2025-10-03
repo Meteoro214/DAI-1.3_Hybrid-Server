@@ -78,8 +78,8 @@ public class Launcher {
      */
     private static void lanzarConConfiguracion(Properties prop) {
         System.out.println("Configuracion a usar: ");
-        for(String key : prop.stringPropertyNames()){
-            System.out.println(key+"="+prop.getProperty(key));
+        for (String key : prop.stringPropertyNames()) {
+            System.out.println(key + "=" + prop.getProperty(key));
         }
         System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
         try (HybridServer hybridServer = new HybridServer(prop)) {
@@ -105,8 +105,8 @@ public class Launcher {
             String[] expectedParams = new String[]{"numClients", "port", "db.port", "db.user", "db.password"};
             int expected = expectedParams.length;
             int i = 0;
-            while (toRet != null && i<expected){
-                if(!toRet.containsKey(expectedParams[i])){ //faltan parametros
+            while (toRet != null && i < expected) {
+                if (!toRet.containsKey(expectedParams[i])) { //faltan parametros
                     toRet = null;
                 }
                 i++;

@@ -38,8 +38,8 @@ public class HTTPRequest {
     private int contentLength;
 
     /**
-     * TODO Completar. Cualquier error en el procesado debe lanzar una HTTPParseException
-     * <p>
+     * TODO fix
+     * Implemented.
      * Creates and initializes a new HTTPRequest object
      *
      * @param reader
@@ -58,12 +58,12 @@ public class HTTPRequest {
             dependiendo del metodo la estructura varía un poco (get va sin body y resourceParameters cambian de sitio)
             Los resourceParameters pueden ir en el cuerpo (en post) o en la resourceChain (post o get, separados por él?)
 
-            el objetivo, o request target,es el path, puede tener distintas formas
+            el objetivo, o request target, es el path, puede tener distintas formas
 
-            por ejemplo METODO  /dir/index.php?param1=value1&city=Ourense  VERSION
+            por ejemplo METODO /dir/index.php?param1=value1&city=Ourense VERSION
             resourceChain = /dir/index.php?param1=value1
             resourceName = dir/index.php
-            resourcePath = {dir,index.php}
+            resourcePath = {dir, index.php}
             resourceParameters = param1=value1 y city=Ourense
          */
 
@@ -111,7 +111,7 @@ public class HTTPRequest {
             }
 
             //Parsear la resourceChain
-            //Puede que haya que hacer mas comprobaciones
+            //Puede que haya que hacer más comprobaciones
             if (requestParts[1].isEmpty()) throw new HTTPParseException();
             this.resourceChain = requestParts[1];
 
@@ -129,7 +129,7 @@ public class HTTPRequest {
                 }
             }
             // "".split(Char) devuelve [""] se pide que devuelva []
-            // ES UN EDGE-CASE DE JAVA (Normalmente se carga las posiciones mas a la derecha vacias),
+            // ES UN EDGE-CASE DE JAVA (Normalmente se carga las posiciones más a la derecha vacías),
             if (resourceName.isEmpty()) resourcePath = " ".split(" ");
             else resourcePath = resourceName.split("/");
 
@@ -139,9 +139,9 @@ public class HTTPRequest {
             this.HttpVersion = requestParts[2];
 
 
-            //Parsear las request headers (si no esta vacio es request, si esta vacio es separador de body), si es null es malformado
+            //Parsear las request headers (si no esta vacío es request, si esta vacío es separador de body), si es null es malformado
             String headerLine = br.readLine();
-            while (headerLine != null && !headerLine.isEmpty()) { //Repite hasta llegar a la linea vacia antes del body o encontrar fin de reader (malformado)
+            while (headerLine != null && !headerLine.isEmpty()) { //Repite hasta llegar a la línea vacía antes del body o encontrar fin de reader (malformado)
                 String[] headerParts = headerLine.split(": ");
                 if (headerParts.length != 2) throw new HTTPParseException();
                 if (headerParts[0].equals(HTTPHeaders.CONTENT_LENGTH.getHeader())) {
@@ -149,7 +149,7 @@ public class HTTPRequest {
                     this.contentLength = Integer.parseInt(headerParts[1]);
                     if (contentLength < 0) throw new HTTPParseException();
                 }
-                //Si esta repetido el header esta mal formado
+                //Si está repetido el header está mal formado
                 if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
 
                 headerLine = br.readLine();
@@ -169,8 +169,8 @@ public class HTTPRequest {
                 if (method == HTTPRequestMethod.POST) {
                     if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
                             && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
-                        //Parsear caracteres no alfanumericos
-                        //Si aparece un %, es un caracter escapado
+                        //Parsear caracteres no alfanuméricos
+                        //Si aparece un %, es un carácter escapado
                         //los espacios se convierten a +
                         content = URLDecoder.decode(content, StandardCharsets.UTF_8);
                     }
@@ -182,7 +182,7 @@ public class HTTPRequest {
                         resourceParameters.put(paramSplit[0], paramSplit[1]);
                     }
                 }
-            } else { //No se espera content pero aun queda para leer
+            } else { //No se espera content, pero aún queda para leer
                 if (br.readLine() != null) throw new HTTPParseException();
             }
         } catch (Exception e) { //Content length existe, pero no es un numero
@@ -223,7 +223,7 @@ public class HTTPRequest {
 
     /**
      * Auxiliary.
-     * @return the lenght of the resourcePath
+     * @return the length of the resourcePath
      */
     public int getResourcePathSize(){
         return this.resourcePath.length;
