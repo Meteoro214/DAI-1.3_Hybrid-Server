@@ -33,20 +33,28 @@ import java.util.stream.Stream;
 import static java.util.stream.Collectors.toMap;
 
 public class HybridServer implements AutoCloseable {
-    //estos hardcodeados quitarlos
-    private static final int SERVICE_PORT = 8888;
+    private int SERVICE_PORT;
     private Thread serverThread;
     private boolean stop;
-    private static final int THREAD_NUMBER = 50;
     private ExecutorService executor;
-    private DAO dao;
+    private DAO dao; //TODO controller
+//<Tener una clase HTML controller y por debajo la HTML DAO
+//Habra 1 para cada recurso
 
     /**
      * TODO Inicializar con los parámetros por defecto
      */
     public HybridServer() {
-        // TODO Inicializar con los parámetros por defecto
+       /* TODO cuando funcione la db descomentar
+          this.configurar(8888,50);
+        //TODO Usar parametros de DB con el dao
+        ("db.url", "jdbc:mysql://localhost:3306/hstestdb");
+        ("db.user", "hsdb");
+        ("db.password", "hsdbpass");
 
+       */
+
+        //TODO en cuanto funcione la DB este constructor TIENE que trabajar con DB
         //Crea un mapa en memoria
         this(Stream.of(new String[][]{
                 // { "uuid", "texto contenido por la página" }
@@ -64,10 +72,11 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * TODO posibles parametros extra
+     *
      * @param pages
      */
     public HybridServer(Map<String, String> pages) {
+        this.configurar(8888,50);
         dao = new MapDAO(pages);
     }
 
@@ -77,7 +86,17 @@ public class HybridServer implements AutoCloseable {
      * @param properties
      */
     public HybridServer(Properties properties) {
-        // TODO Inicializar con los parámetros recibidos
+       this.configurar(Integer.parseInt(properties.getProperty("service.port")),Integer.parseInt(properties.getProperty("numClients")));
+        //TODO Usar parametros de DB con el dao
+    }
+
+    /**
+     * Created.
+     *
+     */
+    private void configurar(int port,int numClients){
+        this.SERVICE_PORT = port;
+        executor = Executors.newFixedThreadPool(numClients);
     }
 
     /**
@@ -90,23 +109,23 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     * TODO
+     * Pre-Implemented & Modified.
+     *
      */
     public void start() {
         this.serverThread = new Thread() {
             @Override
             public void run() {
                 System.out.println("Iniciando hilo servidor");
-                try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) { //el try cierra el socket antes que se ejecute el hilo, arreglar
-                    executor = Executors.newFixedThreadPool(THREAD_NUMBER);
+                try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
                     while (true) {
-                        Socket socket = serverSocket.accept(); //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
+                        Socket socket = serverSocket.accept();
+                        //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                             if (stop) break;
-                            else {                            //modificar try cerrar socket al acabar en el hilo TODO meter flush donde haga falta
+                            else {
                                 ClientManager client = new ClientManager(socket,dao);
                                 executor.submit(client);
                             }
-
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -120,14 +139,12 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     * Pre-Implemented.
-     * Modified.
+     * Pre-Implemented & Modified.
+     *
      */
     @Override
     public void close() {
-        // TODO Si es necesario, añadir el código para liberar otros recursos.
         this.stop = true;
-
 
         try (Socket socket = new Socket("localhost", SERVICE_PORT)) {
             // Esta conexión se hace, simplemente, para "despertar" el hilo servidor
@@ -135,23 +152,24 @@ public class HybridServer implements AutoCloseable {
             throw new RuntimeException(e);
         }
 
-        // Equivalente a .join sobre los hilos del Executor
-        this.shutdownExecutor();
-
         try {
             this.serverThread.join();
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
+        // Equivalente a .join sobre los hilos del Executor
+        this.shutdownExecutor();
+
         this.serverThread = null;
     }
 
     /**
+     * Created.
      *
      */
-    //Equivale a join
     private void shutdownExecutor() {
+        //El metodo equivale a un join
 
         this.executor.shutdownNow(); // Impide que se ejecuten nuevas tareas
 
@@ -161,9 +179,5 @@ public class HybridServer implements AutoCloseable {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-
     }
 }
-
-//<Tener una clase HTML controller y por debajo la HTML DAO
-//Habra 1 para cada recurso
