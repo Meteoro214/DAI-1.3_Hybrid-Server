@@ -17,6 +17,8 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+import es.uvigo.esei.dai.hybridserver.controller.HTMLController;
+import es.uvigo.esei.dai.hybridserver.controller.ResourceController;
 import es.uvigo.esei.dai.hybridserver.dao.*;
 
 import java.io.*;
@@ -36,38 +38,15 @@ public class HybridServer implements AutoCloseable {
     private Thread serverThread;
     private boolean stop;
     private ExecutorService executor;
-    private DAO dao; //TODO controller
-//<Tener una clase HTML controller y por debajo la HTML DAO
-//Habra 1 para cada recurso
+    private ResourceController controller;
 
     /**
-     * TODO Inicializar con los parámetros por defecto
-     * Initializes a HybridServer instance with the default parameters
+     * Implemented.
+     * Initializes a HybridServer instance with the default parameters.
      */
     public HybridServer() {
-       /* TODO cuando funcione la db descomentar
-          this.configurar(8888,50);
-        //TODO Usar parametros de DB con el dao
-        ("db.url", "jdbc:mysql://localhost:3306/hstestdb");
-        ("db.user", "hsdb");
-        ("db.password", "hsdbpass");
-
-       */
-
-        //TODO en cuanto funcione la DB este constructor TIENE que trabajar con DB
-        //Crea un mapa en memoria
-        this(Stream.of(new String[][]{
-                // { "uuid", "texto contenido por la página" }
-                {"6df1047e-cf19-4a83-8cf3-38f5e53f7725", "This is the html page 6df1047e-cf19-4a83-8cf3-38f5e53f7725."},
-                {"79e01232-5ea4-41c8-9331-1c1880a1d3c2", "This is the html page 79e01232-5ea4-41c8-9331-1c1880a1d3c2."},
-                {"a35b6c5e-22d6-4707-98b4-462482e26c9e", "This is the html page a35b6c5e-22d6-4707-98b4-462482e26c9e."},
-                {"3aff2f9c-0c7f-4630-99ad-27a0cf1af137", "This is the html page 3aff2f9c-0c7f-4630-99ad-27a0cf1af137."},
-                {"77ec1d68-84e1-40f4-be8e-066e02f4e373", "This is the html page 77ec1d68-84e1-40f4-be8e-066e02f4e373."},
-                {"8f824126-0bd1-4074-b88e-c0b59d3e67a3", "This is the html page 8f824126-0bd1-4074-b88e-c0b59d3e67a3."},
-                {"c6c80c75-b335-4f68-b7a7-59434413ce6c", "This is the html page c6c80c75-b335-4f68-b7a7-59434413ce6c."},
-                {"f959ecb3-6382-4ae5-9325-8fcbc068e446", "This is the html page f959ecb3-6382-4ae5-9325-8fcbc068e446."},
-                {"2471caa8-e8df-44d6-94f2-7752a74f6819", "This is the html page 2471caa8-e8df-44d6-94f2-7752a74f6819."},
-                {"fa0979ca-2734-41f7-84c5-e40e0886e408", "This is the html page fa0979ca-2734-41f7-84c5-e40e0886e408."}}).collect(toMap(entry -> entry[0], entry -> entry[1])));
+        this.configurar(8888, 50);
+        controller = new HTMLController("jdbc:mysql://localhost:3306/hstestdb","hsdb","hsdbpass");
     }
 
     /**
@@ -78,17 +57,17 @@ public class HybridServer implements AutoCloseable {
      */
     public HybridServer(Map<String, String> pages) {
         this.configurar(8888, 50);
-        dao = new MapHTMLDAO(pages);
+        controller = new HTMLController(pages);
     }
 
     /**
-     * TODO Inicializar con los parámetros recibidos
+     * Implemented.
      *
      * @param properties
      */
     public HybridServer(Properties properties) {
         this.configurar(Integer.parseInt(properties.getProperty("service.port")), Integer.parseInt(properties.getProperty("numClients")));
-        //TODO Usar parametros de DB con el dao
+        controller = new HTMLController(properties.getProperty("db.url"),properties.getProperty("db.user"),properties.getProperty("db.password"));
     }
 
     /**
@@ -124,7 +103,7 @@ public class HybridServer implements AutoCloseable {
                         //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                         if (stop) break;
                         else {
-                            ClientManager client = new ClientManager(socket, dao);
+                            ClientManager client = new ClientManager(socket, controller);
                             executor.submit(client);
                         }
                     }
