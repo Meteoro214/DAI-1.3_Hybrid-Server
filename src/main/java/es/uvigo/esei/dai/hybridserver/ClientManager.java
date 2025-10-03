@@ -141,7 +141,7 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
-     * Creates an error 4xx HTTPResponse
+     * Creates an error 400 HTTPResponse
      *
      */
     private void crearResponseBR() {
@@ -154,7 +154,7 @@ public class ClientManager implements Runnable {
 
     /**
      * Implemented.
-     * Creates an error 5xx HTTResponse
+     * Creates an error 501 HTTResponse
      *
      */
     private void crearResponseNIM() {
