@@ -57,7 +57,7 @@ public class Launcher {
      * Created.
      * Starts the server with it's default settings, listening in case the keyword"quit" is used
      * If the keyword is used the server halts it's operation
-     *
+     * <p>
      * The server will also halt it's operations if an exception occurs
      */
     private static void lanzarPorDefecto() {
@@ -83,7 +83,7 @@ public class Launcher {
      * Created.
      * Starts the server with non-default settings, listening in case the keyword "quit" is used
      * If the keyword is used the server halts it's operation
-     *
+     * <p>
      * The server will also halt it's operations if an exception occurs
      */
     private static void lanzarConConfiguracion(Properties prop) {
@@ -106,13 +106,14 @@ public class Launcher {
     /**
      * Created.
      * Precesses all the properties in the case the server is started with non-default settings
+     *
      * @return Returns a set of properties formated for its use
      */
     private static Properties procesarProperties(String path) {
         Properties toRet = new Properties();
         try {
             toRet.load(new FileInputStream(path));
-            String[] expectedParams = new String[] { "numClients", "port", "db.port", "db.user", "db.password" };
+            String[] expectedParams = new String[]{"numClients", "port", "db.port", "db.user", "db.password"};
             int expected = expectedParams.length;
             int i = 0;
             while (toRet != null && i < expected) {
