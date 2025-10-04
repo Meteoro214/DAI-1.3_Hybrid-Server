@@ -23,6 +23,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Properties;
 
+/**
+ * TODO document
+ * Implemented.
+ */
 public class Launcher {
 
     /**
@@ -52,6 +56,7 @@ public class Launcher {
 
     /**
      * Created.
+     *
      */
     private static void lanzarPorDefecto() {
         System.out.println("Configuracion por defecto: ");

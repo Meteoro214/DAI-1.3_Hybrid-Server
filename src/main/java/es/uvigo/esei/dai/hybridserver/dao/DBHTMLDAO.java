@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * TODO
+ * Created.
+ * Class that represents an HTMLDAO that works with databases.
+ */
 class DBHTMLDAO implements HTMLDAO {
 
     private final Connection conn;

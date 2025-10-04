@@ -17,9 +17,7 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
-import es.uvigo.esei.dai.hybridserver.controller.HTMLController;
-import es.uvigo.esei.dai.hybridserver.controller.ResourceController;
-import es.uvigo.esei.dai.hybridserver.dao.*;
+import es.uvigo.esei.dai.hybridserver.controller.*;
 
 import java.io.*;
 import java.net.ServerSocket;
@@ -29,16 +27,17 @@ import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Stream;
 
-import static java.util.stream.Collectors.toMap;
-
+/**
+ * TODO document
+ * Implemented.
+ */
 public class HybridServer implements AutoCloseable {
     private int SERVICE_PORT;
     private Thread serverThread;
     private boolean stop;
     private ExecutorService executor;
-    private ResourceController controller;
+    private final HTMLController htmlController;
 
     /**
      * Implemented.
@@ -46,7 +45,7 @@ public class HybridServer implements AutoCloseable {
      */
     public HybridServer() {
         this.configurar(8888, 50);
-        controller = new HTMLController("jdbc:mysql://localhost:3306/hstestdb","hsdb","hsdbpass");
+        htmlController = new HTMLController("jdbc:mysql://localhost:3306/hstestdb", "hsdb", "hsdbpass");
     }
 
     /**
@@ -57,7 +56,7 @@ public class HybridServer implements AutoCloseable {
      */
     public HybridServer(Map<String, String> pages) {
         this.configurar(8888, 50);
-        controller = new HTMLController(pages);
+        htmlController = new HTMLController(pages);
     }
 
     /**
@@ -67,12 +66,12 @@ public class HybridServer implements AutoCloseable {
      */
     public HybridServer(Properties properties) {
         this.configurar(Integer.parseInt(properties.getProperty("service.port")), Integer.parseInt(properties.getProperty("numClients")));
-        controller = new HTMLController(properties.getProperty("db.url"),properties.getProperty("db.user"),properties.getProperty("db.password"));
+        htmlController = new HTMLController(properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password"));
     }
 
     /**
      * Created.
-     *
+     * Configures the port and number of clients
      */
     private void configurar(int port, int numClients) {
         this.SERVICE_PORT = port;
@@ -103,7 +102,7 @@ public class HybridServer implements AutoCloseable {
                         //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                         if (stop) break;
                         else {
-                            ClientManager client = new ClientManager(socket, controller);
+                            ServiceThread client = new ServiceThread(socket, htmlController);
                             executor.submit(client);
                         }
                     }

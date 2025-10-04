@@ -25,6 +25,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * TODO fix constructor
+ */
 public class HTTPRequest {
 
     private HTTPRequestMethod method;

@@ -1,17 +1,17 @@
 package es.uvigo.esei.dai.hybridserver;
 
 
-import es.uvigo.esei.dai.hybridserver.controller.ResourceController;
-import es.uvigo.esei.dai.hybridserver.dao.DAO;
+import es.uvigo.esei.dai.hybridserver.controller.*;
 import es.uvigo.esei.dai.hybridserver.http.*;
 
 import java.io.*;
 import java.net.Socket;
 
 /**
- *
+ * TODO all
+ * Created.
  */
-public class ClientManager implements Runnable {
+public class ServiceThread implements Runnable {
 
     private final Socket socket;
     private HTTPRequest request;
@@ -38,7 +38,7 @@ public class ClientManager implements Runnable {
      * @param socket a client's socket
      * @param DAO Data Access Object
      */
-    ClientManager(Socket socket, ResourceController controller) {
+    ServiceThread(Socket socket, ResourceController controller) {
         this.socket = socket;
         this.controller = controller;
     }
@@ -137,7 +137,7 @@ public class ClientManager implements Runnable {
         response.setStatus(HTTPResponseStatus.S200);
         
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.setContent(ClientManager.DEFAULT_PAGE);
+        response.setContent(ServiceThread.DEFAULT_PAGE);
     }
 
     /**

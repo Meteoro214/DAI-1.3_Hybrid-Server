@@ -2,6 +2,9 @@ package es.uvigo.esei.dai.hybridserver.dao;
 
 import java.util.*;
 
+/**
+ * TODO document
+ */
 public class MapHTMLDAO implements HTMLDAO {
 
     private Map<String, String> map;

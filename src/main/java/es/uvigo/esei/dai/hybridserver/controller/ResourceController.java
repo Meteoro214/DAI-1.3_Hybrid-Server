@@ -2,6 +2,9 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 
+/**
+ * TODO
+ */
 public abstract class ResourceController {
     protected DAO dao;
 }

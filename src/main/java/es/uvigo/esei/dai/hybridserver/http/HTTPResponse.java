@@ -22,6 +22,10 @@ import java.io.StringWriter;
 import java.io.Writer;
 import java.util.*;
 
+/**
+ * Implemented.
+ * Class that represents an HTTP Response.
+ */
 public class HTTPResponse {
 
     private HTTPResponseStatus status;
@@ -173,7 +177,7 @@ public class HTTPResponse {
      * Implemented,
      * Creates a StringBuilder with the corresponding HTTPResponse and sends it to the writer
      *
-     * @param writer
+     * @param writer the writer where the Response is sent.
      * @throws IOException This is thrown in case something goes wrong with the writer.write() instruction
      */
     public void print(Writer writer) throws IOException {
