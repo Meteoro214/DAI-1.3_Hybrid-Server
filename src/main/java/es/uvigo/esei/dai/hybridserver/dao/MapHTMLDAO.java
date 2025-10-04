@@ -7,7 +7,7 @@ import java.util.*;
  */
 public class MapHTMLDAO implements HTMLDAO {
 
-    private Map<String, String> map;
+    private final Map<String, String> map;
 
     public MapHTMLDAO() {
         this(new HashMap<>());
@@ -19,7 +19,7 @@ public class MapHTMLDAO implements HTMLDAO {
 
     @Override
     public String create(String contenido) {
-        String id = UUID.randomUUID().toString();
+        String id = createUUID();
         map.put(id, contenido);
         return id;
     }
@@ -41,7 +41,12 @@ public class MapHTMLDAO implements HTMLDAO {
     }
 
     @Override
-    public List<String> list() {
+    public List<String> listUUID() {
         return new ArrayList<>(map.keySet());
+    }
+
+    @Override
+    public String createUUID() {
+        return UUID.randomUUID().toString();
     }
 }

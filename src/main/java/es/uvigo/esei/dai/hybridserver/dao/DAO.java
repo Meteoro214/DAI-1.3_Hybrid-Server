@@ -21,6 +21,7 @@ public interface DAO {
 
     public String get(String id) throws PageNotFoundException;
 
-    public List<String> list();
+    public List<String> listUUID();
 
+    public String createUUID();
 }
