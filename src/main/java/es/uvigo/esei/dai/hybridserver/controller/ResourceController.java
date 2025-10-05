@@ -15,12 +15,19 @@ public abstract class ResourceController {
         return this.dao.create(contenido);
     }
 
-    public void DELETE(String id) throws PageNotFoundException, RuntimeException{
-        this.dao.delete(id);
+    public void DELETE(String id) throws RuntimeException{
+        try {
+            this.dao.delete(id);
+        } catch (PageNotFoundException e) {
+        }
     }
 
-    public String GET(String id) throws PageNotFoundException, RuntimeException{
-        return this.dao.get(id);
+    public String GET(String id) throws  RuntimeException{
+        try {
+            return this.dao.get(id);
+        } catch (PageNotFoundException e) {
+
+        }
     }
 
 
@@ -35,3 +42,5 @@ public abstract class ResourceController {
 
 
 //Manejar el http en el clientmanager el resto en el controller?
+
+//El controller maneja esto y devuelve el contenido, el hilo crea las http y enruta

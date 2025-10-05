@@ -187,12 +187,13 @@ public class HTTPResponse {
         Version Código Status \r\n
         Header: ValorDeHeader \r\n (tantos como toquen)
         (Si existe contenido)
-        \r\n Contenido
+        \r\n
+         Contenido
 
 
        Version es HTTP/1.1, Código 200 por ejemplo, Status se corresponde al código, por ejemplo OK
        Puede haber muchos headers
-       La línea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
+       La línea en blanco antes del contenido  es obligatoria aun sin contenido
        */
 
         final StringBuilder sb = new StringBuilder();
@@ -201,7 +202,7 @@ public class HTTPResponse {
         for (Map.Entry<String, String> entry : this.getParameters().entrySet()) {
             sb.append(entry.getKey()).append(": ").append(entry.getValue()).append("\r\n");
         }
-        //La línea en blanco antes del contenido CREO que es obligatoria aun sin contenido, google no ayuda
+        //La línea en blanco antes del contenido es obligatoria
         sb.append("\r\n");
         if (this.getContent() != null) {
             sb.append(this.getContent());

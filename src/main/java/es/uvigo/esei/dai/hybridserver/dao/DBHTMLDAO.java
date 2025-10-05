@@ -9,7 +9,7 @@ import java.util.UUID;
  * Created.
  * Class that represents an HTMLDAO that works with databases.
  */
-class DBHTMLDAO implements HTMLDAO {
+public class DBHTMLDAO implements HTMLDAO {
 
     private final String DB_URL;
     private final String DB_USER;
@@ -20,7 +20,6 @@ class DBHTMLDAO implements HTMLDAO {
         this.DB_USER = user;
         this.DB_PASSWORD = pass;
     }
-
 
     /**
      * Creates a new entry for the server's database.

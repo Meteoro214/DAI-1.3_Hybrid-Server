@@ -16,7 +16,7 @@ public class ServiceThread implements Runnable {
     private final Socket socket;
     private HTTPRequest request;
     private HTTPResponse response;
-    private ResourceController controller;
+    private HTMLController htmlController;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
@@ -32,18 +32,19 @@ public class ServiceThread implements Runnable {
 
 
     /**
-     * Implemented.
-     * Constructor that initialices an Instace of ClientManager
+     * Created.
+     * Constructor that initializes an Instance of ServiceThread
      * 
      * @param socket a client's socket
-     * @param DAO Data Access Object
+     * @param htmlController the HTML controller
      */
-    ServiceThread(Socket socket, ResourceController controller) {
+    ServiceThread(Socket socket, HTMLController htmlController) {
         this.socket = socket;
-        this.controller = controller;
+        this.htmlController = htmlController;
     }
 
     /**
+     * Created.
      * TODO
      */
     @Override
@@ -73,9 +74,9 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * Implemented.
-     * After getting a request, tthis function gets the method used and sends it to the
-     * coresponding functions to fulfill that request.
+     * Created.
+     * After getting a request, this function gets the method used and sends it to the
+     * corresponding functions to fulfill that request.
      */
     private void procesarRequest() {
         switch (this.request.getMethod()) {

@@ -34,9 +34,9 @@ import java.util.concurrent.TimeUnit;
  */
 public class HybridServer implements AutoCloseable {
     private int SERVICE_PORT;
-    private Thread serverThread;
     private boolean stop;
-    private ExecutorService executor;
+    private Thread serverThread;
+    private  ExecutorService executor;
     private final HTMLController htmlController;
 
     /**
