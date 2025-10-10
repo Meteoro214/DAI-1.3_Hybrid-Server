@@ -6,7 +6,7 @@ import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import java.util.List;
 
 /**
- * TODO
+ * TODO docyument
  */
 public abstract class ResourceController {
     protected DAO dao;
@@ -49,13 +49,16 @@ public abstract class ResourceController {
     /**
      * 
     * */
-    public String GET(String id) throws RuntimeException {
+    public String GET(String id) throws InternalServerErrorException {
+        String toRet;
         try {
-            return this.dao.get(id);
+            toRet =  this.dao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
         } catch (PageNotFoundException e) {
-
+            toRet = null;
         }
-        return null;
+        return toRet;
     }
 
 
@@ -64,11 +67,3 @@ public abstract class ResourceController {
     }
 
 }
-
-//Plantear como hacer controller
-//procesar directamente en controller todo?
-
-
-//Manejar el http en el clientmanager el resto en el controller?
-
-//El controller maneja esto y devuelve el contenido, el hilo crea las http y enruta

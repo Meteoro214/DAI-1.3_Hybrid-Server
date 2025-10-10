@@ -108,9 +108,13 @@ public class ServiceThread implements Runnable {
                 }else{
                     String uuid = request.getResourceParameters().get("uuid");
                     if (uuid == null){
-                        crearResponse404();
+                        crearResponse400();
                     } else{
-                        crearResponseGET(uuid);
+                        String content = htmlController.GET(uuid);
+                        if (content == null){
+                            crearResponse404();
+                        } else{
+                        crearResponseGET(content);}
                     }
                 }
                 break;
@@ -185,13 +189,13 @@ public class ServiceThread implements Runnable {
 
     }
 
-    private void crearResponseGET(String uuid) {
+    private void crearResponseGET(String content) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.setContent(htmlController.GET(uuid));
+        response.setContent(content);
 
     }
 

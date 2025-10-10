@@ -61,16 +61,10 @@ public class HTMLController extends ResourceController {
         return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
     }
 
-    /**
-     * @param id
-     * @return
-     */
-    private String crearHiperLink(String id) {
-        return null;
-    }
+
 
     /**
-     * TODO
+     * TODO doc
      * @param id
      * @return
      */
@@ -79,5 +73,14 @@ public class HTMLController extends ResourceController {
     }
 
     public String GETList() {
+    // TODO
+    }
+
+    /**
+     * @param id
+     * @return
+     */
+    private String crearHiperLink(String id) {
+        return null;
     }
 }
