@@ -27,6 +27,9 @@ public abstract class ResourceController {
         return toRet;
     }
 
+    /**
+     * TODO Document once its done
+    * */
     public void DELETE(String id) throws RuntimeException {
         try {
             this.dao.delete(id);

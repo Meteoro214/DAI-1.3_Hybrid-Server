@@ -105,6 +105,10 @@ public class ServiceThread implements Runnable {
     /**
      * Created.
      * TODO doc (no hay respuesta default)
+     * Creates the corresponding response for the POST Method
+     *      The corresponding result if the resource is an html
+     *      400 (bad response) error code if it's a XML
+     * @throws InternalServerErrorException In case something goes wrong
      */
     private void POST() throws InternalServerErrorException{
         switch (getResource()) {
@@ -139,7 +143,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO DOCUMENT
+     * Creates a new HTTPResponse for the POST Method with the code 200 OK
      */
     private void crearResponsePOST(String id){
         response = new HTTPResponse();
@@ -191,8 +195,8 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
-     * TODO posiblemente deprecar
      * Creates an error 501 Not Implemented HTTResponse
+     * @deprecated
      */
     private void crearResponse501() {
         response = new HTTPResponse();
@@ -201,9 +205,9 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
-     * TODO doc
+     * Creates the default headers for the corresponding HTTPResponse status
      *
-     * @param status
+     * @param status the HTTP Response status
      */
     private void crearDefaultHeaders(HTTPResponseStatus status) {
         response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
