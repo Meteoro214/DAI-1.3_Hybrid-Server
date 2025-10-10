@@ -19,12 +19,11 @@ public class ServiceThread implements Runnable {
     private HTMLController htmlController;
 
 
-
     /**
      * Created.
      * Constructor that initializes an Instance of ServiceThread
      *
-     * @param socket a client's socket
+     * @param socket         a client's socket
      * @param htmlController the HTML controller
      */
     ServiceThread(Socket socket, HTMLController htmlController) {
@@ -105,7 +104,7 @@ public class ServiceThread implements Runnable {
      * Created.
      * TODO doc (no hay respuesta default)
      */
-    private void POST() throws InternalServerErrorException{
+    private void POST() throws InternalServerErrorException {
         switch (getResource()) {
             case "html":
                 String id = htmlController.POST(request.getContent());
@@ -126,8 +125,17 @@ public class ServiceThread implements Runnable {
     private void DELETE() {
         switch (getResource()) {
             case "html":
+                String uuid = request.getResourceParameters().get(("uuid"));
+                if (uuid == null) this.crearResponse400();
+                else {
+                    boolean borrado = htmlController.DELETE(uuid);
+                    if (!borrado) {
+                        crearResponse404();
+                    } else {
+                        crearResponseDELETE(uuid);
+                    }
+                }
                 break;
-            //un case para si accede a la raiz?
             case "xml":
             default:
                 this.crearResponse400();
@@ -135,12 +143,26 @@ public class ServiceThread implements Runnable {
         }
     }
 
+    /**
+     * Created.
+     * TODO DOCUMENT
+     */
+    private void crearResponseDELETE(String id) {
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(HTTPResponseStatus.S200);
+
+        //Recupera el contenido a mostrar
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
+        response.setContent(htmlController.getDeleteResponsePage(id));
+
+    }
+
 
     /**
      * Created.
      * TODO DOCUMENT
      */
-    private void crearResponsePOST(String id){
+    private void crearResponsePOST(String id) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 

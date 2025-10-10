@@ -2,6 +2,8 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DBHTMLDAO;
 import es.uvigo.esei.dai.hybridserver.dao.MapHTMLDAO;
+import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+
 import java.util.Map;
 
 /**
@@ -29,17 +31,15 @@ public class HTMLController extends ResourceController {
 
 
     /**
-     *
      * @param url
      * @param user
      * @param pass
      */
-    public HTMLController(String url,String user,String pass) {
-        super.dao = new DBHTMLDAO(url,user,pass);
+    public HTMLController(String url, String user, String pass) {
+        super.dao = new DBHTMLDAO(url, user, pass);
     }
 
     /**
-     *
      * @param pages
      */
     public HTMLController(Map<String, String> pages) {
@@ -47,28 +47,34 @@ public class HTMLController extends ResourceController {
     }
 
     /**
-     *
      * @return
      */
-    public String getDefaultPage(){
+    public String getDefaultPage() {
         return DEFAULT_PAGE;
     }
 
     /**
-     *
      * @param id
      * @return
      */
-    public String getPostResponsePage(String id){
-        return POST_PAGE_START + crearHiperLink(id)+PAGE_ENDING;
+    public String getPostResponsePage(String id) {
+        return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
     }
 
     /**
-     *
      * @param id
      * @return
      */
-    private String crearHiperLink(String id){
+    private String crearHiperLink(String id) {
         return null;
+    }
+
+    /**
+     * TODO
+     * @param id
+     * @return
+     */
+    public String getDeleteResponsePage(String id) {
+        return DELETE_PAGE_START + id + PAGE_ENDING;
     }
 }
