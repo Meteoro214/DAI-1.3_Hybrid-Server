@@ -26,7 +26,7 @@ public class DBHTMLDAO implements HTMLDAO {
      *
      * @param contenido the HTML page
      * @return the assigned ID
-     * @throws RuntimeException if an error occurs
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public String create(String contenido) throws RuntimeException {
@@ -51,8 +51,8 @@ public class DBHTMLDAO implements HTMLDAO {
     /**
      * Deletes a new entry for the server's database.
      *
-     * @throws PageNotFoundException in case the page you're trying to delete does no exists (nothing gets done on the database, no entries get harmed)
-     * @throws RuntimeException      if an error occurs
+     * @throws PageNotFoundException in case the page you're trying to delete does not exist (nothing gets done on the database, no entries get harmed)
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public void delete(String id) throws PageNotFoundException, RuntimeException {
@@ -74,7 +74,7 @@ public class DBHTMLDAO implements HTMLDAO {
      * @param id The uuid of the content we want to look for/obtain
      * @return Returns the content you were looking for or null if an error occurs
      * @throws PageNotFoundException in case the page you're trying to get something that does not exist (no entries get harmed)
-     * @throws RuntimeException      if an error occurs
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public String get(String id) throws PageNotFoundException, RuntimeException {
@@ -100,7 +100,7 @@ public class DBHTMLDAO implements HTMLDAO {
      * Gets all the UUIDs from the database
      *
      * @return Returns a List with all the contents stored on the database
-     * @throws RuntimeException if an error occurs
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public List<String> listUUID() throws RuntimeException {

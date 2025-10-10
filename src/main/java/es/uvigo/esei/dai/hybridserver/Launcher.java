@@ -31,7 +31,7 @@ public class Launcher {
     /**
      * Implemented.
      * Launches the server so it can start its operations
-     * @param args
+     * @param args just a bunch of arguments
      */
     public static void main(String[] args) {
         if (args.length > 1) {
@@ -55,10 +55,9 @@ public class Launcher {
 
     /**
      * Created.
-     * Starts the server with it's default settings, listening in case the keyword "quit" is used
+     * Starts the server with its default settings, listening in case the keyword "quit" is used
      * If the keyword is used the server halts it's operation
-     *
-     * The server will also halt it's operations if an exception occurs/gets thrown
+     * The server will also halt its operations if an exception occurs/gets thrown
      */
     private static void lanzarPorDefecto() {
         System.out.println("Configuracion por defecto: ");
@@ -83,7 +82,6 @@ public class Launcher {
      * Created.
      * Starts the server with non-default settings, listening in case the keyword "quit" is used
      * If the keyword is used the server halts it's operation
-     * <p>
      * The server will also halt its operations if an exception occurs/gets throwns
      */
     private static void lanzarConConfiguracion(Properties prop) {
