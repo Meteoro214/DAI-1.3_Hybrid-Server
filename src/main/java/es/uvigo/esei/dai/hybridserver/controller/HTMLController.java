@@ -77,4 +77,7 @@ public class HTMLController extends ResourceController {
     public String getDeleteResponsePage(String id) {
         return DELETE_PAGE_START + id + PAGE_ENDING;
     }
+
+    public String GETList() {
+    }
 }

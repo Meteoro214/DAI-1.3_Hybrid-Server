@@ -8,7 +8,7 @@ import java.io.*;
 import java.net.Socket;
 
 /**
- * TODO all
+ * TODO Document
  * Created.
  */
 public class ServiceThread implements Runnable {
@@ -85,7 +85,7 @@ public class ServiceThread implements Runnable {
                 case TRACE:
                 case OPTIONS:
                 case CONNECT:
-                    this.crearResponse501();
+                    this.crearResponse501(); //TODO deprecated
             }
         } catch (InternalServerErrorException e) {
             this.crearResponse500();
@@ -93,13 +93,36 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO esta incompleto
+     * TODO esta incompleto  TODO ESTA HECHO
      * tus muertos
      */
     private void GET() {
-        crearResponseDefault();
+        switch (getResource()) {
+            case "/":
+                crearResponseDefault();
+                break;
+            case "html":
+                boolean list = request.getResourceParameters().isEmpty();
+                if (list){
+                    crearResponseGETList();
+                }else{
+                    String uuid = request.getResourceParameters().get("uuid");
+                    if (uuid == null){
+                        crearResponse404();
+                    } else{
+                        crearResponseGET(uuid);
+                    }
+                }
+                break;
+            case "xml":
+            default:
+                this.crearResponse400();
+                break;
+        }
 
     }
+
+
 
     /**
      * Created.
@@ -158,7 +181,23 @@ public class ServiceThread implements Runnable {
 
     }
 
+    private void crearResponseGET(String uuid) {
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
+        //Recupera el contenido a mostrar
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
+        response.setContent(htmlController.GET(uuid));
+
+    }
+
+    private void crearResponseGETList() {
+        this.crearDefaultHeaders(HTTPResponseStatus.S200);
+
+        //Recupera el contenido a mostrar
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
+        response.setContent(htmlController.GETList());
+    }
     /**
      * Created.
      * TODO DOCUMENT
@@ -214,6 +253,7 @@ public class ServiceThread implements Runnable {
     /**
      * Implemented.
      * TODO posiblemente deprecar
+     * TODO DEPRECAR ERRORES NO INDICADOS
      * Creates an error 501 Not Implemented HTTResponse
      */
     private void crearResponse501() {
