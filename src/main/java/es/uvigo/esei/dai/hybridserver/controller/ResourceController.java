@@ -27,15 +27,24 @@ public abstract class ResourceController {
         return toRet;
     }
 
+
     /**
      * TODO Document once its done
-    * */
-    public void DELETE(String id) throws RuntimeException {
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    public boolean DELETE(String id) throws InternalServerErrorException {
+        boolean toRet = true;
         try {
             this.dao.delete(id);
-        } catch (PageNotFoundException e) { //Runtime es error interno (conexion), hacer algo para que no encuentra
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = false;
         }
-    } //cambiar a boolean?, false es not found Runtime es internal error
+        return toRet;
+    }
 
     public String GET(String id) throws RuntimeException {
         try {
