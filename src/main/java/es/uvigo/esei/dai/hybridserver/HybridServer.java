@@ -29,7 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * TODO document
+ * TODO document how in the fuck do i document this
  * Implemented.
  */
 public class HybridServer implements AutoCloseable {
@@ -61,9 +61,9 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * Initializes a HybridServer instance with a set of properties (set by user) and connects to the database (added within the parameters)
+     * Initializes a HybridServer instance with a set of properties (set by user on a file) and connects to the database (added within the parameters)
      *
-     * @param properties
+     * @param properties all the corresponding properties provided by the properties file
      */
     public HybridServer(Properties properties) {
         this.configurar(Integer.parseInt(properties.getProperty("service.port")), Integer.parseInt(properties.getProperty("numClients")));
