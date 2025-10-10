@@ -95,6 +95,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * TODO esta incompleto
+     * tus muertos
      */
     private void GET() {
         crearResponseDefault();
