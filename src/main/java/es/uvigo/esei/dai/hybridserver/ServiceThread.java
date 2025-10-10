@@ -24,7 +24,7 @@ public class ServiceThread implements Runnable {
      * Created.
      * Constructor that initializes an Instance of ServiceThread
      *
-     * @param socket         a client's socket
+     * @param socket a client's socket
      * @param htmlController the HTML controller
      */
     ServiceThread(Socket socket, HTMLController htmlController) {
@@ -34,7 +34,9 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO
+     * TODO (I'll do this one once it's implemented) It is now implemented
+     *
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public void run() {
@@ -92,7 +94,7 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO
+     * TODO esta incompleto
      */
     private void GET() {
         crearResponseDefault();
@@ -101,7 +103,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO doc
+     * TODO doc (no hay respuesta default)
      */
     private void POST() throws InternalServerErrorException{
         switch (getResource()) {
@@ -118,6 +120,8 @@ public class ServiceThread implements Runnable {
 
     /**
      * TODO
+     * Creates the corresponding responses to the DELETE Method
+     * If something fails it will create the HTTP 400 response (TODO que es lo que falla?)
      */
     private void DELETE() {
         switch (getResource()) {
@@ -147,7 +151,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
-     * Creates a default HTTPResponse
+     * Creates a default HTTPResponse (200 OK)
      */
     private void crearResponseDefault() {
         response = new HTTPResponse();
@@ -208,7 +212,7 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * Using the array with all the steps that form an URL to format it so the full URL is a string and not an array of steps.
+     * Using the array with all the steps that form a URL to format it so the full URL is a string and not an array of steps.
      *
      * @return Returns and String the is te fully formatted URL with all the steps from the Path array.
      */
