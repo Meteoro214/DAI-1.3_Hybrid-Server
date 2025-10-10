@@ -41,7 +41,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * Initializes a HybridServer instance with the default parameters.
+     * Initializes a HybridServer instance with the default parameters and connects to the database.
      */
     public HybridServer() {
         this.configurar(8888, 50);
@@ -61,6 +61,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
+     * Initializes a HybridServer instance with a set of properties (set by user) and connects to the database (added within the parameters)
      *
      * @param properties
      */
@@ -71,7 +72,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Created.
-     * Configures the port and number of clients
+     * Configures the port and number of clients allowed access simultaneously
      */
     private void configurar(int port, int numClients) {
         this.SERVICE_PORT = port;
@@ -80,7 +81,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Pre-Implemented.
-     *
+     *  Gives you the default service port
      * @return service port
      */
     public int getPort() {
@@ -89,7 +90,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Pre-Implemented & Modified.
-     *
+     * Starts the root thread (server Thread)
      */
     public void start() {
         this.serverThread = new Thread() {
@@ -119,7 +120,9 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Pre-Implemented & Modified.
+     * Closes the server thread, joining all the service threads onto to main one before shutting everything down
      *
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public void close() {
@@ -146,6 +149,7 @@ public class HybridServer implements AutoCloseable {
     /**
      * Created.
      * This function stops the Executor so it does not create any more Client Threads
+     *
      */
     private void shutdownExecutor() {
         //El metodo equivale a un join

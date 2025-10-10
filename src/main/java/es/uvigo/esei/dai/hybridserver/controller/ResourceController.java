@@ -28,6 +28,7 @@ public abstract class ResourceController {
         } catch (PageNotFoundException e) {
 
         }
+        return null;
     }
 
 

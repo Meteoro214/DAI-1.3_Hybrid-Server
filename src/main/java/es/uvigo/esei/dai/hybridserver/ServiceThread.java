@@ -45,7 +45,9 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO
+     * TODO (I'll do this one once it's implemented)
+     *
+     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public void run() { //No funciona porque el socket se cierra al estar en un try catch
@@ -100,6 +102,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * TODO
+     * Creates the default response for the GET Method
      */
     private void GET() {
         crearResponseDefault();
@@ -107,12 +110,15 @@ public class ServiceThread implements Runnable {
 
     /**
      * TODO
+     * Creates the default response for the POST Method
      */
     private void POST() {
     }
 
     /**
      * TODO
+     * Creates the corresponding responses to the DELETE Mehtod
+     * If something fails it will create the HTTPError400 response
      */
     private void DELETE() {
         switch (getResource()) {
@@ -128,7 +134,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
-     * Creates a default HTTPResponse 
+     * Creates a default HTTPResponse (200 OK)
      */
     private void crearResponseDefault() {
         response = new HTTPResponse();
@@ -168,7 +174,7 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * Using the array with all teh steps that form an URL to format it so the full URL is a string and not an array of steps.
+     * Using the array with all teh steps that form a URL to format it so the full URL is a string and not an array of steps.
      * 
      * @return Returns and String the is te fully formatted URL with all the steps from the Path array.
      */
