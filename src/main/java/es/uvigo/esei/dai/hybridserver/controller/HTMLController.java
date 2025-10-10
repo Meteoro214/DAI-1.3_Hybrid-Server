@@ -7,15 +7,68 @@ import java.util.Map;
 /**
  * Created.
  * Class that implements a controller for HTML resources.
+ * TODO Document
  */
 public class HTMLController extends ResourceController {
 
+    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>Bienvenida</title></head><body>" +
+            "<h1>Hybrid Server</h1><br>" +
+            "<h2>Grupo 1.3</h2><br>" +
+            "<h3>Desarrollado por:<br>" +
+            "Daniel Fabián Rodríguez Lorenzo<br>" +
+            "Tatiana María Quintas Rodríguez<br>" +
+            "</h3></body></html>";
+    private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>Delete</title></head><body>" +
+            "<h3>Se ha borrado la pagina con ID: "; // + id
+    private static final String POST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>POST</title></head><body>" +
+            "<h3>Se ha creado  la pagina con el siguiente ID: "; // + hiperenlace
+    private static final String PAGE_ENDING = "</h3></body></html>";
+
+
+    /**
+     *
+     * @param url
+     * @param user
+     * @param pass
+     */
     public HTMLController(String url,String user,String pass) {
         super.dao = new DBHTMLDAO(url,user,pass);
     }
 
+    /**
+     *
+     * @param pages
+     */
     public HTMLController(Map<String, String> pages) {
         super.dao = new MapHTMLDAO(pages);
     }
 
+    /**
+     *
+     * @return
+     */
+    public String getDefaultPage(){
+        return DEFAULT_PAGE;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     */
+    public String getPostResponsePage(String id){
+        return POST_PAGE_START + crearHiperLink(id)+PAGE_ENDING;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     */
+    private String crearHiperLink(String id){
+        return null;
+    }
 }
