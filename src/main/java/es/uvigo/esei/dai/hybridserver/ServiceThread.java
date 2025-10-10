@@ -17,24 +17,13 @@ public class ServiceThread implements Runnable {
     private HTTPRequest request;
     private HTTPResponse response;
     private HTMLController htmlController;
-    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-            "<title>Bienvenida</title></head><body>" +
-            "<h1>Hybrid Server</h1><br>" +
-            "<h2>Grupo 1.3</h2><br>" +
-            "<h3>Desarrollado por:<br>" +
-            "Daniel Fabián Rodríguez Lorenzo<br>" +
-            "Tatiana María Quintas Rodríguez<br>" +
-            "</h3></body></html>";
-    private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-            "<title>Delete</title></head><body>" +
-            "<h3>Se ha borrado la pagina con ID: "; // + id
-    private static final String DELETE_PAGE_ENDING = "</h3></body></html>";
+
 
 
     /**
      * Created.
      * Constructor that initializes an Instance of ServiceThread
-     * 
+     *
      * @param socket a client's socket
      * @param htmlController the HTML controller
      */
@@ -45,31 +34,31 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO (I'll do this one once it's implemented)
+     * TODO (I'll do this one once it's implemented) It is now implemented
      *
      * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
     @Override
-    public void run() { //No funciona porque el socket se cierra al estar en un try catch
+    public void run() {
         System.out.println("CONEXION ESTABLECIDA");
         try (Reader reader = new InputStreamReader(socket.getInputStream());
              Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
 
-            // request = new HTTPRequest(reader);
+            request = new HTTPRequest(reader);
 
             //Procesamiento
-           // this.procesarRequest();
-            this.crearResponseDefault();
+            this.procesarRequest();
+            //Enviar request
             response.print(writer);
-            //                  } catch (HTTPParseException e) {
-            //                    throw new RuntimeException(e);
+        } catch (HTTPParseException e) {
+            throw new RuntimeException(e);
         } catch (IOException e) { //del print
             e.printStackTrace();
-        }finally {
-            try { //provisional
+        } finally {
+            try {
                 socket.close();
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                e.printStackTrace();
             }
         }
         System.out.println("FINALIZANDO CONEXION");
@@ -81,55 +70,83 @@ public class ServiceThread implements Runnable {
      * corresponding functions to fulfill that request.
      */
     private void procesarRequest() {
-        switch (this.request.getMethod()) {
-            case GET:
-                this.GET();
+        try {
+            switch (this.request.getMethod()) {
+                case GET:
+                    this.GET();
+                    break;
+                case POST:
+                    this.POST();
+                    break;
+                case DELETE:
+                    this.DELETE();
+                    break;
+                case HEAD:
+                case PUT:
+                case TRACE:
+                case OPTIONS:
+                case CONNECT:
+                    this.crearResponse501();
+            }
+        } catch (InternalServerErrorException e) {
+            this.crearResponse500();
+        }
+    }
+
+    /**
+     * TODO esta incompleto
+     */
+    private void GET() {
+        crearResponseDefault();
+
+    }
+
+    /**
+     * Created.
+     * TODO doc (no hay respuesta default)
+     */
+    private void POST() throws InternalServerErrorException{
+        switch (getResource()) {
+            case "html":
+                String id = htmlController.POST(request.getContent());
+                crearResponsePOST(id);
                 break;
-            case POST:
-                this.POST();
+            case "xml":
+            default:
+                this.crearResponse400();
                 break;
-            case DELETE:
-                this.DELETE();
-                break;
-            case HEAD:
-            case PUT:
-            case TRACE:
-            case OPTIONS:
-            case CONNECT:
-                this.crearResponseNIM();
         }
     }
 
     /**
      * TODO
-     * Creates the default response for the GET Method
-     */
-    private void GET() {
-        crearResponseDefault();
-    }
-
-    /**
-     * TODO
-     * Creates the default response for the POST Method
-     */
-    private void POST() {
-    }
-
-    /**
-     * TODO
-     * Creates the corresponding responses to the DELETE Mehtod
-     * If something fails it will create the HTTPError400 response
+     * Creates the corresponding responses to the DELETE Method
+     * If something fails it will create the HTTP 400 response (TODO que es lo que falla?)
      */
     private void DELETE() {
         switch (getResource()) {
             case "html":
                 break;
-                //un case para si accede a la raiz?
+            //un case para si accede a la raiz?
             case "xml":
             default:
-                this.crearResponseBR();
+                this.crearResponse400();
                 break;
         }
+    }
+
+
+    /**
+     * Created.
+     * TODO DOCUMENT
+     */
+    private void crearResponsePOST(String id){
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(HTTPResponseStatus.S200);
+
+        //Recupera el contenido a mostrar
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
+        response.setContent(htmlController.getPostResponsePage(id));
     }
 
     /**
@@ -138,52 +155,73 @@ public class ServiceThread implements Runnable {
      */
     private void crearResponseDefault() {
         response = new HTTPResponse();
-        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        
-        response.setStatus(HTTPResponseStatus.S200);
-        
+        this.crearDefaultHeaders(HTTPResponseStatus.S200);
+
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.setContent(ServiceThread.DEFAULT_PAGE);
+        response.setContent(htmlController.getDefaultPage());
     }
 
     /**
      * Implemented.
-     * Creates an error 400 HTTPResponse
-     *
+     * Creates an error 400 Bad Request HTTResponse
      */
-    private void crearResponseBR() {
+    private void crearResponse400() {
         response = new HTTPResponse();
-        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-    
-        response.setStatus(HTTPResponseStatus.S400);
+        this.crearDefaultHeaders(HTTPResponseStatus.S400);
     }
 
     /**
      * Implemented.
-     * Creates an error 501 HTTResponse
-     *
+     * Creates an error 404 Not Found HTTResponse
      */
-    private void crearResponseNIM() {
+    private void crearResponse404() {
         response = new HTTPResponse();
-        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
-        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-
-        response.setStatus(HTTPResponseStatus.S501);
+        this.crearDefaultHeaders(HTTPResponseStatus.S404);
     }
 
     /**
-     * Using the array with all teh steps that form a URL to format it so the full URL is a string and not an array of steps.
-     * 
+     * Implemented.
+     * Creates an error 500 Internal Server Error HTTResponse
+     */
+    private void crearResponse500() {
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(HTTPResponseStatus.S500);
+    }
+
+    /**
+     * Implemented.
+     * TODO posiblemente deprecar
+     * Creates an error 501 Not Implemented HTTResponse
+     */
+    private void crearResponse501() {
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(HTTPResponseStatus.S501);
+    }
+
+    /**
+     * Implemented.
+     * TODO doc
+     *
+     * @param status
+     */
+    private void crearDefaultHeaders(HTTPResponseStatus status) {
+        response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
+        response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
+
+        response.setStatus(status);
+    }
+
+    /**
+     * Using the array with all the steps that form a URL to format it so the full URL is a string and not an array of steps.
+     *
      * @return Returns and String the is te fully formatted URL with all the steps from the Path array.
      */
-    private String getResource(){
+    private String getResource() {
         String toRet;
-        int tam =request.getResourcePathSize();
-        if(tam==0){
+        int tam = request.getResourcePathSize();
+        if (tam == 0) {
             toRet = "/";
-        }else{
+        } else {
             toRet = request.getResourcePath()[tam];
         }
         return toRet;

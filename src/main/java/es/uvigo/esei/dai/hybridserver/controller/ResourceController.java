@@ -11,18 +11,30 @@ import java.util.List;
 public abstract class ResourceController {
     protected DAO dao;
 
-    public String POST(String contenido) throws RuntimeException{
-        return this.dao.create(contenido);
+    /**
+     * TODO DOC
+     * @param contenido
+     * @return
+     * @throws InternalServerErrorException
+     */
+    public String POST(String contenido) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.dao.create(contenido);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;
     }
 
-    public void DELETE(String id) throws RuntimeException{
+    public void DELETE(String id) throws RuntimeException {
         try {
             this.dao.delete(id);
-        } catch (PageNotFoundException e) {
+        } catch (PageNotFoundException e) { //Runtime es error interno (conexion), hacer algo para que no encuentra
         }
-    }
+    } //cambiar a boolean?, false es not found Runtime es internal error
 
-    public String GET(String id) throws  RuntimeException{
+    public String GET(String id) throws RuntimeException {
         try {
             return this.dao.get(id);
         } catch (PageNotFoundException e) {
@@ -32,7 +44,7 @@ public abstract class ResourceController {
     }
 
 
-    public List<String> list()  throws RuntimeException{
+    public List<String> list() throws RuntimeException {
         return this.dao.listUUID();
     }
 
