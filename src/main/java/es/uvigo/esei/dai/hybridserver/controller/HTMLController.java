@@ -22,11 +22,14 @@ public class HTMLController extends ResourceController {
             "Tatiana María Quintas Rodríguez<br>" +
             "</h3></body></html>";
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-            "<title>Delete</title></head><body>" +
+            "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina con ID: "; // + id
     private static final String POST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>POST</title></head><body>" +
             "<h3>Se ha creado  la pagina con el siguiente ID: "; // + hiperenlace
+    private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>GET List</title></head><body>" +
+            "<h3>Paginas disponibles en el servidor:"; // +  crear la lista
     private static final String PAGE_ENDING = "</h3></body></html>";
 
 
@@ -81,6 +84,6 @@ public class HTMLController extends ResourceController {
      * @return
      */
     private String crearHiperLink(String id) {
-        return null;
+        //TODO hacer hiperlink
     }
 }
