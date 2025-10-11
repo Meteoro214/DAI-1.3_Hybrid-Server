@@ -66,7 +66,7 @@ public class HybridServer implements AutoCloseable {
      * @param properties all the corresponding properties provided by the properties file
      */
     public HybridServer(Properties properties) {
-        this.configurar(Integer.parseInt(properties.getProperty("service.port")), Integer.parseInt(properties.getProperty("numClients")));
+        this.configurar(Integer.parseInt(properties.getProperty("port")), Integer.parseInt(properties.getProperty("numClients")));
         htmlController = new HTMLController(properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password"));
     }
 
