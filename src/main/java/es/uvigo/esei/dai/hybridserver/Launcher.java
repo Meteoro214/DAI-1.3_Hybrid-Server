@@ -31,26 +31,29 @@ public class Launcher {
     /**
      * Implemented.
      * Launches the server so it can start its operations
+     *
      * @param args just a bunch of arguments
      */
     public static void main(String[] args) {
-        if (args.length > 1) {
-            mensajeError();
-        } else if (args.length == 1) {
-            System.out.println("Procesando la configuracion proporcionada...");
-            Properties prop = procesarProperties(args[0]);
-            if (prop != null) {
-                System.out.println("Configuracion aceptada");
-                lanzarConConfiguracion(prop);
-            } else {
-                System.out.println("Se ha producido un error al procesar la configuracion, abortando ejecucion");
-            }
-        } else {
-            System.out.println("Se usara la configuracion por defecto");
-            lanzarPorDefecto();
+        switch (args.length) {
+            case 0:
+                System.out.println("Se usara la configuracion por defecto");
+                lanzarPorDefecto();
+                break;
+            case 1:
+                System.out.println("Procesando la configuracion proporcionada...");
+                Properties prop = procesarProperties(args[0]);
+                if (prop != null) {
+                    System.out.println("Configuracion aceptada");
+                    lanzarConConfiguracion(prop);
+                } else {
+                    System.out.println("Se ha producido un error al procesar la configuracion, abortando ejecucion");
+                }
+                break;
+            default:
+                mensajeError();
+                break;
         }
-
-
     }
 
     /**
