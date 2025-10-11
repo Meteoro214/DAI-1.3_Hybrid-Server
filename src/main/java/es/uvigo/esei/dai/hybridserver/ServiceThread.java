@@ -48,7 +48,8 @@ public class ServiceThread implements Runnable {
                 request = new HTTPRequest(reader);
                 //Procesamiento
                 this.procesarRequest();
-            } catch (HTTPParseException e) {
+            } catch (HTTPParseException | InternalServerErrorException e) {
+                //La internalServerError salta por un metodo invalido (imposible) o por error con la db desde el dao
                 this.crearResponse500();
             }
             //Enviar request
@@ -65,28 +66,24 @@ public class ServiceThread implements Runnable {
      * After getting a request, this function gets the method used and sends it to the
      * corresponding functions to fulfill that request.
      */
-    private void procesarRequest() {
-        try {
-            switch (this.request.getMethod()) {
-                case GET:
-                    this.GET();
-                    break;
-                case POST:
-                    this.POST();
-                    break;
-                case DELETE:
-                    this.DELETE();
-                    break;
-                case HEAD:
-                case PUT:
-                case TRACE:
-                case OPTIONS:
-                case CONNECT:
-                    //this.crearResponse501(); deprecated
-                    this.crearResponse500();
-            }
-        } catch (InternalServerErrorException e) {
-            this.crearResponse500();
+    private void procesarRequest() throws InternalServerErrorException{
+        switch (this.request.getMethod()) {
+            case GET:
+                this.GET();
+                break;
+            case POST:
+                this.POST();
+                break;
+            case DELETE:
+                this.DELETE();
+                break;
+            case HEAD:
+            case PUT:
+            case TRACE:
+            case OPTIONS:
+            case CONNECT:
+                //this.crearResponse501(); deprecated
+                throw new InternalServerErrorException();
         }
     }
 

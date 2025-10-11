@@ -78,7 +78,8 @@ public class HTTPRequest {
 
         //Nunca salta null porque nunca hay EOF a menos que se cierre
         //Si se bloquea es porque esta esperando a recibir datos, y la request deberia llegar junta
-        try (BufferedReader br = new BufferedReader(reader)) {
+        try {
+            BufferedReader br = new BufferedReader(reader);
             //Leer Request Line
             //Parsear la linea de request
             String requestLine;
