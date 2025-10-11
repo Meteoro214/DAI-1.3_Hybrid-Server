@@ -99,11 +99,15 @@ public class HTTPRequest {
             if (contentLength != 0) {
 
                 StringBuilder sb = new StringBuilder();
-                String read;
+                char[] read = new char[4096];
                 int leido = 0;
-                while (br.ready() && (read = br.readLine()) != null && (leido + read.length()) <= contentLength) {
-                    sb.append(read);
+                int longitud = contentLength;
+                while (longitud >0 && br.ready() && (leido = br.read(read)) != -1 )   {
+                    sb.append(new String(read,0,leido));
+                    longitud -=leido;
                 }
+                if(longitud != 0) throw new HTTPParseException();
+
                 this.content = sb.toString();
 
                 if (content.length() != contentLength) throw new HTTPParseException();
