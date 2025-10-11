@@ -52,7 +52,7 @@ public class DBHTMLDAO implements HTMLDAO {
      * Deletes a new entry for the server's database.
      *
      * @throws PageNotFoundException in case the page you're trying to delete does not exist (nothing gets done on the database, no entries get harmed)
-     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
+     * @throws RuntimeException      If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public void delete(String id) throws PageNotFoundException, RuntimeException {
@@ -72,9 +72,9 @@ public class DBHTMLDAO implements HTMLDAO {
      * Gets the content of an entry
      *
      * @param id The uuid of the content we want to look for/obtain
-     * @return Returns the content you were looking for or null if an error occurs
+     * @return Returns the content you were looking for.
      * @throws PageNotFoundException in case the page you're trying to get something that does not exist (no entries get harmed)
-     * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
+     * @throws RuntimeException      If something goes wrong before it goes kaput we go kaboom
      */
     @Override
     public String get(String id) throws PageNotFoundException, RuntimeException {

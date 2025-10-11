@@ -2,8 +2,8 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DBHTMLDAO;
 import es.uvigo.esei.dai.hybridserver.dao.MapHTMLDAO;
-import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -20,6 +20,7 @@ public class HTMLController extends ResourceController {
             "<h3>Desarrollado por:<br>" +
             "Daniel Fabián Rodríguez Lorenzo<br>" +
             "Tatiana María Quintas Rodríguez<br>" +
+            "<br><br><a href=\"/html\">Listado de Paginas</a>" +
             "</h3></body></html>";
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
@@ -65,9 +66,9 @@ public class HTMLController extends ResourceController {
     }
 
 
-
     /**
      * TODO doc
+     *
      * @param id
      * @return
      */
@@ -75,8 +76,14 @@ public class HTMLController extends ResourceController {
         return DELETE_PAGE_START + id + PAGE_ENDING;
     }
 
-    public String GETList() {
-    // TODO
+    public String GETListResponsePage() {
+        StringBuilder sb = new StringBuilder();
+        //Crear hiperlinks
+        List<String> ids = super.list();
+        for (String id : ids) {
+            sb.append(this.crearHiperLink(id)).append("<br>");
+        }
+        return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
     }
 
     /**
@@ -84,6 +91,6 @@ public class HTMLController extends ResourceController {
      * @return
      */
     private String crearHiperLink(String id) {
-        //TODO hacer hiperlink
+        return "<a href=\"/html?uuid="+id+"\">"+id+"</a>";
     }
 }

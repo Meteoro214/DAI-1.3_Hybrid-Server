@@ -36,7 +36,7 @@ public class HybridServer implements AutoCloseable {
     private int SERVICE_PORT;
     private boolean stop;
     private Thread serverThread;
-    private  ExecutorService executor;
+    private ExecutorService executor;
     private final HTMLController htmlController;
 
     /**
@@ -81,7 +81,8 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Pre-Implemented.
-     *  Gives you the default service port
+     * Gives you the default service port
+     *
      * @return service port
      */
     public int getPort() {

@@ -13,6 +13,7 @@ public abstract class ResourceController {
 
     /**
      * Creates the content and adds it to the dao
+     *
      * @param contenido the content that needs to be added
      * @return returns whether the action was done properly or not
      * @throws InternalServerErrorException in case something goes boom
@@ -30,6 +31,7 @@ public abstract class ResourceController {
 
     /**
      * Deleted the selected elemento by the provided ID
+     *
      * @param id the uuid of the element to delete
      * @return toRet Returns whether the action was executed correctly of something failed
      * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
@@ -47,12 +49,13 @@ public abstract class ResourceController {
     }
 
     /**
-     * 
-    * */
+     *
+     *
+     */
     public String GET(String id) throws InternalServerErrorException {
         String toRet;
         try {
-            toRet =  this.dao.get(id);
+            toRet = this.dao.get(id);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         } catch (PageNotFoundException e) {

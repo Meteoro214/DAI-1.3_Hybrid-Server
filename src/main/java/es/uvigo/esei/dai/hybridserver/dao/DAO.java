@@ -3,7 +3,7 @@ package es.uvigo.esei.dai.hybridserver.dao;
 import java.util.List;
 
 /**
- * TODO document, igual mas metodos?
+ * TODO document
  * Created.
  * Interface that representa a Data Access Object.
  */
