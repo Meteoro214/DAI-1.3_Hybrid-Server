@@ -209,6 +209,7 @@ public class HTTPResponse {
         }
         //la excepción salta del writer.write si falla algo
         writer.write(sb.toString());
+        writer.flush();
     }
 
     /**
