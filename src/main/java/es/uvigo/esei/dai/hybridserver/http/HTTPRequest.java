@@ -85,6 +85,7 @@ public class HTTPRequest {
             if (!br.ready() || (requestLine = br.readLine()) == null || requestLine.isEmpty()) {
                 throw new HTTPParseException("No request line");
             }
+            this.procesarRequestLine(requestLine);
 
             //Leer header lines
             //Parsear las request headers (si no esta vacío es request, si esta vacío es separador de body), si es null es fin de stream, si no ready se bloquea
