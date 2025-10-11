@@ -40,7 +40,8 @@ public class ServiceThread implements Runnable {
     @Override
     public void run() {
         System.out.println("CONEXION ESTABLECIDA");
-        try (Reader reader = new InputStreamReader(socket.getInputStream());
+        try (Socket socket = this.socket; //Para autocloseado
+             Reader reader = new InputStreamReader(socket.getInputStream());
              Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
 
             try {
@@ -54,13 +55,7 @@ public class ServiceThread implements Runnable {
             response.print(writer);
         } catch (IOException e) { //del print
             // Aqui falla el test
-             e.printStackTrace();
-        } finally {
-            try {
-                socket.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            e.printStackTrace();
         }
         System.out.println("FINALIZANDO CONEXION");
     }
