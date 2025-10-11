@@ -16,6 +16,7 @@ public class ServiceThread implements Runnable {
     private final Socket socket;
     private HTTPRequest request;
     private HTTPResponse response;
+    private final HTMLController htmlController;
 
 
     /**
