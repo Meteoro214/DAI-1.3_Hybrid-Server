@@ -16,7 +16,6 @@ public class ServiceThread implements Runnable {
     private final Socket socket;
     private HTTPRequest request;
     private HTTPResponse response;
-    private HTMLController htmlController;
 
 
     /**
@@ -43,16 +42,18 @@ public class ServiceThread implements Runnable {
         try (Reader reader = new InputStreamReader(socket.getInputStream());
              Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
 
-            request = new HTTPRequest(reader);
-
-            //Procesamiento
-            this.procesarRequest();
+            try {
+                request = new HTTPRequest(reader);
+                //Procesamiento
+                this.procesarRequest();
+            } catch (HTTPParseException e) {
+                this.crearResponse500();
+            }
             //Enviar request
             response.print(writer);
-        } catch (HTTPParseException e) {
-            throw new RuntimeException(e);
         } catch (IOException e) { //del print
-            e.printStackTrace();
+            // Aqui falla el test
+             e.printStackTrace();
         } finally {
             try {
                 socket.close();
@@ -85,7 +86,8 @@ public class ServiceThread implements Runnable {
                 case TRACE:
                 case OPTIONS:
                 case CONNECT:
-                    this.crearResponse501(); //TODO deprecated
+                    //this.crearResponse501(); deprecated
+                    this.crearResponse500();
             }
         } catch (InternalServerErrorException e) {
             this.crearResponse500();
@@ -102,19 +104,19 @@ public class ServiceThread implements Runnable {
                 crearResponseDefault();
                 break;
             case "html":
-                boolean list = request.getResourceParameters().isEmpty();
-                if (list){
+                if (request.getResourceParameters().isEmpty()) {
                     crearResponseGETList();
-                }else{
+                } else {
                     String uuid = request.getResourceParameters().get("uuid");
-                    if (uuid == null){
+                    if (uuid == null) {
                         crearResponse400();
-                    } else{
+                    } else {
                         String content = htmlController.GET(uuid);
-                        if (content == null){
+                        if (content == null) {
                             crearResponse404();
-                        } else{
-                        crearResponseGET(content);}
+                        } else {
+                            crearResponseGET(content);
+                        }
                     }
                 }
                 break;
@@ -127,13 +129,13 @@ public class ServiceThread implements Runnable {
     }
 
 
-
     /**
      * Created.
      * TODO doc (no hay respuesta default)
      * Creates the corresponding response for the POST Method
      *      The corresponding result if the resource is an html
      *      400 (bad response) error code if it's a XML
+     *
      * @throws InternalServerErrorException In case something goes wrong
      */
     private void POST() throws InternalServerErrorException {
@@ -204,8 +206,9 @@ public class ServiceThread implements Runnable {
 
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.setContent(htmlController.GETList());
+        response.setContent(htmlController.GETListResponsePage());
     }
+
     /**
      * Created.
      * Creates a new HTTPResponse for the POST Method with the code 200 OK
@@ -256,18 +259,6 @@ public class ServiceThread implements Runnable {
     private void crearResponse500() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S500);
-    }
-
-    /**
-     * Implemented.
-     * TODO posiblemente deprecar
-     * TODO DEPRECAR ERRORES NO INDICADOS
-     * Creates an error 501 Not Implemented HTTResponse
-     * @deprecated
-     */
-    private void crearResponse501() {
-        response = new HTTPResponse();
-        this.crearDefaultHeaders(HTTPResponseStatus.S501);
     }
 
     /**

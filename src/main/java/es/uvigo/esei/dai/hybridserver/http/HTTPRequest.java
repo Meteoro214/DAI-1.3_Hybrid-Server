@@ -26,16 +26,16 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * TODO fix constructor
+ * TODO fix constructor & document this
  */
 public class HTTPRequest {
 
     private HTTPRequestMethod method;
-    private final String resourceChain;
-    private final String[] resourcePath;
-    private final String resourceName;
+    private String resourceChain;
+    private String[] resourcePath;
+    private String resourceName;
+    private String HttpVersion;
     private final Map<String, String> resourceParameters;
-    private final String HttpVersion;
     private final Map<String, String> headerParameters;
     private String content;
     private int contentLength;
@@ -45,7 +45,7 @@ public class HTTPRequest {
      * Implemented.
      * Creates and initializes a new HTTPRequest object
      *
-     * @param reader
+     * @param reader The reader from which to read the request.
      * @throws IOException        This Exception is thrown if something goes wrong and is not related to the HTTPRequest
      * @throws HTTPParseException This exception is thrown whenever something goes wrong while processing the new request
      */
@@ -56,7 +56,8 @@ public class HTTPRequest {
             RequestHeader: Valor\r\n (tantos como toquen)
             \r\n
             Cuerpo (SOLO EN POST, puede contener los resourceParameters)
-
+        */
+        /*
            version es HTTP/1.1, metodo hay 8 distintos, pero usamos 3: GET POST DELETE
             dependiendo del metodo la estructura varía un poco (get va sin body y resourceParameters cambian de sitio)
             Los resourceParameters pueden ir en el cuerpo (en post) o en la resourceChain (post o get, separados por él?)
@@ -70,99 +71,36 @@ public class HTTPRequest {
             resourceParameters = param1=value1 y city=Ourense
          */
 
-        method = null;
         contentLength = 0;
         content = null;
         resourceParameters = new LinkedHashMap<>();
         headerParameters = new LinkedHashMap<>();
 
-        //Nunca salta null porque nunca hay EOF
+        //Nunca salta null porque nunca hay EOF a menos que se cierre
+        //Si se bloquea es porque esta esperando a recibir datos, y la request deberia llegar junta
         try (BufferedReader br = new BufferedReader(reader)) {
+            //Leer Request Line
             //Parsear la linea de request
-            String requestLine = br.readLine();
-            if (requestLine == null || requestLine.isEmpty()) throw new HTTPParseException();
-            String[] requestParts = requestLine.split(" ");
-            if (requestParts.length != 3) throw new HTTPParseException();
-            //Parsear el metodo
-            switch (requestParts[0]) {
-                case "HEAD":
-                    this.method = HTTPRequestMethod.HEAD;
-                    break;
-                case "GET":
-                    this.method = HTTPRequestMethod.GET;
-                    break;
-                case "POST":
-                    this.method = HTTPRequestMethod.POST;
-                    break;
-                case "PUT":
-                    this.method = HTTPRequestMethod.PUT;
-                    break;
-                case "DELETE":
-                    this.method = HTTPRequestMethod.DELETE;
-                    break;
-                case "TRACE":
-                    this.method = HTTPRequestMethod.TRACE;
-                    break;
-                case "OPTIONS":
-                    this.method = HTTPRequestMethod.OPTIONS;
-                    break;
-                case "CONNECT":
-                    this.method = HTTPRequestMethod.CONNECT;
-                    break;
-                default:
-                    throw new HTTPParseException();
+            String requestLine;
+            if (!br.ready() || (requestLine = br.readLine()) == null || requestLine.isEmpty()) {
+                throw new HTTPParseException("No request line");
             }
 
-            //Parsear la resourceChain
-            //Puede que haya que hacer más comprobaciones
-            if (requestParts[1].isEmpty()) throw new HTTPParseException();
-            this.resourceChain = requestParts[1];
-
-            String[] resourceSplit = resourceChain.substring(1).split("\\?");
-            if (resourceSplit.length > 2) throw new HTTPParseException();
-            this.resourceName = resourceSplit[0];
-            if (resourceSplit.length == 2) {
-                //Hay resourceParameters
-                String[] params = resourceSplit[1].split("&");
-                if (params.length == 0) throw new HTTPParseException();
-                for (String param : params) {
-                    String[] paramSplit = param.split("=");
-                    if (paramSplit.length != 2) throw new HTTPParseException();
-                    resourceParameters.put(paramSplit[0], paramSplit[1]);
-                }
+            //Leer header lines
+            //Parsear las request headers (si no esta vacío es request, si esta vacío es separador de body), si es null es fin de stream, si no ready se bloquea
+            String headerLine = null;
+            while (br.ready() && (headerLine = br.readLine()) != null && !headerLine.isEmpty()) { //Repite hasta llegar a la línea vacía antes del body o encontrar fin de reader (malformado)
+                this.procesarHeaderLine(headerLine);
             }
-            // "".split(Char) devuelve [""] se pide que devuelva []
-            // ES UN EDGE-CASE DE JAVA (Normalmente se carga las posiciones más a la derecha vacías),
-            if (resourceName.isEmpty()) resourcePath = " ".split(" ");
-            else resourcePath = resourceName.split("/");
+            if (headerLine == null || !headerLine.isEmpty()) throw new HTTPParseException();
 
-            //Parsear la version
-            if (!requestParts[2].equals(HTTPHeaders.HTTP_1_1.getHeader())) throw new HTTPParseException();
-            //se permiten versiones mas modernas??  se asume que son 1.1 siempre
-            this.HttpVersion = requestParts[2];
-
-
-            //Parsear las request headers (si no esta vacío es request, si esta vacío es separador de body), si es null es malformado
-            String headerLine = br.readLine();
-            while (headerLine != null && !headerLine.isEmpty()) { //Repite hasta llegar a la línea vacía antes del body o encontrar fin de reader (malformado)
-                String[] headerParts = headerLine.split(": ");
-                if (headerParts.length != 2) throw new HTTPParseException();
-                if (headerParts[0].equals(HTTPHeaders.CONTENT_LENGTH.getHeader())) {
-                    if (contentLength != 0) throw new HTTPParseException(); //Aparece varias veces
-                    this.contentLength = Integer.parseInt(headerParts[1]);
-                    if (contentLength < 0) throw new HTTPParseException();
-                }
-                //Si está repetido el header está mal formado
-                if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
-
-                headerLine = br.readLine();
-            }
-            if (headerLine == null) throw new HTTPParseException();
             //Parsear cuerpo si existe
             if (contentLength != 0) {
+
                 StringBuilder sb = new StringBuilder();
                 String read;
-                while ((read = br.readLine()) != null) {
+                int leido = 0;
+                while (br.ready() && (read = br.readLine()) != null && (leido + read.length()) <= contentLength) {
                     sb.append(read);
                 }
                 this.content = sb.toString();
@@ -177,20 +115,99 @@ public class HTTPRequest {
                         //los espacios se convierten a +
                         content = URLDecoder.decode(content, StandardCharsets.UTF_8);
                     }
-                    //Puede haber resourceParameters
-                    String[] params = content.split("&");
-                    for (String param : params) {
-                        String[] paramSplit = param.split("=");
-                        if (paramSplit.length != 2) throw new HTTPParseException();
-                        resourceParameters.put(paramSplit[0], paramSplit[1]);
-                    }
+                    procesarResourceParameters(content);
                 }
-            } else { //No se espera content, pero aún queda para leer
-                if (br.readLine() != null) throw new HTTPParseException();
             }
         } catch (Exception e) { //Content length existe, pero no es un numero
             if (e instanceof IOException || e instanceof HTTPParseException) throw e;
             else throw new HTTPParseException();
+        }
+    }
+
+    private void procesarHeaderLine(String headerLine) throws HTTPParseException {
+        String[] headerParts = headerLine.split(": ");
+        //mal formateado
+        if (headerParts.length != 2) throw new HTTPParseException();
+        if (headerParts[0].equals(HTTPHeaders.CONTENT_LENGTH.getHeader())) {
+            this.contentLength = Integer.parseInt(headerParts[1]);
+            if (contentLength < 0) throw new HTTPParseException(); //valor negativo
+        }
+        //Si está repetido el header está mal formado
+        if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
+    }
+
+    private void procesarRequestLine(String requestLine) throws HTTPParseException {
+        String[] requestParts = requestLine.split(" ");
+        if (requestParts.length != 3) throw new HTTPParseException("Invalid request line");
+        //Parsear el metodo
+        switch (requestParts[0]) {
+            case "HEAD":
+                this.method = HTTPRequestMethod.HEAD;
+                break;
+            case "GET":
+                this.method = HTTPRequestMethod.GET;
+                break;
+            case "POST":
+                this.method = HTTPRequestMethod.POST;
+                break;
+            case "PUT":
+                this.method = HTTPRequestMethod.PUT;
+                break;
+            case "DELETE":
+                this.method = HTTPRequestMethod.DELETE;
+                break;
+            case "TRACE":
+                this.method = HTTPRequestMethod.TRACE;
+                break;
+            case "OPTIONS":
+                this.method = HTTPRequestMethod.OPTIONS;
+                break;
+            case "CONNECT":
+                this.method = HTTPRequestMethod.CONNECT;
+                break;
+            default:
+                throw new HTTPParseException("Unknown method");
+        }
+
+        //Parsear la resourceChain
+
+        //sin url
+        if (requestParts[1].isEmpty()) throw new HTTPParseException("Missing request objective");
+        this.resourceChain = requestParts[1];
+
+        String[] resourceSplit = resourceChain.substring(1).split("\\?");
+        // hay demasiados ?, solo puede haber 1 para separar los resourceHeaders
+        if (resourceSplit.length > 2) throw new HTTPParseException();
+        this.resourceName = resourceSplit[0];
+        if (resourceSplit.length == 2) {
+            //Hay resourceParameters
+            //Se esperan pero estan vacios
+            if (resourceSplit[1].isEmpty()) throw new HTTPParseException();
+            this.procesarResourceParameters(resourceSplit[1]);
+        }
+        // "".split(Char) devuelve [""] se pide que devuelva []
+        // ES UN EDGE-CASE DE JAVA (Normalmente se carga las posiciones más a la derecha vacías),
+        if (resourceName.isEmpty()) resourcePath = " ".split(" ");
+        else resourcePath = resourceName.split("/");
+
+
+        //Parsear la version
+        if (!requestParts[2].equals(HTTPHeaders.HTTP_1_1.getHeader())) {
+            throw new HTTPParseException("Version not accepted");
+        }//se asume que son 1.1 siempre
+        this.HttpVersion = requestParts[2];
+    }
+
+    private void procesarResourceParameters(String line) throws HTTPParseException {
+        String[] params = line.split("&");
+        // la request es el ? seguida de & sin campos en este if
+        if (params.length == 0) throw new HTTPParseException();
+
+        for (String param : params) {
+            String[] paramSplit = param.split("=");
+            //El parametro campo=valor esta mal formateado
+            if (paramSplit.length != 2) throw new HTTPParseException();
+            resourceParameters.put(paramSplit[0], paramSplit[1]);
         }
     }
 
@@ -226,9 +243,10 @@ public class HTTPRequest {
 
     /**
      * Auxiliary.
+     *
      * @return the length of the resourcePath
      */
-    public int getResourcePathSize(){
+    public int getResourcePathSize() {
         return this.resourcePath.length;
     }
 
