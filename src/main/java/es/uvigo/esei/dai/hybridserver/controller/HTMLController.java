@@ -9,7 +9,6 @@ import java.util.Map;
 /**
  * Created.
  * Class that implements a controller for HTML resources.
- * TODO Document
  */
 public class HTMLController extends ResourceController {
 
@@ -35,31 +34,35 @@ public class HTMLController extends ResourceController {
 
 
     /**
-     * @param url
-     * @param user
-     * @param pass
+     * This creates a new Instance of the database so we can later on connect to it
+     * @param url url of where the database is located to
+     * @param user username to access the database
+     * @param pass password to access the database
      */
     public HTMLController(String url, String user, String pass) {
         super.dao = new DBHTMLDAO(url, user, pass);
     }
 
     /**
-     * @param pages
+     * This created a new Instance of MapDAO and we load it with a set of pages
+     * @param pages A map of pages
      */
     public HTMLController(Map<String, String> pages) {
         super.dao = new MapHTMLDAO(pages);
     }
 
     /**
-     * @return
+     * This function returns the Default Page of the Controller (Welcome Page)
+     * @return Welcome Page
      */
     public String getDefaultPage() {
         return DEFAULT_PAGE;
     }
 
     /**
-     * @param id
-     * @return
+     * This gets the response page after a POST request was performed properly
+     * @param id The id of the response page
+     * @return returns a new String with the code of the response page
      */
     public String getPostResponsePage(String id) {
         return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
@@ -67,15 +70,20 @@ public class HTMLController extends ResourceController {
 
 
     /**
-     * TODO doc
+     * This gets the response page after a DELETE request was performed properly
      *
-     * @param id
-     * @return
+     * @param id the id of the response page
+     * @return Returns a new String with the code of the response page
      */
     public String getDeleteResponsePage(String id) {
         return DELETE_PAGE_START + id + PAGE_ENDING;
     }
 
+    /**
+     * This creates a page where the user can see all the available pages they can go to
+     *
+     * @return Returns a new String with the code of the response page linking all the available pages
+     */
     public String GETListResponsePage() {
         StringBuilder sb = new StringBuilder("<br>");
         //Crear hiperlinks
@@ -87,8 +95,9 @@ public class HTMLController extends ResourceController {
     }
 
     /**
-     * @param id
-     * @return
+     * Creates a URL
+     * @param id THe if of the page to create the URL for
+     * @return A new String containing the page's hyperlinked URL
      */
     private String crearHiperLink(String id) {
         return "<a href=\"html?uuid=" + id + "\">" + id + "</a>";
