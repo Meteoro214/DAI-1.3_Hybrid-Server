@@ -26,7 +26,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * TODO fix constructor & document this
+ * TODO check if there's anything else to do before deleting it
+ * This class controls everything related to HTTPRequest generation and formatting
  */
 public class HTTPRequest {
 
@@ -130,6 +131,12 @@ public class HTTPRequest {
         }
     }
 
+    /**
+     * Processes and parses te HTTPRequest header so it can be split onto its different branches
+     *
+     * @param headerLine The header of the HTTP request
+     * @throws HTTPParseException In case something goes wrong during the HTTP parsing (yes, it goes boom)
+     */
     private void procesarHeaderLine(String headerLine) throws HTTPParseException {
         String[] headerParts = headerLine.split(": ");
         //mal formateado
@@ -142,6 +149,12 @@ public class HTTPRequest {
         if (headerParameters.put(headerParts[0], headerParts[1]) != null) throw new HTTPParseException();
     }
 
+    /**
+     * Processes and parses te HTTPRequest requestLine so it can be split onto its different branches
+     *
+     * @param requestLine The part where the request lies in also with the Method
+     * @throws HTTPParseException In case something goes wrong during the HTTP parsing (yes, it goes boom)
+     */
     private void procesarRequestLine(String requestLine) throws HTTPParseException {
         String[] requestParts = requestLine.split(" ");
         if (requestParts.length != 3) throw new HTTPParseException("Invalid request line");
@@ -204,6 +217,12 @@ public class HTTPRequest {
         this.HttpVersion = requestParts[2];
     }
 
+    /**
+     * Processes and parses the parameters so it can be split onto an array of parameters
+     *
+     * @param line A line with all the parameters
+     * @throws HTTPParseException In case something goes wrong during the HTTP parsing (yes, it goes boom)
+     */
     private void procesarResourceParameters(String line) throws HTTPParseException {
         String[] params = line.split("&");
         // la request es el ? seguida de & sin campos en este if

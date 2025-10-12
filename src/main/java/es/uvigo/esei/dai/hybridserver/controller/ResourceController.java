@@ -6,7 +6,7 @@ import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import java.util.List;
 
 /**
- * TODO docyument
+ * This class holds the inner logic to the different implemented HTTP methods
  */
 public abstract class ResourceController {
     protected DAO dao;
@@ -30,10 +30,10 @@ public abstract class ResourceController {
 
 
     /**
-     * Deleted the selected elemento by the provided ID
+     * Deletes the selected element given by the provided ID
      *
      * @param id the uuid of the element to delete
-     * @return toRet Returns whether the action was executed correctly of something failed
+     * @return toRet Returns whether the action was executed correctly or if something failed
      * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     public boolean DELETE(String id) throws InternalServerErrorException {
@@ -49,8 +49,11 @@ public abstract class ResourceController {
     }
 
     /**
+     * Gets the selected element given by the provided ID
      *
-     *
+     *  @param id The uuid of the element to obtain
+     *  @return toRet Return whether the action was executed properly or if something failed
+     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     public String GET(String id) throws InternalServerErrorException {
         String toRet;
@@ -64,7 +67,13 @@ public abstract class ResourceController {
         return toRet;
     }
 
-
+    /**
+     * Gets the selected element given by the provided ID
+     *  Creates a list with all the pages available to look around on the server
+     *
+     *  @return toRet Returns a list with all the available pages
+     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     */
     public List<String> list() throws InternalServerErrorException {
         List<String> toRet;
         try{
