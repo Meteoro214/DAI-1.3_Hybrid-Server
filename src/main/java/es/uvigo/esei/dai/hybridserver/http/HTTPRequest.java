@@ -26,7 +26,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * TODO check if there's anything else to do before deleting it
  * This class controls everything related to HTTPRequest generation and formatting
  */
 public class HTTPRequest {
@@ -42,7 +41,6 @@ public class HTTPRequest {
     private int contentLength;
 
     /**
-     * TODO fix
      * Implemented.
      * Creates and initializes a new HTTPRequest object
      *
