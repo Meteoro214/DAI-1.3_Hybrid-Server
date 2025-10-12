@@ -39,7 +39,6 @@ public class ServiceThread implements Runnable {
      */
     @Override
     public void run() {
-        System.out.println("CONEXION ESTABLECIDA");
         try (Socket socket = this.socket; //Para autocloseado
              Reader reader = new InputStreamReader(socket.getInputStream());
              Writer writer = new OutputStreamWriter(socket.getOutputStream())) {
@@ -49,19 +48,14 @@ public class ServiceThread implements Runnable {
                 //Procesamiento
                 this.procesarRequest();
             } catch (HTTPParseException | InternalServerErrorException e) {
-                //La internalServerError salta por un metodo invalido (imposible) o por error con la db desde el dao
-                e.printStackTrace();
                 this.crearResponse500();
             }
 
-            System.out.println(response.toString());
             //Enviar request
             response.print(writer);
         } catch (IOException e) { //del print
-            // Aqui falla el test
             e.printStackTrace();
         }
-        System.out.println("FINALIZANDO CONEXION");
     }
 
     /**
@@ -198,11 +192,13 @@ public class ServiceThread implements Runnable {
     }
 
     private void crearResponseGETList() {
+        response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        response.setContent(htmlController.GETListResponsePage());
+        String s = htmlController.GETListResponsePage();
+        response.setContent(s);
     }
 
     /**
@@ -286,7 +282,6 @@ public class ServiceThread implements Runnable {
         } else {
             toRet = request.getResourcePath()[tam-1];
         }
-        System.out.println(toRet);
         return toRet;
     }
 }

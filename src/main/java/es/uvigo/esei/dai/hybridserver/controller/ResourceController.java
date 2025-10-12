@@ -65,8 +65,14 @@ public abstract class ResourceController {
     }
 
 
-    public List<String> list() throws RuntimeException {
-        return this.dao.listUUID();
+    public List<String> list() throws InternalServerErrorException {
+        List<String> toRet;
+        try{
+            toRet = this.dao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;
     }
 
 }

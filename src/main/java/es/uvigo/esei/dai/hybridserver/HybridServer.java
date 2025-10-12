@@ -97,7 +97,6 @@ public class HybridServer implements AutoCloseable {
         this.serverThread = new Thread() {
             @Override
             public void run() {
-                System.out.println("Iniciando hilo servidor");
                 try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
                     while (true) {
                         Socket socket = serverSocket.accept();
@@ -111,7 +110,6 @@ public class HybridServer implements AutoCloseable {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-                System.out.println("Finalizando hilo servidor");
             }
         };
 

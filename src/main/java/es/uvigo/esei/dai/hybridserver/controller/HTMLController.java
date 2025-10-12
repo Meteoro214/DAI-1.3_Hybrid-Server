@@ -91,6 +91,7 @@ public class HTMLController extends ResourceController {
      * @return
      */
     private String crearHiperLink(String id) {
-        return "<a href=\"/html?uuid="+id+"\">"+id+"</a>";
+        return "<a href=\"html?uuid=" + id + "\">" + id + "</a>";
+
     }
 }
