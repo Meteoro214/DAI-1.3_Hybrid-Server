@@ -29,7 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
- * TODO document how in the fuck do i document this
+ * This class represents the server itself and its core functionalities (setting up, starting, shutting down)
  * Implemented.
  */
 public class HybridServer implements AutoCloseable {
