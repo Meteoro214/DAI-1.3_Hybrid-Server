@@ -8,7 +8,7 @@ import java.io.*;
 import java.net.Socket;
 
 /**
- * TODO Document
+ * This class creates a Thread that represents a Client and takes care of the request
  * Created.
  */
 public class ServiceThread implements Runnable {
@@ -33,7 +33,7 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO (I'll do this one once it's implemented) It is now implemented
+     * Main function of the ServiceThread, processing the request and sending the corresponding response
      *
      * @throws RuntimeException If something goes wrong before it goes kaput we go kaboom
      */
@@ -85,8 +85,9 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO esta incompleto  TODO ESTA HECHO
-     * tus muertos
+     * This defines the logic for how a GET response gets treated
+     * If the resource is an XML or any other kind of file it wil send a ba request answer
+     * as we are not allowed to tamper with XML/other files
      */
     private void GET() {
         switch (getResource()) {
@@ -121,10 +122,9 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO doc (no hay respuesta default)
      * Creates the corresponding response for the POST Method
-     *      The corresponding result if the resource is an html
-     *      400 (bad response) error code if it's a XML
+     *      The corresponding result if the resource is a html
+     *      400 (bad response) error code if it's an XML or any other kind of file
      *
      * @throws InternalServerErrorException In case something goes wrong
      */
@@ -148,9 +148,11 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO
+     * Created.
      * Creates the corresponding responses to the DELETE Method
-     * If something fails it will create the HTTP 400 response (TODO que es lo que falla?)
+     * Will generate the following responses if the following situations occur:
+     *     Error 404 if the element we try to delete does not exist
+     *     Error 400 if the element we are trying to delete is void or is an XML/other kind of file
      */
     private void DELETE() {
         switch (getResource()) {
@@ -175,7 +177,8 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created.
-     * TODO DOCUMENT
+     * This function creates the corresponding HTTPResponse for the DELETE method
+     * This will be executed only when the deletion process has worked properly, giving an OK response
      */
     private void crearResponseDELETE(String id) {
         response = new HTTPResponse();
@@ -187,6 +190,11 @@ public class ServiceThread implements Runnable {
 
     }
 
+    /**
+     * Created.
+     * This function creates the corresponding HTTPResponse for the GET method
+     * This will be executed only when the get process has worked properly, giving an OK response
+     */
     private void crearResponseGET(String content) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
@@ -196,6 +204,12 @@ public class ServiceThread implements Runnable {
         response.setContent(content);
 
     }
+
+    /**
+     * Created.
+     * This function creates the corresponding HTTPResponse for the GET method (get list edition)
+     * This will be executed only when the get list process has worked properly, giving an OK response
+     */
 
     private void crearResponseGETList() {
         response = new HTTPResponse();
@@ -210,6 +224,7 @@ public class ServiceThread implements Runnable {
     /**
      * Created.
      * Creates a new HTTPResponse for the POST Method with the code 200 OK
+     * This will only execute if the post process has worked properly.
      */
     private void crearResponsePOST(String id) {
         response = new HTTPResponse();
