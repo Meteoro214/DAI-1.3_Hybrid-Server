@@ -50,8 +50,11 @@ public class ServiceThread implements Runnable {
                 this.procesarRequest();
             } catch (HTTPParseException | InternalServerErrorException e) {
                 //La internalServerError salta por un metodo invalido (imposible) o por error con la db desde el dao
+                e.printStackTrace();
                 this.crearResponse500();
             }
+
+            System.out.println(response.toString());
             //Enviar request
             response.print(writer);
         } catch (IOException e) { //del print
@@ -66,7 +69,7 @@ public class ServiceThread implements Runnable {
      * After getting a request, this function gets the method used and sends it to the
      * corresponding functions to fulfill that request.
      */
-    private void procesarRequest() throws InternalServerErrorException{
+    private void procesarRequest() throws InternalServerErrorException {
         switch (this.request.getMethod()) {
             case GET:
                 this.GET();
@@ -234,6 +237,7 @@ public class ServiceThread implements Runnable {
     private void crearResponse400() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S400);
+        response.setContent("400 error");;
     }
 
     /**
@@ -243,6 +247,7 @@ public class ServiceThread implements Runnable {
     private void crearResponse404() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S404);
+        response.setContent("404 error");
     }
 
     /**
@@ -252,6 +257,7 @@ public class ServiceThread implements Runnable {
     private void crearResponse500() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S500);
+        response.setContent("500 error");
     }
 
     /**
@@ -280,6 +286,7 @@ public class ServiceThread implements Runnable {
         } else {
             toRet = request.getResourcePath()[tam];
         }
+        System.out.println(toRet);
         return toRet;
     }
 }

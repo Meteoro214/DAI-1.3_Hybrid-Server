@@ -107,7 +107,7 @@ public class HTTPRequest {
                     sb.append(new String(read,0,leido));
                     longitud -=leido;
                 }
-                if(longitud != 0) throw new HTTPParseException();
+                if (longitud != 0) throw new HTTPParseException();
 
                 this.content = sb.toString();
 
@@ -126,7 +126,7 @@ public class HTTPRequest {
             }
         } catch (Exception e) { //Content length existe, pero no es un numero
             if (e instanceof IOException || e instanceof HTTPParseException) throw e;
-            else throw new HTTPParseException();
+            else throw new HTTPParseException(e);
         }
     }
 
