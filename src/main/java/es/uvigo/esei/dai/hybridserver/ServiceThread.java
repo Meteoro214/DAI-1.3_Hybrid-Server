@@ -131,8 +131,14 @@ public class ServiceThread implements Runnable {
     private void POST() throws InternalServerErrorException {
         switch (getResource()) {
             case "html":
-                String id = htmlController.POST(request.getContent());
-                crearResponsePOST(id);
+                String content = request.getResourceParameters().get("html");
+                if (content == null) {
+                    this.crearResponse400();
+                }else{
+                    String id = htmlController.POST(content);
+                    crearResponsePOST(id);
+
+                }
                 break;
             case "xml":
             default:

@@ -103,9 +103,9 @@ public class HTTPRequest {
                 char[] read = new char[4096];
                 int leido = 0;
                 int longitud = contentLength;
-                while (longitud >0 && br.ready() && (leido = br.read(read)) != -1 )   {
-                    sb.append(new String(read,0,leido));
-                    longitud -=leido;
+                while (longitud > 0 && br.ready() && (leido = br.read(read)) != -1) {
+                    sb.append(new String(read, 0, leido));
+                    longitud -= leido;
                 }
                 if (longitud != 0) throw new HTTPParseException();
 
@@ -115,7 +115,7 @@ public class HTTPRequest {
 
                 if (method == HTTPRequestMethod.POST) {
                     if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
-                            && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).equals(MIME.FORM.getMime())) {
+                            && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).startsWith(MIME.FORM.getMime())) {
                         //Parsear caracteres no alfanuméricos
                         //Si aparece un %, es un carácter escapado
                         //los espacios se convierten a +
