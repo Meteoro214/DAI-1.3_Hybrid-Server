@@ -284,7 +284,7 @@ public class ServiceThread implements Runnable {
         if (tam == 0) {
             toRet = "/";
         } else {
-            toRet = request.getResourcePath()[tam];
+            toRet = request.getResourcePath()[tam-1];
         }
         System.out.println(toRet);
         return toRet;
