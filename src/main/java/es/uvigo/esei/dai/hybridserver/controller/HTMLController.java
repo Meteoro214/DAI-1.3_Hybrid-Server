@@ -77,7 +77,7 @@ public class HTMLController extends ResourceController {
     }
 
     public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder();
+        StringBuilder sb = new StringBuilder("<br>");
         //Crear hiperlinks
         List<String> ids = super.list();
         for (String id : ids) {

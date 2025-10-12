@@ -57,7 +57,7 @@ public class DBHTMLDAO implements HTMLDAO {
     @Override
     public void delete(String id) throws PageNotFoundException, RuntimeException {
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM HTML WHERE id = ?")) {
+            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM HTML WHERE uuid = ?")) {
                 statement.setString(1, id);
                 int res = statement.executeUpdate();
                 //Retorna el numero de filas afectadas
