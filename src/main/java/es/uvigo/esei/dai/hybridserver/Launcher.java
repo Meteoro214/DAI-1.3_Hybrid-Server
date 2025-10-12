@@ -41,7 +41,7 @@ public class Launcher {
                 lanzarPorDefecto();
                 break;
             case 1:
-                System.out.println("Procesando la configuracion proporcionada...");
+                System.out.println("Procesando la configuracion proporcionada en "+args[0]);
                 Properties prop = procesarProperties(args[0]);
                 if (prop != null) {
                     System.out.println("Configuracion aceptada");
@@ -114,7 +114,7 @@ public class Launcher {
         Properties toRet = new Properties();
         try {
             toRet.load(new FileInputStream(path));
-            String[] expectedParams = new String[]{"numClients", "port", "db.port", "db.user", "db.password"};
+            String[] expectedParams = new String[]{"numClients", "port", "db.url", "db.user", "db.password"};
             int expected = expectedParams.length;
             int i = 0;
             while (toRet != null && i < expected) {
