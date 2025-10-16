@@ -123,8 +123,8 @@ public class ServiceThread implements Runnable {
     /**
      * Created.
      * Creates the corresponding response for the POST Method
-     *      The corresponding result if the resource is a html
-     *      400 (bad response) error code if it's an XML or any other kind of file
+     * The corresponding result if the resource is a html
+     * 400 (bad response) error code if it's an XML or any other kind of file
      *
      * @throws InternalServerErrorException In case something goes wrong
      */
@@ -134,7 +134,7 @@ public class ServiceThread implements Runnable {
                 String content = request.getResourceParameters().get("html");
                 if (content == null) {
                     this.crearResponse400();
-                }else{
+                } else {
                     String id = htmlController.POST(content);
                     crearResponsePOST(id);
 
@@ -151,8 +151,8 @@ public class ServiceThread implements Runnable {
      * Created.
      * Creates the corresponding responses to the DELETE Method
      * Will generate the following responses if the following situations occur:
-     *     Error 404 if the element we try to delete does not exist
-     *     Error 400 if the element we are trying to delete is void or is an XML/other kind of file
+     * Error 404 if the element we try to delete does not exist
+     * Error 400 if the element we are trying to delete is void or is an XML/other kind of file
      */
     private void DELETE() {
         switch (getResource()) {
@@ -187,7 +187,6 @@ public class ServiceThread implements Runnable {
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getDeleteResponsePage(id));
-
     }
 
     /**
@@ -202,7 +201,6 @@ public class ServiceThread implements Runnable {
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(content);
-
     }
 
     /**
@@ -217,8 +215,7 @@ public class ServiceThread implements Runnable {
 
         //Recupera el contenido a mostrar
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
-        String s = htmlController.GETListResponsePage();
-        response.setContent(s);
+        response.setContent(htmlController.GETListResponsePage());
     }
 
     /**
@@ -254,7 +251,8 @@ public class ServiceThread implements Runnable {
     private void crearResponse400() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S400);
-        response.setContent("400 error");;
+        response.setContent("400 error");
+        ;
     }
 
     /**
@@ -301,7 +299,7 @@ public class ServiceThread implements Runnable {
         if (tam == 0) {
             toRet = "/";
         } else {
-            toRet = request.getResourcePath()[tam-1];
+            toRet = request.getResourcePath()[tam - 1];
         }
         return toRet;
     }

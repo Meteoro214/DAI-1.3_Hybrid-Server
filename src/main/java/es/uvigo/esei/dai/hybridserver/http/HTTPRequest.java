@@ -157,33 +157,10 @@ public class HTTPRequest {
         String[] requestParts = requestLine.split(" ");
         if (requestParts.length != 3) throw new HTTPParseException("Invalid request line");
         //Parsear el metodo
-        switch (requestParts[0]) {
-            case "HEAD":
-                this.method = HTTPRequestMethod.HEAD;
-                break;
-            case "GET":
-                this.method = HTTPRequestMethod.GET;
-                break;
-            case "POST":
-                this.method = HTTPRequestMethod.POST;
-                break;
-            case "PUT":
-                this.method = HTTPRequestMethod.PUT;
-                break;
-            case "DELETE":
-                this.method = HTTPRequestMethod.DELETE;
-                break;
-            case "TRACE":
-                this.method = HTTPRequestMethod.TRACE;
-                break;
-            case "OPTIONS":
-                this.method = HTTPRequestMethod.OPTIONS;
-                break;
-            case "CONNECT":
-                this.method = HTTPRequestMethod.CONNECT;
-                break;
-            default:
-                throw new HTTPParseException("Unknown method");
+        try {
+            this.method = HTTPRequestMethod.valueOf(requestParts[0]);
+        } catch (IllegalArgumentException e) {
+            throw new HTTPParseException("Unknown method");
         }
 
         //Parsear la resourceChain

@@ -83,11 +83,12 @@ public class DBHTMLDAO implements HTMLDAO {
             try (PreparedStatement statement = conn.prepareStatement("SELECT content FROM HTML WHERE uuid = ?")) {
                 // Hacer sets en base a cómo se organiza la base de datos
                 statement.setString(1, id);
-                ResultSet res = statement.executeQuery();
-                if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterador
-                    content = res.getString("content");
-                } else { //No ha encontrado paginas
-                    throw new PageNotFoundException();
+                try(ResultSet res = statement.executeQuery()){
+                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterador
+                        content = res.getString("content");
+                    } else { //No ha encontrado paginas
+                        throw new PageNotFoundException();
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -107,9 +108,10 @@ public class DBHTMLDAO implements HTMLDAO {
         List<String> list = new ArrayList<>();
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
             try (PreparedStatement statement = conn.prepareStatement("SELECT * FROM HTML")) {
-                ResultSet res = statement.executeQuery();
-                while (res.next()) {
-                    list.add(res.getString("uuid"));
+                try(ResultSet res = statement.executeQuery()){
+                    while (res.next()) {
+                        list.add(res.getString("uuid"));
+                    }
                 }
             }
         } catch (SQLException e) {

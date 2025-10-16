@@ -41,7 +41,7 @@ public class Launcher {
                 lanzarPorDefecto();
                 break;
             case 1:
-                System.out.println("Procesando la configuracion proporcionada en "+args[0]);
+                System.out.println("Procesando la configuracion proporcionada en " + args[0]);
                 Properties prop = procesarProperties(args[0]);
                 if (prop != null) {
                     System.out.println("Configuracion aceptada");
