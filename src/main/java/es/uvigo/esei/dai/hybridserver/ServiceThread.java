@@ -47,8 +47,10 @@ public class ServiceThread implements Runnable {
                 request = new HTTPRequest(reader);
                 //Procesamiento
                 this.procesarRequest();
-            } catch (HTTPParseException | InternalServerErrorException e) {
+            } catch (InternalServerErrorException e) {
                 this.crearResponse500();
+            } catch (HTTPParseException e) {
+                this.crearResponse400();
             }
 
             //Enviar request
