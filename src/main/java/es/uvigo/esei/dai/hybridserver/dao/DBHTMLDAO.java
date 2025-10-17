@@ -28,6 +28,10 @@ Crear el usuario
 hsdb
 hsdbpass (al meterla se ponen **** mas de la cuenta)
 darle todos los permisos a lo bruto y limite de peticiones enormes
+
+curl -X DELETE url
+curl -X POST -H cabezera de content type -dcontenido url
+mvn exec:java -D"exec.args='config.props'"
 */
 
     public DBHTMLDAO(String url, String user, String pass) {
