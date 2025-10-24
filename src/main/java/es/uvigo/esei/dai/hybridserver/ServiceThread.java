@@ -94,8 +94,8 @@ public class ServiceThread implements Runnable {
      * as we are not allowed to tamper with XML/other files
      */
     private void GET() {
-        switch (getResource()) {
-            case "/":
+        switch (request.getResourceName()) {
+            case "":
                 crearResponseDefault();
                 break;
             case "html":
@@ -133,7 +133,7 @@ public class ServiceThread implements Runnable {
      * @throws InternalServerErrorException In case something goes wrong
      */
     private void POST() throws InternalServerErrorException {
-        switch (getResource()) {
+        switch (request.getResourceName()) {
             case "html":
                 String content = request.getResourceParameters().get("html");
                 if (content == null) {
@@ -159,7 +159,7 @@ public class ServiceThread implements Runnable {
      * Error 400 if the element we are trying to delete is void or is an XML/other kind of file
      */
     private void DELETE() {
-        switch (getResource()) {
+        switch (request.getResourceName()) {
             case "html":
                 String uuid = request.getResourceParameters().get(("uuid"));
                 if (uuid == null) this.crearResponse400();
@@ -276,6 +276,15 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
+     * Creates an error HTTResponse for the given code
+     */
+    private void crearResponseError(HTTPResponseStatus status){
+        response = new HTTPResponse();
+        this.crearDefaultHeaders(status);
+        response.setContent(htmlController.getErrorPage(status.getCode()));
+    }
+    /**
+     * Implemented.
      * Creates the default headers for the corresponding HTTPResponse status
      *
      * @param status the HTTP Response status
@@ -287,20 +296,5 @@ public class ServiceThread implements Runnable {
         response.setStatus(status);
     }
 
-    /**
-     * Using the array with all the steps that form a URL to format it so the full URL is a string and not an array of steps.
-     *
-     * @return Returns and String the is te fully formatted URL with all the steps from the Path array.
-     */
-    private String getResource() {
-        String toRet;
-        int tam = request.getResourcePathSize();
-        if (tam == 0) {
-            toRet = "/";
-        } else {
-            toRet = request.getResourcePath()[tam - 1];
-        }
-        return toRet;
-    }
 }
 

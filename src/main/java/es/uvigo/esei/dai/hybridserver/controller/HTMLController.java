@@ -12,15 +12,6 @@ import java.util.Map;
  */
 public class HTMLController extends ResourceController {
 
-    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
-            "<title>Bienvenida</title></head><body>" +
-            "<h1>Hybrid Server</h1><br>" +
-            "<h2>Grupo 1.3</h2><br>" +
-            "<h3>Desarrollado por:<br>" +
-            "Daniel Fabián Rodríguez Lorenzo<br>" +
-            "Tatiana María Quintas Rodríguez<br>" +
-            "<br><br><a href=\"/html\">Listado de Paginas</a>" +
-            "</h3></body></html>";
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina con ID: "; // + id
@@ -30,7 +21,6 @@ public class HTMLController extends ResourceController {
     private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>GET List</title></head><body>" +
             "<h3>Paginas disponibles en el servidor:"; // +  crear la lista
-    private static final String PAGE_ENDING = "</h3></body></html>";
 
 
     /**
@@ -49,14 +39,6 @@ public class HTMLController extends ResourceController {
      */
     public HTMLController(Map<String, String> pages) {
         super.dao = new MapHTMLDAO(pages);
-    }
-
-    /**
-     * This function returns the Default Page of the Controller (Welcome Page)
-     * @return Welcome Page
-     */
-    public String getDefaultPage() {
-        return DEFAULT_PAGE;
     }
 
     /**

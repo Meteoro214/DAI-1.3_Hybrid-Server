@@ -69,16 +69,17 @@ public class Launcher {
                 "db.url=jdbc:mysql://localhost:3306/hstestdb\n" +
                 "db.user=hsdb\n" +
                 "db.password=hsdbpass\n");
-        System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
+        System.out.println("Iniciando aplicacion");
         try (HybridServer hybridServer = new HybridServer()) {
             hybridServer.start();
+            //cerrar el teclado, que no se bloquee
             BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
             while (!teclado.readLine().equalsIgnoreCase("quit")) ;
         } catch (IOException e) {
             System.err.println("Se ha producido un error de IO:");
             e.printStackTrace();
         }
-        System.out.println("Finalizando aplicacion");
+        System.out.println("Finalizando hilo principal");
     }
 
     /**

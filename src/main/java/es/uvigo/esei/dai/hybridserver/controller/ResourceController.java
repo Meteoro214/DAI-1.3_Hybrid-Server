@@ -10,6 +10,34 @@ import java.util.List;
  */
 public abstract class ResourceController {
     protected DAO dao;
+    private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>Bienvenida</title></head><body>" +
+            "<h1>Hybrid Server</h1><br>" +
+            "<h2>Grupo 1.3</h2><br>" +
+            "<h3>Desarrollado por:<br>" +
+            "Daniel Fabián Rodríguez Lorenzo<br>" +
+            "Tatiana María Quintas Rodríguez<br>" +
+            "<br><br><a href=\"/html\">Listado de Paginas</a>" +
+            "</h3></body></html>";
+    private static final String ERROR_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>Error</title></head><body>" +
+            "<h3>Se ha producido un error con codigo de error: "; //error code
+    protected static final String PAGE_ENDING = "</h3></body></html>";
+
+    /**
+     * This function returns the Default Page of the Controller (Welcome Page)
+     * @return Welcome Page
+     */
+    public String getDefaultPage() {
+        return DEFAULT_PAGE;
+    }
+    /**
+     * This function returns the Default Page of the Controller (Welcome Page)
+     * @return Welcome Page
+     */
+    public String getErrorPage(int code) {
+        return ERROR_PAGE_START + code +  PAGE_ENDING;
+    }
 
     /**
      * Creates the content and adds it to the dao
