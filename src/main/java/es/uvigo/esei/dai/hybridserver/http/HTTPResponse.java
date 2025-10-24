@@ -181,6 +181,7 @@ public class HTTPResponse {
      * @throws IOException This is thrown in case something goes wrong with the writer.write() instruction
      */
     public void print(Writer writer) throws IOException {
+        //la excepción salta del writer.write si falla algo
         //Crea un sb con la HTTPResponse y luego lo escribe en el writer
         //La estructura de un HTTPResponse es:
       /*
@@ -196,19 +197,22 @@ public class HTTPResponse {
        La línea en blanco antes del contenido  es obligatoria aun sin contenido
        */
 
-        final StringBuilder sb = new StringBuilder();
-        sb.append(this.getVersion()).append(" ");
-        sb.append(this.getStatus().getCode()).append(" ").append(this.getStatus().getStatus()).append("\r\n");
+        //First line
+
+        //Version
+        writer.write(this.getVersion() + " ");
+        //Status
+        writer.write(this.getStatus().getCode() + " " + this.getStatus().getStatus() + "\r\n");
         for (Map.Entry<String, String> entry : this.getParameters().entrySet()) {
-            sb.append(entry.getKey()).append(": ").append(entry.getValue()).append("\r\n");
+            //Header Lines
+            writer.write(entry.getKey() + ": " + entry.getValue() + "\r\n");
         }
-        //La línea en blanco antes del contenido es obligatoria
-        sb.append("\r\n");
+        //Blank Line
+        writer.write("\r\n");
+        //Content
         if (this.getContent() != null) {
-            sb.append(this.getContent());
+            writer.write(this.getContent());
         }
-        //la excepción salta del writer.write si falla algo
-        writer.write(sb.toString());
         writer.flush();
     }
 
