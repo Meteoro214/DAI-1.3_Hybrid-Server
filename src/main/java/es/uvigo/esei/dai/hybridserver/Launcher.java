@@ -142,3 +142,12 @@ public class Launcher {
         System.err.println("El parametro pasado debe ser un archivo con la configuracion");
     }
 }
+
+
+
+/**
+ * TODO ARREGLAR
+ * [-0.25] Existen flujos sin cerrar en Launcher.
+ * [-0.25] La generación de la respuesta en memoria en HTTPResponse para después ser escrita en el flujo de salida es innecesaria e ineficiente.
+ * [-0.1] El hilo main se bloquea innecesariamente.
+ * */
