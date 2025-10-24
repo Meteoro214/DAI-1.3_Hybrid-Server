@@ -48,9 +48,9 @@ public class ServiceThread implements Runnable {
                 //Procesamiento
                 this.procesarRequest();
             } catch (InternalServerErrorException e) {
-                this.crearResponse500();
+                crearResponseError(HTTPResponseStatus.S500);
             } catch (HTTPParseException e) {
-                this.crearResponse400();
+                crearResponseError(HTTPResponseStatus.S400);
             }
 
             //Enviar request
@@ -81,10 +81,10 @@ public class ServiceThread implements Runnable {
             case TRACE:
             case OPTIONS:
             case CONNECT:
-                this.crearResponse400();
+                crearResponseError(HTTPResponseStatus.S400);
                 break;
             default:  //should never happen
-            this.crearResponse500();
+                throw new InternalServerErrorException();
         }
     }
 
@@ -104,11 +104,11 @@ public class ServiceThread implements Runnable {
                 } else {
                     String uuid = request.getResourceParameters().get("uuid");
                     if (uuid == null) {
-                        crearResponse400();
+                        crearResponseError(HTTPResponseStatus.S400);
                     } else {
                         String content = htmlController.GET(uuid);
                         if (content == null) {
-                            crearResponse404();
+                            crearResponseError(HTTPResponseStatus.S404);
                         } else {
                             crearResponseGET(content);
                         }
@@ -117,7 +117,7 @@ public class ServiceThread implements Runnable {
                 break;
             case "xml":
             default:
-                this.crearResponse400();
+                crearResponseError(HTTPResponseStatus.S400);
                 break;
         }
 
@@ -137,7 +137,7 @@ public class ServiceThread implements Runnable {
             case "html":
                 String content = request.getResourceParameters().get("html");
                 if (content == null) {
-                    this.crearResponse400();
+                    crearResponseError(HTTPResponseStatus.S400);
                 } else {
                     String id = htmlController.POST(content);
                     crearResponsePOST(id);
@@ -146,7 +146,7 @@ public class ServiceThread implements Runnable {
                 break;
             case "xml":
             default:
-                this.crearResponse400();
+                crearResponseError(HTTPResponseStatus.S400);
                 break;
         }
     }
@@ -162,11 +162,11 @@ public class ServiceThread implements Runnable {
         switch (request.getResourceName()) {
             case "html":
                 String uuid = request.getResourceParameters().get(("uuid"));
-                if (uuid == null) this.crearResponse400();
+                if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
                 else {
                     boolean borrado = htmlController.DELETE(uuid);
                     if (!borrado) {
-                        crearResponse404();
+                        crearResponseError(HTTPResponseStatus.S404);
                     } else {
                         crearResponseDELETE(uuid);
                     }
@@ -174,7 +174,7 @@ public class ServiceThread implements Runnable {
                 break;
             case "xml":
             default:
-                this.crearResponse400();
+                crearResponseError(HTTPResponseStatus.S400);
                 break;
         }
     }
@@ -210,7 +210,6 @@ public class ServiceThread implements Runnable {
      * This function creates the corresponding HTTPResponse for the GET method (get list edition)
      * This will be executed only when the get list process has worked properly, giving an OK response
      */
-
     private void crearResponseGETList() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
@@ -245,44 +244,14 @@ public class ServiceThread implements Runnable {
 
     /**
      * Implemented.
-     * Creates an error 400 Bad Request HTTResponse
-     */
-    private void crearResponse400() {
-        response = new HTTPResponse();
-        this.crearDefaultHeaders(HTTPResponseStatus.S400);
-        response.setContent("400 error");
-        ;
-    }
-
-    /**
-     * Implemented.
-     * Creates an error 404 Not Found HTTResponse
-     */
-    private void crearResponse404() {
-        response = new HTTPResponse();
-        this.crearDefaultHeaders(HTTPResponseStatus.S404);
-        response.setContent("404 error");
-    }
-
-    /**
-     * Implemented.
-     * Creates an error 500 Internal Server Error HTTResponse
-     */
-    private void crearResponse500() {
-        response = new HTTPResponse();
-        this.crearDefaultHeaders(HTTPResponseStatus.S500);
-        response.setContent("500 error");
-    }
-
-    /**
-     * Implemented.
      * Creates an error HTTResponse for the given code
      */
-    private void crearResponseError(HTTPResponseStatus status){
+    private void crearResponseError(HTTPResponseStatus status) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(status);
         response.setContent(htmlController.getErrorPage(status.getCode()));
     }
+
     /**
      * Implemented.
      * Creates the default headers for the corresponding HTTPResponse status
@@ -297,4 +266,3 @@ public class ServiceThread implements Runnable {
     }
 
 }
-
