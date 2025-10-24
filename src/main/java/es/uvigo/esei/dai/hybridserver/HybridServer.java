@@ -104,7 +104,7 @@ public class HybridServer implements AutoCloseable {
                         if (stop) break;
                         else {
                             ServiceThread client = new ServiceThread(socket, htmlController);
-                            executor.submit(client);
+                            executor.execute(client);
                         }
                     }
                 } catch (IOException e) {

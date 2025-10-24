@@ -81,8 +81,10 @@ public class ServiceThread implements Runnable {
             case TRACE:
             case OPTIONS:
             case CONNECT:
-                //this.crearResponse501(); deprecated
-                throw new InternalServerErrorException();
+                this.crearResponse400();
+                break;
+            default:  //should never happen
+            this.crearResponse500();
         }
     }
 
@@ -187,7 +189,6 @@ public class ServiceThread implements Runnable {
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getDeleteResponsePage(id));
     }
 
@@ -201,7 +202,6 @@ public class ServiceThread implements Runnable {
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(content);
     }
 
@@ -216,7 +216,6 @@ public class ServiceThread implements Runnable {
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.GETListResponsePage());
     }
 
@@ -230,7 +229,6 @@ public class ServiceThread implements Runnable {
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
         //Recupera el contenido a mostrar
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getPostResponsePage(id));
     }
 
@@ -242,7 +240,6 @@ public class ServiceThread implements Runnable {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
 
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getDefaultPage());
     }
 
@@ -286,7 +283,7 @@ public class ServiceThread implements Runnable {
     private void crearDefaultHeaders(HTTPResponseStatus status) {
         response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
         response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setStatus(status);
     }
 

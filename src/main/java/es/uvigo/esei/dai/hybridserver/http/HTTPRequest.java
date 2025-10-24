@@ -112,14 +112,14 @@ public class HTTPRequest {
 
                 if (content.length() != contentLength) throw new HTTPParseException();
 
+                if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
+                        && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).startsWith(MIME.FORM.getMime())) {
+                    //Parsear caracteres no alfanuméricos
+                    //Si aparece un %, es un carácter escapado
+                    //los espacios se convierten a +
+                    content = URLDecoder.decode(content, StandardCharsets.UTF_8);
+                }
                 if (method == HTTPRequestMethod.POST) {
-                    if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
-                            && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).startsWith(MIME.FORM.getMime())) {
-                        //Parsear caracteres no alfanuméricos
-                        //Si aparece un %, es un carácter escapado
-                        //los espacios se convierten a +
-                        content = URLDecoder.decode(content, StandardCharsets.UTF_8);
-                    }
                     procesarResourceParameters(content);
                 }
             }
