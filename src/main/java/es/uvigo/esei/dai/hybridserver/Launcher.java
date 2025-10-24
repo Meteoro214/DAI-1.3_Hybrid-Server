@@ -35,74 +35,44 @@ public class Launcher {
      * @param args just a bunch of arguments
      */
     public static void main(String[] args) {
+        boolean error = false;
+        HybridServer hybridServer;
         switch (args.length) {
             case 0:
                 System.out.println("Se usara la configuracion por defecto");
-                lanzarPorDefecto();
+                System.out.println("numClients=50\n" +
+                        "port=8888\n" +
+                        "db.url=jdbc:mysql://localhost:3306/hstestdb\n" +
+                        "db.user=hsdb\n" +
+                        "db.password=hsdbpass\n");
+                hybridServer = new HybridServer();
                 break;
             case 1:
                 System.out.println("Procesando la configuracion proporcionada en " + args[0]);
                 Properties prop = procesarProperties(args[0]);
                 if (prop != null) {
                     System.out.println("Configuracion aceptada");
-                    lanzarConConfiguracion(prop);
+                    for (String key : prop.stringPropertyNames()) {
+                        System.out.println(key + "=" + prop.getProperty(key));
+                    }
+                    hybridServer = new HybridServer(prop);
                 } else {
+                    hybridServer = null;
+                    error = true;
                     System.out.println("Se ha producido un error al procesar la configuracion, abortando ejecucion");
                 }
                 break;
             default:
+                hybridServer = null;
                 mensajeError();
+                error = true;
                 break;
         }
-    }
-
-    /**
-     * Created.
-     * Starts the server with its default settings, listening in case the keyword "quit" is used
-     * If the keyword is used the server halts it's operation
-     * The server will also halt its operations if an exception occurs/gets thrown
-     */
-    private static void lanzarPorDefecto() {
-        System.out.println("Configuracion por defecto: ");
-        System.out.println("numClients=50\n" +
-                "port=8888\n" +
-                "db.url=jdbc:mysql://localhost:3306/hstestdb\n" +
-                "db.user=hsdb\n" +
-                "db.password=hsdbpass\n");
-        System.out.println("Iniciando aplicacion");
-        try (HybridServer hybridServer = new HybridServer()) {
+        if (!error) {
+            System.out.println("Iniciando aplicacion");
             hybridServer.start();
-            //cerrar el teclado, que no se bloquee
-            BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
-            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
-        } catch (IOException e) {
-            System.err.println("Se ha producido un error de IO:");
-            e.printStackTrace();
+            System.out.println("Finalizando hilo principal");
         }
-        System.out.println("Finalizando hilo principal");
-    }
-
-    /**
-     * Created.
-     * Starts the server with non-default settings, listening in case the keyword "quit" is used
-     * If the keyword is used the server halts it's operation
-     * The server will also halt its operations if an exception occurs/gets throwns
-     */
-    private static void lanzarConConfiguracion(Properties prop) {
-        System.out.println("Configuracion a usar: ");
-        for (String key : prop.stringPropertyNames()) {
-            System.out.println(key + "=" + prop.getProperty(key));
-        }
-        System.out.println("Iniciando aplicacion, escribir quit para detener el servidor");
-        try (HybridServer hybridServer = new HybridServer(prop)) {
-            hybridServer.start();
-            BufferedReader teclado = new BufferedReader(new InputStreamReader(System.in));
-            while (!teclado.readLine().equalsIgnoreCase("quit")) ;
-        } catch (IOException e) {
-            System.err.println("Se ha producido un error de IO:");
-            e.printStackTrace();
-        }
-        System.out.println("Finalizando aplicacion");
     }
 
     /**
@@ -142,11 +112,3 @@ public class Launcher {
         System.err.println("El parametro pasado debe ser un archivo con la configuracion");
     }
 }
-
-
-
-/**
- * TODO ARREGLAR
- * [-0.25] Existen flujos sin cerrar en Launcher.
- * [-0.1] El hilo main se bloquea innecesariamente.
- * */
