@@ -1,4 +1,6 @@
-package es.uvigo.esei.dai.hybridserver.dao;
+package es.uvigo.esei.dai.hybridserver.dao.xsddao;
+
+import es.uvigo.esei.dai.hybridserver.dao.DAO;
 
 /**
  * Created.

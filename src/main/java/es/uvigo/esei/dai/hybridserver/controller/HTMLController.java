@@ -1,10 +1,8 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
-import es.uvigo.esei.dai.hybridserver.dao.DBHTMLDAO;
-import es.uvigo.esei.dai.hybridserver.dao.MapHTMLDAO;
+import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Created.
@@ -14,13 +12,13 @@ public class HTMLController extends ResourceController {
 
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
-            "<h3>Se ha borrado la pagina con ID: "; // + id
+            "<h3>Se ha borrado la pagina HTML con ID: "; // + id
     private static final String POST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>POST</title></head><body>" +
-            "<h3>Se ha creado  la pagina con el siguiente ID: "; // + hiperenlace
+            "<h3>Se ha creado la pagina HTML con el siguiente ID: "; // + hiperenlace
     private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>GET List</title></head><body>" +
-            "<h3>Paginas disponibles en el servidor:"; // +  crear la lista
+            "<h3>Paginas HTML disponibles en el servidor:"; // +  crear la lista
 
 
     /**
@@ -34,18 +32,11 @@ public class HTMLController extends ResourceController {
     }
 
     /**
-     * This created a new Instance of MapDAO and we load it with a set of pages
-     * @param pages A map of pages
-     */
-    public HTMLController(Map<String, String> pages) {
-        super.dao = new MapHTMLDAO(pages);
-    }
-
-    /**
      * This gets the response page after a POST request was performed properly
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
+    @Override
     public String getPostResponsePage(String id) {
         return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
     }
@@ -57,6 +48,7 @@ public class HTMLController extends ResourceController {
      * @param id the id of the response page
      * @return Returns a new String with the code of the response page
      */
+    @Override
     public String getDeleteResponsePage(String id) {
         return DELETE_PAGE_START + id + PAGE_ENDING;
     }
@@ -66,6 +58,7 @@ public class HTMLController extends ResourceController {
      *
      * @return Returns a new String with the code of the response page linking all the available pages
      */
+    @Override
     public String GETListResponsePage() {
         StringBuilder sb = new StringBuilder("<br>");
         //Crear hiperlinks
@@ -81,8 +74,9 @@ public class HTMLController extends ResourceController {
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
-    private String crearHiperLink(String id) {
+    @Override
+    protected String crearHiperLink(String id) {
         return "<a href=\"html?uuid=" + id + "\">" + id + "</a>";
-
     }
+
 }

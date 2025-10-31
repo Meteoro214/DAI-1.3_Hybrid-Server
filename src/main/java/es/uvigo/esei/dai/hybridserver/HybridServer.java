@@ -50,17 +50,6 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * Initializes a HybridServer instance with a set of pages (set by user) so the user can go through them
-     *
-     * @param pages a map with all the server's available pages
-     */
-    public HybridServer(Map<String, String> pages) {
-        this.configurar(8888, 50);
-        htmlController = new HTMLController(pages);
-    }
-
-    /**
-     * Implemented.
      * Initializes a HybridServer instance with a set of properties (set by user on a file) and connects to the database (added within the parameters)
      *
      * @param properties all the corresponding properties provided by the properties file
@@ -70,6 +59,12 @@ public class HybridServer implements AutoCloseable {
         htmlController = new HTMLController(properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password"));
     }
 
+    /**
+     * Implemented Pt2.
+     * TODO all
+     */
+    public HybridServer(Configuration configuration) {
+    }
     /**
      * Created.
      * Configures the port and number of clients allowed access simultaneously

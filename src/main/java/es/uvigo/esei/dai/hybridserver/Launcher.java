@@ -28,6 +28,15 @@ import java.util.Properties;
  */
 public class Launcher {
 
+    // el XML conf loader devuelve objeto configuration
+    //server configuration es la configuracion de acceso de 1 server al resto
+
+    //mantener el constructor de properties pero no se va a usar
+    //en launcher el parametro siempre sera xml
+
+    //se añaden 3 tablas nuevas, casi iguales, xslt tendra un XSD asociado (no como fk)
+    //suponemos que el xslt devuelve siempre html
+
     /**
      * Implemented.
      * Launches the server so it can start its operations
@@ -112,3 +121,22 @@ public class Launcher {
         System.err.println("El parametro pasado debe ser un archivo con la configuracion");
     }
 }
+
+    /*
+    CREATE DATABASE IF NOT EXISTS hstestdb;
+USE hstestdb;
+CREATE TABLE HTML
+(uuid CHAR(36) NOT NULL,
+content TEXT NOT NULL,
+PRIMARY KEY(uuid));
+
+
+Crear el usuario
+hsdb
+hsdbpass (al meterla se ponen **** mas de la cuenta)
+darle todos los permisos a lo bruto y limite de peticiones enormes
+
+curl -X DELETE url
+curl -X POST -H cabezera de content type -dcontenido url
+mvn exec:java -D"exec.args='config.props'"
+*/

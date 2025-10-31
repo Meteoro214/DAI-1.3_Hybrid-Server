@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
 
 import java.util.List;
 
@@ -33,7 +34,7 @@ public abstract class ResourceController {
     }
     /**
      * This function returns the Default Page of the Controller (Welcome Page)
-     * @return Welcome Page
+     * @return Error Page
      */
     public String getErrorPage(int code) {
         return ERROR_PAGE_START + code +  PAGE_ENDING;
@@ -111,5 +112,36 @@ public abstract class ResourceController {
         }
         return toRet;
     }
+
+    /**
+     * This gets the response page after a POST request was performed properly
+     * @param id The id of the response page
+     * @return returns a new String with the code of the response page
+     */
+    abstract public String getPostResponsePage(String id);
+
+
+
+    /**
+     * This gets the response page after a DELETE request was performed properly
+     *
+     * @param id the id of the response page
+     * @return Returns a new String with the code of the response page
+     */
+    abstract public String getDeleteResponsePage(String id);
+
+    /**
+     * This creates a page where the user can see all the available pages they can go to
+     *
+     * @return Returns a new String with the code of the response page linking all the available pages
+     */
+    abstract public String GETListResponsePage();
+
+    /**
+     * Creates a URL
+     * @param id THe if of the page to create the URL for
+     * @return A new String containing the page's hyperlinked URL
+     */
+    abstract protected String crearHiperLink(String id);
 
 }

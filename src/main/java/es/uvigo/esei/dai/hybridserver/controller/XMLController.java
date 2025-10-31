@@ -1,0 +1,78 @@
+package es.uvigo.esei.dai.hybridserver.controller;
+
+import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
+
+import java.util.List;
+
+/**
+ * Created.
+ * Class that implements a controller for HTML resources.
+ */
+public class XMLController extends ResourceController {
+
+    private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>DELETE</title></head><body>" +
+            "<h3>Se ha borrado la pagina con ID: "; // + id
+    private static final String POST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>POST</title></head><body>" +
+            "<h3>Se ha creado  la pagina con el siguiente ID: "; // + hiperenlace
+    private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
+            "<title>GET List</title></head><body>" +
+            "<h3>Paginas disponibles en el servidor:"; // +  crear la lista
+
+
+    /**
+     * This creates a new Instance of the database so we can later on connect to it
+     * @param url url of where the database is located to
+     * @param user username to access the database
+     * @param pass password to access the database
+     */
+    public XMLController(String url, String user, String pass) {
+        super.dao = new DBHTMLDAO(url, user, pass);
+    }
+
+    /**
+     * This gets the response page after a POST request was performed properly
+     * @param id The id of the response page
+     * @return returns a new String with the code of the response page
+     */
+    public String getPostResponsePage(String id) {
+        return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
+    }
+
+
+    /**
+     * This gets the response page after a DELETE request was performed properly
+     *
+     * @param id the id of the response page
+     * @return Returns a new String with the code of the response page
+     */
+    public String getDeleteResponsePage(String id) {
+        return DELETE_PAGE_START + id + PAGE_ENDING;
+    }
+
+    /**
+     * This creates a page where the user can see all the available pages they can go to
+     *
+     * @return Returns a new String with the code of the response page linking all the available pages
+     */
+    public String GETListResponsePage() {
+        StringBuilder sb = new StringBuilder("<br>");
+        //Crear hiperlinks
+        List<String> ids = super.list();
+        for (String id : ids) {
+            sb.append(this.crearHiperLink(id)).append("<br>");
+        }
+        return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
+    }
+
+    /**
+     * Creates a URL
+     * @param id THe if of the page to create the URL for
+     * @return A new String containing the page's hyperlinked URL
+     */
+    private String crearHiperLink(String id) {
+        return "<a href=\"html?uuid=" + id + "\">" + id + "</a>";
+
+    }
+}
