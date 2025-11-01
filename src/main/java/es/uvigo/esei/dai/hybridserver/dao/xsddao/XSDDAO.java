@@ -4,7 +4,7 @@ import es.uvigo.esei.dai.hybridserver.dao.DAO;
 
 /**
  * Created.
- * Interface for a DAO that works with HTML.
+ * Interface for a DAO that works with XSD.
  */
-public interface HTMLDAO extends DAO {
+public interface XSDDAO extends DAO {
 }
