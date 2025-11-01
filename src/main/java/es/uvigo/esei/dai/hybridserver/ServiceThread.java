@@ -17,6 +17,9 @@ public class ServiceThread implements Runnable {
     private HTTPRequest request;
     private HTTPResponse response;
     private final HTMLController htmlController;
+    private final XMLController xmlController;
+    private final XSDController xsdController;
+    private final XSLTController xsltController;
 
 
     /**
@@ -26,9 +29,12 @@ public class ServiceThread implements Runnable {
      * @param socket         a client's socket
      * @param htmlController the HTML controller
      */
-    ServiceThread(Socket socket, HTMLController htmlController) {
+    ServiceThread(Socket socket, HTMLController htmlController, XMLController xmlController, XSDController xsdController, XSLTController xsltController) {
         this.socket = socket;
         this.htmlController = htmlController;
+        this.xmlController = xmlController;
+        this.xsdController = xsdController;
+        this.xsltController = xsltController;
     }
 
     /**
@@ -187,6 +193,7 @@ public class ServiceThread implements Runnable {
     private void crearResponseDELETE(String id) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
 
         //Recupera el contenido a mostrar
         response.setContent(htmlController.getDeleteResponsePage(id));
@@ -200,6 +207,7 @@ public class ServiceThread implements Runnable {
     private void crearResponseGET(String content) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
 
         //Recupera el contenido a mostrar
         response.setContent(content);
@@ -213,6 +221,7 @@ public class ServiceThread implements Runnable {
     private void crearResponseGETList() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
 
         //Recupera el contenido a mostrar
         response.setContent(htmlController.GETListResponsePage());
@@ -226,6 +235,7 @@ public class ServiceThread implements Runnable {
     private void crearResponsePOST(String id) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
 
         //Recupera el contenido a mostrar
         response.setContent(htmlController.getPostResponsePage(id));
@@ -238,7 +248,7 @@ public class ServiceThread implements Runnable {
     private void crearResponseDefault() {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
-
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getDefaultPage());
     }
 
@@ -249,6 +259,7 @@ public class ServiceThread implements Runnable {
     private void crearResponseError(HTTPResponseStatus status) {
         response = new HTTPResponse();
         this.crearDefaultHeaders(status);
+        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setContent(htmlController.getErrorPage(status.getCode()));
     }
 
@@ -261,7 +272,6 @@ public class ServiceThread implements Runnable {
     private void crearDefaultHeaders(HTTPResponseStatus status) {
         response.setVersion(HTTPHeaders.HTTP_1_1.getHeader());
         response.putParameter(HTTPHeaders.CONNECTION.getHeader(), "close");
-        response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
         response.setStatus(status);
     }
 
