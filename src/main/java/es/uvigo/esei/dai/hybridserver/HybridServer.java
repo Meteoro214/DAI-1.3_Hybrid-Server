@@ -22,7 +22,6 @@ import es.uvigo.esei.dai.hybridserver.controller.*;
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -37,15 +36,17 @@ public class HybridServer implements AutoCloseable {
     private boolean stop;
     private Thread serverThread;
     private ExecutorService executor;
-    private final HTMLController htmlController;
+    private HTMLController htmlController;
+    private XMLController xmlController;
+    private XSDController xsdController;
+    private XSLTController xsltController;
 
     /**
      * Implemented.
      * Initializes a HybridServer instance with the default parameters and connects to the database.
      */
     public HybridServer() {
-        this.configurar(8888, 50);
-        htmlController = new HTMLController("jdbc:mysql://localhost:3306/hstestdb", "hsdb", "hsdbpass");
+        this.configurar(8888, 50, "jdbc:mysql://localhost:3306/hstestdb", "hsdb", "hsdbpass");
     }
 
     /**
@@ -55,8 +56,12 @@ public class HybridServer implements AutoCloseable {
      * @param properties all the corresponding properties provided by the properties file
      */
     public HybridServer(Properties properties) {
-        this.configurar(Integer.parseInt(properties.getProperty("port")), Integer.parseInt(properties.getProperty("numClients")));
-        htmlController = new HTMLController(properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password"));
+        this.configurar(Integer.parseInt(properties.getProperty("port")),
+                Integer.parseInt(properties.getProperty("numClients")),
+                properties.getProperty("db.url"),
+                properties.getProperty("db.user"),
+                properties.getProperty("db.password"));
+
     }
 
     /**
@@ -64,14 +69,37 @@ public class HybridServer implements AutoCloseable {
      * TODO all
      */
     public HybridServer(Configuration configuration) {
+        this();
+        //TODO
     }
+
+    /**
+     * Created Pt2.
+     * Configures the HybridServer.
+     */
+    private void configurar(int port, int numClients, String url, String user, String pass) {
+        this.configurarServer(port, numClients);
+        this.configurarControllers(url, user, pass);
+    }
+
     /**
      * Created.
      * Configures the port and number of clients allowed access simultaneously
      */
-    private void configurar(int port, int numClients) {
+    private void configurarServer(int port, int numClients) {
         this.SERVICE_PORT = port;
         executor = Executors.newFixedThreadPool(numClients);
+    }
+
+    /**
+     * Created Pt2.
+     * Configures the controllers
+     */
+    private void configurarControllers(String url, String user, String pass) {
+        htmlController = new HTMLController(url, user, pass);
+        xmlController = new XMLController(url, user, pass);
+        xsdController = new XSDController(url, user, pass);
+        xsltController = new XSLTController(url, user, pass);
     }
 
     /**
@@ -98,7 +126,7 @@ public class HybridServer implements AutoCloseable {
                         //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                         if (stop) break;
                         else {
-                            ServiceThread client = new ServiceThread(socket, htmlController);
+                            ServiceThread client = new ServiceThread(socket, htmlController,xmlController,xsdController,xsltController);
                             executor.execute(client);
                         }
                     }
