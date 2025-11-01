@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
+import es.uvigo.esei.dai.hybridserver.http.MIME;
 
 import java.util.List;
 
@@ -77,6 +78,16 @@ public class HTMLController extends ResourceController {
     @Override
     protected String crearHiperLink(String id) {
         return "<a href=\"html?uuid=" + id + "\">" + id + "</a>";
+    }
+
+    /**
+     * Returns the corresponding MIME type
+     *
+     * @return the MIME type
+     */
+    @Override
+    public String getMIME() {
+        return MIME.TEXT_HTML.getMime();
     }
 
 }

@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import es.uvigo.esei.dai.hybridserver.dao.xsltdao.*;
+import es.uvigo.esei.dai.hybridserver.http.MIME;
 
 import java.util.List;
 
@@ -118,4 +119,13 @@ public class XSLTController extends ResourceController {
         return toRet;
     }
 
+    /**
+     * Returns the corresponding MIME type
+     *
+     * @return the MIME type
+     */
+    @Override
+    public String getMIME() {
+        return MIME.APPLICATION_XML.getMime();
+    }
 }

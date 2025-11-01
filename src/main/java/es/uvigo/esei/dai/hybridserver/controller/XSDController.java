@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.xsddao.DBXSDDAO;
+import es.uvigo.esei.dai.hybridserver.http.MIME;
 
 import java.util.List;
 
@@ -79,4 +80,13 @@ public class XSDController extends ResourceController {
         return "<a href=\"xsd?uuid=" + id + "\">" + id + "</a>";
     }
 
+    /**
+     * Returns the corresponding MIME type
+     *
+     * @return the MIME type
+     */
+    @Override
+    public String getMIME() {
+        return MIME.APPLICATION_XML.getMime();
+    }
 }

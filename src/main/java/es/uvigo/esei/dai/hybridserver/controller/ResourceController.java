@@ -119,8 +119,6 @@ public abstract class ResourceController {
      */
     abstract public String getPostResponsePage(String id);
 
-
-
     /**
      * This gets the response page after a DELETE request was performed properly
      *
@@ -143,4 +141,9 @@ public abstract class ResourceController {
      */
     abstract protected String crearHiperLink(String id);
 
+    /**
+     * Returns the corresponding MIME type
+     * @return the MIME type
+     */
+    abstract public String getMIME();
 }
