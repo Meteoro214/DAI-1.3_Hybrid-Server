@@ -2,7 +2,6 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
-import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
 
 import java.util.List;
 
