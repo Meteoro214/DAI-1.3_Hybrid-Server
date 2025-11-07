@@ -312,7 +312,7 @@ public class ServiceThread implements Runnable {
      * Created Pt2.
      * TODO doc & Implement
      */
-    private void procesarXMLconXSLT(String content,String xsltUuid){
+    private void rocesarXMLconXSLT(String content,String xsltUuid){
         crearResponseError(HTTPResponseStatus.S501);
     }
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.esei.uvigo.es/dai/hybridserver"
+    xmlns:tns="http://www.esei.uvigo.es/dai/hybridserver"
+    elementFormDefault="qualified">
+
+    <complexType name="configuration">
+        <sequence>
+            <element name="connections" type="tns:connections"></element>
+            <element name="database" type="tns:database"></element>
+            <element name="servers" type="tns:servers"></element>
+        </sequence>
+    </complexType>
+
+    <complexType name="connections">
+        <!-- TODO-->
+    </complexType>
+
+    <complexType name="database">
+        <!-- TODO-->
+    </complexType>
+
+    <complexType name="servers">
+        <!-- TODO-->
+    </complexType>
+
+
+    <element name="configuration" type="tns:configuration"></element>
+
+</schema>
