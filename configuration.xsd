@@ -6,25 +6,81 @@
 
     <complexType name="configuration">
         <sequence>
-            <element name="connections" type="tns:connections"></element>
-            <element name="database" type="tns:database"></element>
-            <element name="servers" type="tns:servers"></element>
+            <element name="connections" type="tns:connections"/>
+            <element name="database" type="tns:database"/>
+            <element name="servers" type="tns:servers"/>
         </sequence>
     </complexType>
 
     <complexType name="connections">
-        <!-- TODO-->
+        <sequence>
+            <element name="http" type="tns:port"/>
+            <element name="webservice" type="tns:webService"/>
+            <element name="numClients" type="positiveInteger"/>
+        </sequence>
     </complexType>
+
+    <simpleType name="port">
+        <restriction base="positiveInteger">
+            <minInclusive value="0"/>
+            <maxInclusive value="65535"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="webService">
+        <restriction base="string">
+            <!--Tal vez meterle un regex?-->
+        </restriction>
+    </simpleType>
 
     <complexType name="database">
-        <!-- TODO-->
+        <sequence>
+            <element name="user" type="string"/>
+            <element name="password" type="string"/>
+            <element name="url" type="tns:url"/>
+        </sequence>
     </complexType>
+
+    <simpleType name="url">
+        <restriction base="string">
+            <!--Tal vez meterle un regex?-->
+        </restriction>
+    </simpleType>
 
     <complexType name="servers">
-        <!-- TODO-->
+        <sequence >
+            <element name="server" maxOccurs="unbounded" type="tns:server"/>
+        </sequence>
     </complexType>
 
+    <complexType name="server">
+            <attribute name="name" type="string"/>
+            <attribute name="wsdl" type="tns:wsdl"/>
+            <attribute name="namespace" type="tns:namespace"/>
+            <attribute name="service" type="string"/>
+            <attribute name="httpAddress" type="tns:httpAddress"/>
+    </complexType>
 
-    <element name="configuration" type="tns:configuration"></element>
+    <simpleType name="wsdl">
+        <restriction base="string">
+            <!--Tal vez meterle un regex?-->
+        </restriction>
+    </simpleType>
+
+    <simpleType name="namespace">
+        <restriction base="string">
+            <!--Tal vez meterle un regex?-->
+        </restriction>
+    </simpleType>
+
+    <simpleType name="httpAddress">
+        <restriction base="string">
+            <!--Tal vez meterle un regex?-->
+        </restriction>
+    </simpleType>
+
+
+
+    <element name="configuration" type="tns:configuration"/>
 
 </schema>
