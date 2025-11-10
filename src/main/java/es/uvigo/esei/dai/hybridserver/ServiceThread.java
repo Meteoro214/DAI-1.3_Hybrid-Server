@@ -232,10 +232,10 @@ public class ServiceThread implements Runnable {
                 } else {
                     if (xsdController.GET(xsd) == null) {
                         crearResponseError(HTTPResponseStatus.S404);
+                    }else{
+                        String id = xsltController.POST(content, xsd);
+                        crearResponsePOST(id, xsltController);
                     }
-                    String id = xsltController.POST(content, xsd);
-                    crearResponsePOST(id, xsltController);
-
                 }
                 break;
             default:
