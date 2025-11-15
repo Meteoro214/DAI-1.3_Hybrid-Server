@@ -12,6 +12,7 @@
         </sequence>
     </complexType>
 
+    <!-- Connection -->
     <complexType name="connections">
         <sequence>
             <element name="http" type="tns:port"/>
@@ -33,6 +34,8 @@
         </restriction>
     </simpleType>
 
+
+    <!-- Database -->
     <complexType name="database">
         <sequence>
             <element name="user" type="string"/>
@@ -46,6 +49,8 @@
             <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
+
+    <!-- Servers -->
 
     <complexType name="servers">
         <sequence >
