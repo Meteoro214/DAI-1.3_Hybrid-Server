@@ -46,7 +46,9 @@ public class HybridServer implements AutoCloseable {
      * Initializes a HybridServer instance with the default parameters and connects to the database.
      */
     public HybridServer() {
-        this.configurar(8888, 50, "jdbc:mysql://localhost:3306/hstestdb", "hsdb", "hsdbpass");
+        this.configurar(new Configuration());
+
+        //metodo configurar que reciba un archivo de Configuracion
     }
 
     /**

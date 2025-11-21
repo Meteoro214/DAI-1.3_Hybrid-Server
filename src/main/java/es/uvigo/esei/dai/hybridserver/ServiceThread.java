@@ -314,6 +314,22 @@ public class ServiceThread implements Runnable {
      */
     private void procesarXMLconXSLT(String content,String xsltUuid){
         crearResponseError(HTTPResponseStatus.S501);
+        /*
+
+
+
+para xml con xsdt
+
+
+recuperar xml pedido
+recuperar xslt pedido (tiene uuid xsd)
+recuperar xsd asociado
+validar el xml contra el xsd
+transformar xml con el xslt
+servir el html resultante
+
+Esa logica a nivel del thread
+*/
     }
 
     /**

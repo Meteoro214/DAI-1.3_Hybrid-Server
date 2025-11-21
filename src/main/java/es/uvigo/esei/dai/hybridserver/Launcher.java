@@ -34,6 +34,13 @@ public class Launcher {
     //se añaden 3 tablas nuevas, casi iguales, xslt tendra un XSD asociado (no como fk)
     //suponemos que el xslt devuelve siempre html
 
+    // el xchema al cargar configuracion y validar que sea externo
+
+
+    //En launcher se usa el confloader para cargr la config
+    //clase config es la confg
+
+    //printear la config a partir del obvjeto
     /**
      * Implemented.
      * Launches the server so it can start its operations
@@ -46,12 +53,14 @@ public class Launcher {
         switch (args.length) {
             case 0:
                 System.out.println("Se usara la configuracion por defecto");
-                System.out.println("numClients=50\n" +
+                Configuration conf = new Configuration();
+                System.out.println(printConfig(conf));
+/*                System.out.println("numClients=50\n" +
                         "port=8888\n" +
                         "db.url=jdbc:mysql://localhost:3306/hstestdb\n" +
                         "db.user=hsdb\n" +
-                        "db.password=hsdbpass\n");
-                hybridServer = new HybridServer();
+                        "db.password=hsdbpass\n");*/
+                hybridServer = new HybridServer(conf);
                 break;
             case 1:
                 System.out.println("Procesando la configuracion proporcionada en " + args[0]);
@@ -105,6 +114,10 @@ public class Launcher {
             toRet = null;
         }
         return toRet;
+    }
+
+    private static String printConfig(Configuration conf){
+
     }
 
     /**
