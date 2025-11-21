@@ -11,86 +11,96 @@
             </head>
             <body>
                 <h1>Configuración</h1>
-                <div>
-                    <h3>Connections</h3>
-                    <table>
-                        <tr>
-                            <th>http</th>
-                            <th>webservice</th>
-                            <th>numClients</th>
-                        </tr>
-                        <xsl:apply-templates select="l:connections/l:connection"/>
-                        <xsl:template match="l:connection">
-                            <tr>
-                                <td>
-                                    <xsl:value-of select="@http"/>
-                                </td>
-                                <td>
-                                    <xsl:value-of select="@webservice"/>
-                                </td>
-                                <td>
-                                    <xsl:value-of select="@numClients"/>
-                                </td>
-                            </tr>
-                        </xsl:template>
-                    </table>
-                </div>
-                <div>
-                    <h3>Database</h3>
-                    <table>
-                        <tr>
-                            <th>user</th>
-                            <th>password</th>
-                            <th>url</th>
-                        </tr>
-                        <xsl:template match="l:databases">
-                            <tr>
-                                <td>
-                                    <xsl:value-of select="@user"/>
-                                </td>
-                                <td>
-                                    <xsl:value-of select="@password"/>
-                                </td>
-                                <td>
-                                    <xsl:value-of select="@url"/>
-                                </td>
-                            </tr>
-                        </xsl:template>
-                    </table>
-                </div>
-                <div>
-                    <h3>Servers</h3>
-                    <table>
-                        <tr>
-                            <th>name</th>
-                            <th>wsdl</th>
-                            <th>namespace</th>
-                            <th>service</th>
-                            <th>httpAddress</th>
-                        </tr>
-                        <xsl:apply-templates select="l:servers/l:server"/>
-                        <xsl:template match="l:server">
-                        <tr>
-                            <td>
-                                <xsl:value-of select="@name"/>
-                            </td>
-                            <td>
-                                <xsl:value-of select="@wsdl"/>
-                            </td>
-                            <td>
-                                <xsl:value-of select="@namespace"/>
-                            </td>
-                            <td>
-                                <xsl:value-of select="@service"/>
-                            </td>
-                            <td>
-                                <xsl:value-of select="@httpAddress"/>
-                            </td>
-                        </tr>
-                        </xsl:template>
-                    </table>
-                </div>
+                <xsl:apply-templates select="l:configuration/l:connections"/>
+                <xsl:apply-templates select="l:configuration/l:database"/>
+                <xsl:apply-templates select="l:configuration/l:servers"/>
             </body>
         </html>
     </xsl:template>
+
+    <xsl:template match="l:connections">
+        <div>
+            <h3>Connections</h3>
+            <table>
+                <tr>
+                    <th>http</th>
+                    <th>webservice</th>
+                    <th>numClients</th>
+                </tr>
+                    <tr>
+                        <td>
+                            <xsl:value-of select="l:http"/>
+                        </td>
+                        <td>
+                            <xsl:value-of select="l:webservice"/>
+                        </td>
+                        <td>
+                            <xsl:value-of select="l:numClients"/>
+                        </td>
+                    </tr>
+            </table>
+        </div>
+    </xsl:template>
+
+    <xsl:template match="l:database">
+        <div>
+            <h3>Database</h3>
+            <table>
+                <tr>
+                    <th>user</th>
+                    <th>password</th>
+                    <th>url</th>
+                </tr>
+                    <tr>
+                        <td>
+                            <xsl:value-of select="l:user"/>
+                        </td>
+                        <td>
+                            <xsl:value-of select="l:password"/>
+                        </td>
+                        <td>
+                            <xsl:value-of select="l:url"/>
+                        </td>
+                    </tr>
+            </table>
+        </div>
+
+    </xsl:template>
+
+    <xsl:template match="l:servers">
+        <div>
+            <h3>Servers</h3>
+            <table>
+                <tr>
+                    <th>name</th>
+                    <th>wsdl</th>
+                    <th>namespace</th>
+                    <th>service</th>
+                    <th>httpAddress</th>
+                </tr>
+                <xsl:apply-templates select="l:server"/>
+            </table>
+        </div>
+    </xsl:template>
+
+    <xsl:template match="l:server">
+        <tr>
+            <td>
+                <xsl:value-of select="@name"/>
+            </td>
+            <td>
+                <xsl:value-of select="@wsdl"/>
+            </td>
+            <td>
+                <xsl:value-of select="@namespace"/>
+            </td>
+            <td>
+                <xsl:value-of select="@service"/>
+            </td>
+            <td>
+                <xsl:value-of select="@httpAddress"/>
+            </td>
+        </tr>
+    </xsl:template>
+
 </xsl:stylesheet>
