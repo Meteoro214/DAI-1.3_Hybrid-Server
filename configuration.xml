@@ -7,7 +7,7 @@
 	xsi:schemaLocation="http://www.esei.uvigo.es/dai/hybridserver ./configuration.xsd">
 	<connections> <!--Entrega 1-2, Configuraciones del Servidor-->
 		<http>8889</http> <!--Entrega 2, port Puerto del Servidor-->
-		<webservice>http://localhost:20000/hybridserver</webservice> <!--Entrega 2, placeholder-->
+		<webservice>http://localhost:20000/hybridserver</webservice> <!-- Si alguien me pregunta, me pregunta aqui-->
 		<numClients>15</numClients> <!--Entrega 1, numClients Hilos del Servidor-->
 	</connections>
 	
@@ -18,9 +18,28 @@
 	</database>
 	
 	<servers> <!--Entrega 2, placeholder-->
+
+
+
+		<server name="Server 1" wsdl="http://localhost:20000/hs?wsdl"
+				namespace="http://hybridserver.dai.esei.uvigo.es/" service="ControllerService"
+				httpAddress="http://localhost:20000/" /> <!--Entrega 2, placeholder-->
+
+
+
+
+
 		<server name="Server 2" wsdl="http://localhost:20001/hs?wsdl"
 			namespace="http://hybridserver.dai.esei.uvigo.es/" service="ControllerService"
-			httpAddress="http://localhost:10001/" /> <!--Entrega 2, placeholder-->
+			httpAddress="http://localhost:10001/" /> <!--Entrega 2, placeholder
+
+				name es el nombre, no tiene demasiada importancia solo para el get u saber
+				wsdl es para el objeto url, usado en cliente al crear service
+				namespace es para el objeto qname, usado en cliente al crear service
+				service  usado en cliente al crear service? creo que es el nombre de la clase que se expone
+				httpAddress es para acceder al server como servidor?
+
+			-->
 		<server name="Server 3" wsdl="http://localhost:20002/hs?wsdl"
 			namespace="http://hybridserver.dai.esei.uvigo.es/" service="ControllerService"
 			httpAddress="http://localhost:10002/" /> <!--Entrega 2, placeholder-->

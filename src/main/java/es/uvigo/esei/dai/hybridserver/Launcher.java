@@ -50,6 +50,7 @@ public class Launcher {
     public static void main(String[] args) {
         boolean error = false;
         HybridServer hybridServer;
+        //>TODO
         switch (args.length) {
             case 0:
                 System.out.println("Se usara la configuracion por defecto");
@@ -117,7 +118,19 @@ public class Launcher {
     }
 
     private static String printConfig(Configuration conf){
-
+        System.out.print("numClients=");
+        System.out.println(conf.getNumClients());
+        System.out.print("port=");
+        System.out.println(conf.getHttpPort());
+        System.out.print("=");
+        System.out.println(conf.());
+        System.out.print("db.url=");
+        System.out.println(conf.getDbURL());
+        System.out.print("db.user=");
+        System.out.println(conf.getDbUser());
+        System.out.print("db.password=");
+        System.out.println(conf.getDbPassword());
+        //printear en bucle las de serverconf
     }
 
     /**
@@ -130,6 +143,7 @@ public class Launcher {
         System.err.println("1 parametro lanzara el HybridServer con la configuracion indicada");
         System.err.println("El parametro pasado debe ser un archivo con la configuracion");
     }
+
 }
 
     /*
@@ -150,3 +164,19 @@ curl -X DELETE url
 curl -X POST -H cabezera de content type -dcontenido url
 mvn exec:java -D"exec.args='config.props'"
 */
+
+//con los services pueden dar 3 resultados : encontrado, no encontrado, fallo de conexion
+//donde se gestione el tal comprueba si tiene el uuid, si no l otiene pregunta al resto de servidores
+//es como que se lo sirve al server que pregunta, ahora el server es cliente
+//thread pide lo que haga falta, para levantar la pagina de gets igual lo pasa al controllador para montar la pagina
+
+//en la pizarra explica que el service se llama desde el controller
+//la lista de serverconfiguration se le pasa al controladsorr
+
+
+//Controlador cuando le hacen un get, primero comprueba en local y si no comprueba en todos los services
+//los services se crean en el propio metodo por si se caen
+//modificar en el Controller base los metodos que tiene, los actuales son sobre la propia dao se pasan a private y los public comprueban si existen y si no llaman services
+
+//se le pasa la configuracion de los servers para levantarlo
+//en el hybrid server se publican todos los servicios necesarios en el executor ya existente
