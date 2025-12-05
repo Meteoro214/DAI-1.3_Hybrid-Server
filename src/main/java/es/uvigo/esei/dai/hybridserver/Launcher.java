@@ -179,4 +179,18 @@ mvn exec:java -D"exec.args='config.props'"
 //modificar en el Controller base los metodos que tiene, los actuales son sobre la propia dao se pasan a private y los public comprueban si existen y si no llaman services
 
 //se le pasa la configuracion de los servers para levantarlo
-//en el hybrid server se publican todos los servicios necesarios en el executor ya existente
+//en el hybrid server se publican todos los servici
+//
+//
+//
+//
+//
+//
+//Configurar el publish para que el service no tenga el nombre por defecto
+//
+//
+//HAY QUE LANZAR DISTINTOS CON DISTINTAS CONFIGS
+//hay 1 configuracion por servidor y cada server es una clase nueva
+//
+//<!-- Dar un warning si esta mal el service o el namespace?-->
+// os necesarios en el executor ya existente
