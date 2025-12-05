@@ -20,6 +20,9 @@ package es.uvigo.esei.dai.hybridserver;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * TODO Document
+ */
 public class Configuration {
     private int httpPort;
     private int numClients;
@@ -31,10 +34,24 @@ public class Configuration {
 
     private List<ServerConfiguration> servers;
 
+    /**
+     * TODO Document
+     */
     public Configuration() {
         this(8888, 50, null, "hsdb", "hsdbpass", "jdbc:mysql://localhost:3306/hstestdb", new ArrayList<>());
     }
 
+    /**
+     * TODO Document
+     *
+     * @param httpPort
+     * @param numClients
+     * @param webServiceURL
+     * @param dbUser
+     * @param dbPassword
+     * @param dbURL
+     * @param servers
+     */
     public Configuration(
             int httpPort, int numClients, String webServiceURL, String dbUser, String dbPassword, String dbURL,
             List<ServerConfiguration> servers
@@ -48,58 +65,114 @@ public class Configuration {
         this.servers = servers;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public int getHttpPort() {
         return httpPort;
     }
 
+    /**
+     * TODO Document
+     * @param httpPort
+     */
     public void setHttpPort(int httpPort) {
         this.httpPort = httpPort;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public int getNumClients() {
         return numClients;
     }
 
+    /**
+     * TODO Document
+     * @param numClients
+     */
     public void setNumClients(int numClients) {
         this.numClients = numClients;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public String getWebServiceURL() {
         return webServiceURL;
     }
 
+    /**
+     * TODO Document
+     * @param webServiceURL
+     */
     public void setWebServiceURL(String webServiceURL) {
         this.webServiceURL = webServiceURL;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public String getDbUser() {
         return dbUser;
     }
 
+    /**
+     * TODO Document
+     * @param dbUser
+     */
     public void setDbUser(String dbUser) {
         this.dbUser = dbUser;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public String getDbPassword() {
         return dbPassword;
     }
 
+    /**
+     * TODO Document
+     * @param dbPassword
+     */
     public void setDbPassword(String dbPassword) {
         this.dbPassword = dbPassword;
     }
 
+    /**
+     * TODD Document
+     * @return
+     */
     public String getDbURL() {
         return dbURL;
     }
 
+    /**
+     * TODO Document
+     * @param dbURL
+     */
     public void setDbURL(String dbURL) {
         this.dbURL = dbURL;
     }
 
+    /**
+     * TODO Document
+     * @return
+     */
     public List<ServerConfiguration> getServers() {
         return servers;
     }
 
+    /**
+     * TODO Document
+     * @param servers
+     */
     public void setServers(List<ServerConfiguration> servers) {
         this.servers = servers;
     }

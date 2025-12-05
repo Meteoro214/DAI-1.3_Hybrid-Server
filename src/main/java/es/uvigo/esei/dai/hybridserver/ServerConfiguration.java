@@ -17,6 +17,9 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+/**
+ * TODO Document
+ */
 public class ServerConfiguration {
     private String name;
     private String wsdl;
@@ -24,9 +27,15 @@ public class ServerConfiguration {
     private String service;
     private String httpAddress;
 
+    /**
+     * TODO Document
+     */
     public ServerConfiguration() {
     }
 
+    /**
+     * TODO Document
+     */
     public ServerConfiguration(String name, String wsdl, String namespace, String service, String httpAddress) {
         this.name = name;
         this.wsdl = wsdl;
@@ -35,42 +44,72 @@ public class ServerConfiguration {
         this.httpAddress = httpAddress;
     }
 
+    /**
+     * TODO Document
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * TODO Document
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * TODO Document
+     */
     public String getWsdl() {
         return wsdl;
     }
 
+    /**
+     * TODO Document
+     */
     public void setWsdl(String wsdl) {
         this.wsdl = wsdl;
     }
 
+    /**
+     * TODO Document
+     */
     public String getNamespace() {
         return namespace;
     }
 
+    /**
+     * TODO Document
+     */
     public void setNamespace(String namespace) {
         this.namespace = namespace;
     }
 
+    /**
+     * TODO Document
+     */
     public String getService() {
         return service;
     }
 
+    /**
+     * TODO Document
+     */
     public void setService(String service) {
         this.service = service;
     }
 
+    /**
+     * TODO Document
+     */
     public String getHttpAddress() {
         return httpAddress;
     }
 
+    /**
+     * TODO Document
+     */
     public void setHttpAddress(String httpAddress) {
         this.httpAddress = httpAddress;
     }
