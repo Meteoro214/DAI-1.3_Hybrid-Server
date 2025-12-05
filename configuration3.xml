@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration xmlns="http://www.esei.uvigo.es/dai/hybridserver"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://www.esei.uvigo.es/dai/hybridserver ./configuration.xsd">
+
+    <!--Este archivo de configuracion levanta el servidor 3-->
+
+    <connections>
+        <http>10003</http>
+        <webservice>http://localhost:20003/hs</webservice>
+        <numClients>20</numClients>
+    </connections>
+
+    <database>
+        <user>hsdb</user>
+        <password>hsdbpass</password>
+        <url>jdbc:mysql://localhost:3306/hstestdb1</url>
+    </database>
+
+    <servers>
+        <server name="Server 1" wsdl="http://localhost:20001/hs?wsdl"
+                namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
+                httpAddress="http://localhost:10001/"/>
+
+        <server name="Server 3" wsdl="http://localhost:20002/hs?wsdl"
+                namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
+                httpAddress="http://localhost:10002/"/>
+
+        <!--Este es un server de prueba que nunca se lanzara-->
+        <server name="Down Server" wsdl="http://localhost:20010/hs?wsdl"
+                namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
+                httpAddress="http://localhost:10010/"/>
+
+    </servers>
+</configuration>
