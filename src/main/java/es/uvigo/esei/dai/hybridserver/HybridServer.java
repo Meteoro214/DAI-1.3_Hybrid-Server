@@ -85,6 +85,13 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
+     *
+     */
+    private void configurar(Configuration conf){
+        //TODO Implement
+    }
+
+    /**
      * Created.
      * Configures the port and number of clients allowed access simultaneously
      */

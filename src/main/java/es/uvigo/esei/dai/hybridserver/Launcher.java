@@ -118,19 +118,22 @@ public class Launcher {
     }
 
     private static String printConfig(Configuration conf){
-        System.out.print("numClients=");
-        System.out.println(conf.getNumClients());
-        System.out.print("port=");
-        System.out.println(conf.getHttpPort());
-        System.out.print("=");
-        System.out.println(conf.());
-        System.out.print("db.url=");
-        System.out.println(conf.getDbURL());
-        System.out.print("db.user=");
-        System.out.println(conf.getDbUser());
-        System.out.print("db.password=");
-        System.out.println(conf.getDbPassword());
-        //printear en bucle las de serverconf
+        StringBuilder sb = new StringBuilder();
+        sb.append("numClients= ").append(conf.getNumClients()).append("\n");
+        sb.append("port= ").append(conf.getHttpPort()).append("\n");
+        sb.append("webService= ").append(conf.getWebServiceURL()).append("\n");
+        sb.append("db.url= ").append(conf.getDbURL()).append("\n");
+        sb.append("db.user= ").append(conf.getDbUser()).append("\n");
+        sb.append("db.password=").append(conf.getDbPassword()).append("\n");
+        sb.append("servers=").append("\n");
+        for (ServerConfiguration s: conf.getServers()){
+            sb.append("\tServerName= ").append(s.getName()).append("\n");
+            sb.append("\t\tHTTPAddress= ").append(s.getHttpAddress()).append("\n");
+            sb.append("\t\tNamespace= ").append(s.getNamespace()).append("\n");
+            sb.append("\t\tServicio= ").append(s.getService()).append("\n");
+            sb.append("\t\tWSDL= ").append(s.getWsdl()).append("\n");
+        }
+        return sb.toString();
     }
 
     /**
