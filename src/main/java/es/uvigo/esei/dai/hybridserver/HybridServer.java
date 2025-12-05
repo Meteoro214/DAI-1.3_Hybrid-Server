@@ -85,7 +85,7 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     *
+     *TODO Document and Implement
      */
     private void configurar(Configuration conf){
         //TODO Implement

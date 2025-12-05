@@ -22,6 +22,7 @@ import java.util.Properties;
 
 /**
  * Implemented.
+ * TODO Document
  */
 public class Launcher {
 
@@ -117,6 +118,12 @@ public class Launcher {
         return toRet;
     }
 
+    /**
+     * TODO Document
+     *
+     * @param conf
+     * @return
+     */
     private static String printConfig(Configuration conf){
         StringBuilder sb = new StringBuilder();
         sb.append("numClients= ").append(conf.getNumClients()).append("\n");

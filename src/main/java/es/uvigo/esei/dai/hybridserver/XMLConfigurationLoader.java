@@ -19,6 +19,9 @@ package es.uvigo.esei.dai.hybridserver;
 
 import java.io.Reader;
 
+/**
+ * TODO Document and implement
+ */
 public class XMLConfigurationLoader {
     public Configuration load(Reader reader) throws Exception {
         // TODO Cargar la configuración desde el XML a través del flujo de entrada (reader).
