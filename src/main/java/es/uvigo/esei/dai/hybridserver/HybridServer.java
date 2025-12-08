@@ -68,11 +68,14 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented Pt2.
-     * TODO all
+     * Initializes a HybridServer instance with a specific Configuration instance.
+     * This function calls the default configuration constructor to configure the file.
+     *
+     * @param configuration The configuration instance we want to use to configure the HybridServer
+     * TODO implement
      */
     public HybridServer(Configuration configuration) {
         this();
-        //TODO
     }
 
     /**
@@ -85,10 +88,11 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     *TODO Document and Implement
+     * Configures the Hybrid server with the info from a Configuration tem
+     * TODO Implement
      */
     private void configurar(Configuration conf){
-        //TODO Implement
+
     }
 
     /**

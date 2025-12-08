@@ -22,7 +22,7 @@ import java.util.Properties;
 
 /**
  * Implemented.
- * TODO Document
+ * This class starts and Launches the server so it can start to work on localhost.
  */
 public class Launcher {
 
@@ -119,10 +119,10 @@ public class Launcher {
     }
 
     /**
-     * TODO Document
+     * This function takes care of printing all the server's current configuration
      *
-     * @param conf
-     * @return
+     * @param conf The server's current configuration
+     * @return Formatted String with all the server's configuration info
      */
     private static String printConfig(Configuration conf){
         StringBuilder sb = new StringBuilder();
