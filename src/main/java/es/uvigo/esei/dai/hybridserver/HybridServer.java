@@ -18,6 +18,8 @@
 package es.uvigo.esei.dai.hybridserver;
 
 import es.uvigo.esei.dai.hybridserver.controller.*;
+import es.uvigo.esei.dai.hybridserver.webservice.HybridServerServiceImpl;
+import jakarta.xml.ws.Endpoint;
 
 import java.io.*;
 import java.net.ServerSocket;
@@ -32,23 +34,27 @@ import java.util.concurrent.TimeUnit;
  * Implemented.
  */
 public class HybridServer implements AutoCloseable {
-    private int SERVICE_PORT;
     private boolean stop;
     private Thread serverThread;
-    private ExecutorService executor;
-    private HTMLController htmlController;
-    private XMLController xmlController;
-    private XSDController xsdController;
-    private XSLTController xsltController;
+    private final ExecutorService executor;
+    private final HTMLController htmlController;
+    private final XMLController xmlController;
+    private final XSDController xsdController;
+    private final XSLTController xsltController;
+    private final Configuration configuration;
+    private Endpoint serviceEndpoint;
 
     /**
      * Implemented.
      * Initializes a HybridServer instance with the default parameters and connects to the database.
      */
     public HybridServer() {
-        this.configurar(new Configuration());
-
-        //metodo configurar que reciba un archivo de Configuracion
+        this.configuration = new Configuration();
+        executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
     }
 
     /**
@@ -58,12 +64,17 @@ public class HybridServer implements AutoCloseable {
      * @param properties all the corresponding properties provided by the properties file
      */
     public HybridServer(Properties properties) {
-        this.configurar(Integer.parseInt(properties.getProperty("port")),
-                Integer.parseInt(properties.getProperty("numClients")),
-                properties.getProperty("db.url"),
-                properties.getProperty("db.user"),
-                properties.getProperty("db.password"));
-
+        this.configuration = new Configuration();
+        configuration.setHttpPort(Integer.parseInt(properties.getProperty("port")));
+        configuration.setNumClients(Integer.parseInt(properties.getProperty("numClients")));
+        configuration.setDbURL(properties.getProperty("db.url"));
+        configuration.setDbUser(properties.getProperty("db.user"));
+        configuration.setDbPassword(properties.getProperty("db.password"));
+        executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
     }
 
     /**
@@ -72,47 +83,14 @@ public class HybridServer implements AutoCloseable {
      * This function calls the default configuration constructor to configure the file.
      *
      * @param configuration The configuration instance we want to use to configure the HybridServer
-     * TODO implement
      */
     public HybridServer(Configuration configuration) {
-        this();
-    }
-
-    /**
-     * Created Pt2.
-     * Configures the HybridServer.
-     */
-    private void configurar(int port, int numClients, String url, String user, String pass) {
-        this.configurarServer(port, numClients);
-        this.configurarControllers(url, user, pass);
-    }
-
-    /**
-     * Configures the Hybrid server with the info from a Configuration tem
-     * TODO Implement
-     */
-    private void configurar(Configuration conf){
-
-    }
-
-    /**
-     * Created.
-     * Configures the port and number of clients allowed access simultaneously
-     */
-    private void configurarServer(int port, int numClients) {
-        this.SERVICE_PORT = port;
-        executor = Executors.newFixedThreadPool(numClients);
-    }
-
-    /**
-     * Created Pt2.
-     * Configures the controllers
-     */
-    private void configurarControllers(String url, String user, String pass) {
-        htmlController = new HTMLController(url, user, pass);
-        xmlController = new XMLController(url, user, pass);
-        xsdController = new XSDController(url, user, pass);
-        xsltController = new XSLTController(url, user, pass);
+        this.configuration = configuration;
+        executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
     }
 
     /**
@@ -122,7 +100,7 @@ public class HybridServer implements AutoCloseable {
      * @return service port
      */
     public int getPort() {
-        return SERVICE_PORT;
+        return configuration.getHttpPort();
     }
 
     /**
@@ -133,22 +111,28 @@ public class HybridServer implements AutoCloseable {
         this.serverThread = new Thread() {
             @Override
             public void run() {
-                try (final ServerSocket serverSocket = new ServerSocket(SERVICE_PORT)) {
+                try (final ServerSocket serverSocket = new ServerSocket(getPort())) {
                     while (true) {
                         Socket socket = serverSocket.accept();
                         //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
                         if (stop) break;
                         else {
-                            ServiceThread client = new ServiceThread(socket, htmlController,xmlController,xsdController,xsltController);
+                            ServiceThread client = new ServiceThread(socket, htmlController,
+                                    xmlController, xsdController, xsltController);
                             executor.execute(client);
                         }
                     }
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-
             }
         };
+
+        //Publish & store WebService
+        serviceEndpoint = Endpoint.publish(configuration.getWebServiceURL(),
+                new HybridServerServiceImpl(htmlController, xmlController,
+                        xsdController, xsltController));
+        serviceEndpoint.setExecutor(executor);
 
         this.stop = false;
         this.serverThread.start();
@@ -164,7 +148,7 @@ public class HybridServer implements AutoCloseable {
     public void close() {
         this.stop = true;
 
-        try (Socket socket = new Socket("localhost", SERVICE_PORT)) {
+        try (Socket socket = new Socket("localhost", getPort())) {
             // Esta conexión se hace, simplemente, para "despertar" el hilo servidor
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -175,6 +159,9 @@ public class HybridServer implements AutoCloseable {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        //Stop WeService
+        this.serviceEndpoint.stop();
 
         // Equivalente a .join sobre los hilos del Executor
         this.shutdownExecutor();

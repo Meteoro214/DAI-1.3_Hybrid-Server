@@ -37,10 +37,10 @@ public class ServerConfiguration {
     /**
      * Constructor function that creates a new ServerConfiguration object, that is loaded during server startup
      *
-     * @param name The server's name
-     * @param wsdl The server's wsdl
-     * @param namespace The server's namespace
-     * @param service The server's service that they provide
+     * @param name        The server's name
+     * @param wsdl        The server's wsdl
+     * @param namespace   The server's namespace
+     * @param service     The server's service that they provide
      * @param httpAddress The server's address (http)
      */
     public ServerConfiguration(String name, String wsdl, String namespace, String service, String httpAddress) {

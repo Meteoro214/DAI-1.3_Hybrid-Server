@@ -24,7 +24,8 @@ public class HTMLController extends ResourceController {
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
-     * @param url url of where the database is located to
+     *
+     * @param url  url of where the database is located to
      * @param user username to access the database
      * @param pass password to access the database
      */
@@ -34,6 +35,7 @@ public class HTMLController extends ResourceController {
 
     /**
      * This gets the response page after a POST request was performed properly
+     *
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
@@ -72,6 +74,7 @@ public class HTMLController extends ResourceController {
 
     /**
      * Creates a URL
+     *
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */

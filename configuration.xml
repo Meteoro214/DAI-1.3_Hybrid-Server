@@ -27,7 +27,7 @@
             name = El nombre del servidor a secas para usar en el Get List
             wsdl = La URL donde se publica el wsdl en el servidor
             namespace = Para crear el QName a la hora de conectarse desde el cliente al servicio (hay que configurarlo con target namespace)
-            service = Para crear el QName a la hora de conectarse desde el cliente al servicio (esto hay que configurarlo en la clase de implementacion, en el @WebService serviceName=esyo)
+            service = Para crear el QName a la hora de conectarse desde el cliente al servicio (esto hay que configurarlo en la clase de implementacion, en el @WebService serviceName=esto)
             httpAddress = La direccion donde sirve como server HTTP (usado para links)
             -->
 

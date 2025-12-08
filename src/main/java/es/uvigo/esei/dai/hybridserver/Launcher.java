@@ -26,22 +26,34 @@ import java.util.Properties;
  */
 public class Launcher {
 
-    // el XML conf loader devuelve objeto configuration
-    //server configuration es la configuracion de acceso de 1 server al resto
 
-    //mantener el constructor de properties pero no se va a usar
-    //en launcher el parametro siempre sera xml
+    /**
+     * TODO
+     * Hacer scripts SQL por facilidad
+     * Carga y validacion de la configuracion
+     * Conversion de los XML con XSLT y verificacion con XSD
+     * WebServices
+     * Modificar las paginas de Get para usar webservices
+     * Pasar el ServiceHandler a los controllers
+     */
 
-    //se añaden 3 tablas nuevas, casi iguales, xslt tendra un XSD asociado (no como fk)
-    //suponemos que el xslt devuelve siempre html
+    /** Anotaciones
+     *  el XML conf loader devuelve objeto configuration
+     * server configuration es la configuracion de acceso a webservice, server 1 tiene sercerconf del resto
+     *     //mantener el constructor de properties pero no se va a usar
+     *     //en launcher el parametro siempre sera xml
+     *     //se añaden 3 tablas nuevas, casi iguales, xslt tendra un XSD asociado (no como fk)
+     *     //suponemos que el xslt devuelve siempre html
+     *
+     *     // el xchema al cargar configuracion y validar que sea externo
+     *
+     *
+     *     //En launcher se usa el confloader para cargr la config
+     *     //clase config es la confg
+     *
+     *     //printear la config a partir del obvjeto
+     * */
 
-    // el xchema al cargar configuracion y validar que sea externo
-
-
-    //En launcher se usa el confloader para cargr la config
-    //clase config es la confg
-
-    //printear la config a partir del obvjeto
     /**
      * Implemented.
      * Launches the server so it can start its operations
@@ -124,7 +136,7 @@ public class Launcher {
      * @param conf The server's current configuration
      * @return Formatted String with all the server's configuration info
      */
-    private static String printConfig(Configuration conf){
+    private static String printConfig(Configuration conf) {
         StringBuilder sb = new StringBuilder();
         sb.append("numClients= ").append(conf.getNumClients()).append("\n");
         sb.append("port= ").append(conf.getHttpPort()).append("\n");
@@ -133,7 +145,7 @@ public class Launcher {
         sb.append("db.user= ").append(conf.getDbUser()).append("\n");
         sb.append("db.password=").append(conf.getDbPassword()).append("\n");
         sb.append("servers=").append("\n");
-        for (ServerConfiguration s: conf.getServers()){
+        for (ServerConfiguration s : conf.getServers()) {
             sb.append("\tServerName= ").append(s.getName()).append("\n");
             sb.append("\t\tHTTPAddress= ").append(s.getHttpAddress()).append("\n");
             sb.append("\t\tNamespace= ").append(s.getNamespace()).append("\n");
