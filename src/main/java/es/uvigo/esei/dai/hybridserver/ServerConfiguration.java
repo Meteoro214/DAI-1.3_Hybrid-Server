@@ -18,7 +18,8 @@
 package es.uvigo.esei.dai.hybridserver;
 
 /**
- * TODO Document
+ * This class takes care of the Server's configuration that will be stores in an instance of this class once it gets
+ * converted from the xml configuration files
  */
 public class ServerConfiguration {
     private String name;
@@ -28,13 +29,19 @@ public class ServerConfiguration {
     private String httpAddress;
 
     /**
-     * TODO Document
+     * Constructor function that creates an empty ServerConfiguration
      */
     public ServerConfiguration() {
     }
 
     /**
-     * TODO Document
+     * Constructor function that creates a new ServerConfiguration object, that is loaded during server startup
+     *
+     * @param name The server's name
+     * @param wsdl The server's wsdl
+     * @param namespace The server's namespace
+     * @param service The server's service that they provide
+     * @param httpAddress The server's address (http)
      */
     public ServerConfiguration(String name, String wsdl, String namespace, String service, String httpAddress) {
         this.name = name;
@@ -45,70 +52,90 @@ public class ServerConfiguration {
     }
 
     /**
-     * TODO Document
+     * Getter that gives you the name of the server
+     *
+     * @return name The server's name
      */
     public String getName() {
         return name;
     }
 
     /**
-     * TODO Document
+     * Setter that updates the name of a server
+     *
+     * @param name New name for the server
      */
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * TODO Document
+     * Getter that gives you the server's wsdl
+     *
+     * @return wsdl The server's wsdl
      */
     public String getWsdl() {
         return wsdl;
     }
 
     /**
-     * TODO Document
+     * Setter that updates the wsdl of a server
+     *
+     * @param wsdl The server's wsdl
      */
     public void setWsdl(String wsdl) {
         this.wsdl = wsdl;
     }
 
     /**
-     * TODO Document
+     * Getter that gives you the server's namespace
+     *
+     * @return namespace The server's namespace
      */
     public String getNamespace() {
         return namespace;
     }
 
     /**
-     * TODO Document
+     * Setter that updates the server's namespace
+     *
+     * @param namespace The new namespace for the server
      */
     public void setNamespace(String namespace) {
         this.namespace = namespace;
     }
 
     /**
-     * TODO Document
+     * Getter that gives you the server's service
+     *
+     * @return service The server's service
      */
     public String getService() {
         return service;
     }
 
     /**
-     * TODO Document
+     * Setter that updates the server's service
+     *
+     * @param service The new server's service
      */
     public void setService(String service) {
         this.service = service;
     }
 
     /**
-     * TODO Document
+     * Getter that gives you the server's HTTP address (a.k.a the URL)
+     *
+     * @return httpAddress The server's HTTP Address
      */
     public String getHttpAddress() {
         return httpAddress;
     }
 
     /**
-     * TODO Document
+     * Setter that updates the server's HTTPAddress
+     *
+     * @param httpAddress The new server's HTTPAddress
      */
     public void setHttpAddress(String httpAddress) {
         this.httpAddress = httpAddress;
