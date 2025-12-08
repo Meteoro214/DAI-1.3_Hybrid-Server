@@ -129,11 +129,13 @@ public class HybridServer implements AutoCloseable {
         };
 
         //Publish & store WebService
-        serviceEndpoint = Endpoint.publish(configuration.getWebServiceURL(),
-                new HybridServerServiceImpl(htmlController, xmlController,
-                        xsdController, xsltController));
-        serviceEndpoint.setExecutor(executor);
-
+        String url;
+        if ((url = configuration.getWebServiceURL()) != null) {
+            serviceEndpoint = Endpoint.publish(url,
+                    new HybridServerServiceImpl(htmlController, xmlController,
+                            xsdController, xsltController));
+            serviceEndpoint.setExecutor(executor);
+        }
         this.stop = false;
         this.serverThread.start();
     }
@@ -160,9 +162,10 @@ public class HybridServer implements AutoCloseable {
             throw new RuntimeException(e);
         }
 
-        //Stop WeService
-        this.serviceEndpoint.stop();
-
+        //Stop WebService
+        if (this.serviceEndpoint != null) {
+            this.serviceEndpoint.stop();
+        }
         // Equivalente a .join sobre los hilos del Executor
         this.shutdownExecutor();
 
