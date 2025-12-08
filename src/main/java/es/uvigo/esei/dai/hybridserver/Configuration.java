@@ -21,7 +21,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TODO Document
+ * This class hold all the Configuration elements for the HybridServer
+ * This allows an easier server configuration
+ * TODO reformat and make this documentation better
  */
 public class Configuration {
     private int httpPort;
@@ -35,22 +37,22 @@ public class Configuration {
     private List<ServerConfiguration> servers;
 
     /**
-     * TODO Document
+     * Constructor function that creates a configuration instance with the default configuration
      */
     public Configuration() {
         this(8888, 50, null, "hsdb", "hsdbpass", "jdbc:mysql://localhost:3306/hstestdb", new ArrayList<>());
     }
 
     /**
-     * TODO Document
+     * Constructor function that creates a configuration instance based on custom parameters.
      *
-     * @param httpPort
-     * @param numClients
-     * @param webServiceURL
-     * @param dbUser
-     * @param dbPassword
-     * @param dbURL
-     * @param servers
+     * @param httpPort The server's port
+     * @param numClients The server's max number of clients
+     * @param webServiceURL The server's service URL
+     * @param dbUser The server's database username
+     * @param dbPassword The server's database password
+     * @param dbURL The server's database URL
+     * @param servers The server's servers list
      */
     public Configuration(
             int httpPort, int numClients, String webServiceURL, String dbUser, String dbPassword, String dbURL,
@@ -66,112 +68,112 @@ public class Configuration {
     }
 
     /**
-     * TODO Document
-     * @return
+     * Getter that gives you the server's HTTP port
+     * @return httpPort The server's current HTTP Port
      */
     public int getHttpPort() {
         return httpPort;
     }
 
     /**
-     * TODO Document
-     * @param httpPort
+     * Getter that updates the server's HTTP port
+     * @param httpPort The new HTTP port
      */
     public void setHttpPort(int httpPort) {
         this.httpPort = httpPort;
     }
 
     /**
-     * TODO Document
-     * @return
+     * Setter that gives you the max number of clients that can connect simultaneously
+     * @return numClients The max number of clients that can be connected
      */
     public int getNumClients() {
         return numClients;
     }
 
     /**
-     * TODO Document
-     * @param numClients
+     * Getter that updates the max number of clients connected on the server at a certain time
+     * @param numClients The new max number of clients
      */
     public void setNumClients(int numClients) {
         this.numClients = numClients;
     }
 
     /**
-     * TODO Document
-     * @return
+     * Getter that gives you the Web Service URL
+     * @return webServiceURL the web service URL from the server's configuration
      */
     public String getWebServiceURL() {
         return webServiceURL;
     }
 
     /**
-     * TODO Document
-     * @param webServiceURL
+     * Setter that updates the configuration's web service's URL
+     * @param webServiceURL the new web services URL
      */
     public void setWebServiceURL(String webServiceURL) {
         this.webServiceURL = webServiceURL;
     }
 
     /**
-     * TODO Document
-     * @return
+     * Getter that gives you the configuration's database user
+     * @return bdUser The configuration's database user
      */
     public String getDbUser() {
         return dbUser;
     }
 
     /**
-     * TODO Document
-     * @param dbUser
+     * Setter that updates the configuration's database user
+     * @param dbUser The new configuration's database user (username)
      */
     public void setDbUser(String dbUser) {
         this.dbUser = dbUser;
     }
 
     /**
-     * TODO Document
-     * @return
+     * Getter that gives you the configuration's database password
+     * @return dbPassword The configuration's database password
      */
     public String getDbPassword() {
         return dbPassword;
     }
 
     /**
-     * TODO Document
-     * @param dbPassword
+     * Setter that updates the configuration's database password
+     * @param dbPassword The new configuration's database password
      */
     public void setDbPassword(String dbPassword) {
         this.dbPassword = dbPassword;
     }
 
     /**
-     * TODD Document
-     * @return
+     * Getter that gives you the configuration's database access URL (mySQL)
+     * @return dbURL The configuration's database access URL
      */
     public String getDbURL() {
         return dbURL;
     }
 
     /**
-     * TODO Document
-     * @param dbURL
+     * Setter that updates the configuration's database access URL
+     * @param dbURL The new configuration's database access URL
      */
     public void setDbURL(String dbURL) {
         this.dbURL = dbURL;
     }
 
     /**
-     * TODO Document
-     * @return
+     * Getter that provides you with a list of all the configuration's servers
+     * @return servers A list that holds all the configuration's servers
      */
     public List<ServerConfiguration> getServers() {
         return servers;
     }
 
     /**
-     * TODO Document
-     * @param servers
+     * Setter that updates the configuration's server list
+     * @param servers The new configuration's server list
      */
     public void setServers(List<ServerConfiguration> servers) {
         this.servers = servers;
