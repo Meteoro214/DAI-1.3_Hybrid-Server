@@ -132,8 +132,8 @@ public class HybridServer implements AutoCloseable {
         String url;
         if ((url = configuration.getWebServiceURL()) != null) {
             serviceEndpoint = Endpoint.publish(url,
-                    new HybridServerServiceImpl(htmlController, xmlController,
-                            xsdController, xsltController));
+                    new HybridServerServiceImpl(this.configuration.getDbURL(),
+                            this.configuration.getDbUser(), this.configuration.getDbPassword()));
             serviceEndpoint.setExecutor(executor);
         }
         this.stop = false;

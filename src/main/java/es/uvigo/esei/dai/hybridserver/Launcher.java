@@ -75,20 +75,7 @@ mvn exec:java -D"exec.args='config.props'"
 
 //se le pasa la configuracion de los servers para levantarlo
 //en el hybrid server se publican todos los servici
-//
-//
-//
-//
-//
-//
-//Configurar el publish para que el service no tenga el nombre por defecto
-//
-//
 //HAY QUE LANZAR DISTINTOS CON DISTINTAS CONFIGS
-//hay 1 configuracion por servidor y cada server es una clase nueva
-//
-//<!-- Dar un warning si esta mal el service o el namespace?-->
-// os necesarios en el executor ya existente
 
 
     /**

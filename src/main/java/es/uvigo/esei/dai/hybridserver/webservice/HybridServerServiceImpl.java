@@ -1,32 +1,188 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
-import es.uvigo.esei.dai.hybridserver.controller.HTMLController;
-import es.uvigo.esei.dai.hybridserver.controller.XMLController;
-import es.uvigo.esei.dai.hybridserver.controller.XSDController;
-import es.uvigo.esei.dai.hybridserver.controller.XSLTController;
+import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+import es.uvigo.esei.dai.hybridserver.dao.htmldao.*;
+import es.uvigo.esei.dai.hybridserver.dao.xmldao.*;
+import es.uvigo.esei.dai.hybridserver.dao.xsddao.*;
+import es.uvigo.esei.dai.hybridserver.dao.xsltdao.*;
 import jakarta.jws.WebService;
+
+import java.util.List;
 
 /**
  * TODO Implement & document
  */
-@WebService(endpointInterface ="es.uvigo.esei.dai.hybridserver.webservice.HybridServerService",
-targetNamespace = "http://hybridserver.dai.esei.uvigo.es/"
-,serviceName = "HybridServerService")
+@WebService(endpointInterface = "es.uvigo.esei.dai.hybridserver.webservice.HybridServerService",
+        targetNamespace = "http://hybridserver.dai.esei.uvigo.es/"
+        , serviceName = "HybridServerService")
 public class HybridServerServiceImpl implements HybridServerService {
 
-    private final HTMLController htmlController;
-    private final XMLController xmlController;
-    private final XSDController xsdController;
-    private final XSLTController xsltController;
+    private HTMLDAO htmldao;
+    private XMLDAO xmldao;
+    private XSDDAO xsddao;
+    private XSLTDAO xsltdao;
 
-    public HybridServerServiceImpl(HTMLController htmlController,
-                                   XMLController xmlController,
-                                   XSDController xsdController,
-                                   XSLTController xsltController) {
-        this.htmlController = htmlController;
-        this.xmlController = xmlController;
-        this.xsdController = xsdController;
-        this.xsltController = xsltController;
+    public HybridServerServiceImpl(String url, String user, String pass) {
+        this.htmldao = new DBHTMLDAO(url, user, pass);
+        this.xmldao = new DBXMLDAO(url, user, pass);
+        this.xsddao = new DBXSDDAO(url, user, pass);
+        this.xsltdao = new DBXSLTDAO(url, user, pass);
     }
 
+
+    /**
+     *
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public List<String> listHTML() throws InternalServerErrorException {
+        List<String> toRet;
+        try{
+            toRet = this.htmldao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;    }
+
+    /**
+     *
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public List<String> listXML() throws InternalServerErrorException {
+        List<String> toRet;
+        try{
+            toRet = this.xmldao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;    }
+
+    /**
+     *
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public List<String> listXSD() throws InternalServerErrorException {
+        List<String> toRet;
+        try{
+            toRet = this.xsddao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;    }
+
+    /**
+     *
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public List<String> listXSLT() throws InternalServerErrorException {
+        List<String> toRet;
+        try{
+            toRet = this.xsltdao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public String getHTML(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.htmldao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public String getXML(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.xmldao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public String getXSD(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.xsddao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public String getXSLT(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.xsltdao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
+
+    /**
+     *
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    @Override
+    public String getXSDIdByXSLT(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.xsltdao.getXSD(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
 }
