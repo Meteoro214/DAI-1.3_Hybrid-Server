@@ -232,7 +232,7 @@ public class ServiceThread implements Runnable {
                 } else {
                     if (xsdController.GET(xsd) == null) {
                         crearResponseError(HTTPResponseStatus.S404);
-                    }else{
+                    } else {
                         String id = xsltController.POST(content, xsd);
                         crearResponsePOST(id, xsltController);
                     }
@@ -310,27 +310,46 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created Pt2.
-     * TODO doc & Implement
+     * TODO doc
      */
-    private void procesarXMLconXSLT(String content,String xsltUuid){
-        crearResponseError(HTTPResponseStatus.S501);
+    private void procesarXMLconXSLT(String content, String xsltUuid) {
+
+        //Recuperar el XSLT
+        String xslt = xsltController.GET(xsltUuid);
+        if (xslt == null) { //No existe el XSLT
+            crearResponseError(HTTPResponseStatus.S404);
+        } else { //El XSLT existe
+            //Recuperar el XSD asociado
+            String xsdUuid = xsltController.GETXSD(xsltUuid);
+            if (xsdUuid == null) { //El UUID del XSD no esta almacenado
+                //Este caso es actualmente imposible
+                crearResponseError(HTTPResponseStatus.S500);
+            } else { //El UUID existe
+                //Recuperar el XSD asociado
+                String xsd = xsdController.GET(xsdUuid);
+                if (xsd == null) { //No existe el XSD
+                    crearResponseError(HTTPResponseStatus.S400);
+                } else { //El XSD existe
+                    transformarXML(content, xslt, xsd);
+                }
+            }
+        }
+    }
+
+    /**
+     * Created Pt2.
+     * TODO do and document
+     */
+    private void transformarXML(String xml, String xslt, String xsd) {
         /*
-
-
-
-para xml con xsdt
-
-
-recuperar xml pedido
-recuperar xslt pedido (tiene uuid xsd)
-recuperar xsd asociado
-validar el xml contra el xsd
+validar el xml contra el xsd, si no valida 400
 transformar xml con el xslt
 servir el html resultante
-
-Esa logica a nivel del thread
+cualquier error 500
 */
+
     }
+
 
     /**
      * Created.
