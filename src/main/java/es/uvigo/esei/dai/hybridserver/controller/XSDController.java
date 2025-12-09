@@ -63,6 +63,8 @@ public class XSDController extends ResourceController {
     public String GETListResponsePage() {
         StringBuilder sb = new StringBuilder("<br>");
         //Crear hiperlinks
+        //TODO Webservices
+
         List<String> ids = super.list();
         for (String id : ids) {
             sb.append(this.crearHiperLink(id)).append("<br>");

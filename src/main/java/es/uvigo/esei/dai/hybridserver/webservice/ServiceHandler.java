@@ -8,6 +8,7 @@ import javax.xml.namespace.QName;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.List;
+import java.util.Map;
 
 /**
  * TODO Implement & document
@@ -21,7 +22,78 @@ public class ServiceHandler {
     }
 
 
-    private HybridServerService getService(int pos){
+//Si la base de datos remota da un 500 se puede ignorar
+    //Si la local falla y da un 500 se comprueba igual en las otras y se da 404 o el que toque
+    //500 se van a la mierda
+
+    //los get recorren todos los servicios
+    //los list les llega 1 servicio concreto por nombre
+    //los listAll devuelven el mapa de nombres
+
+    public String getHTML(String uuid) {
+        //null si no existe, el recurso si existe, sin errores si peta?
+    }
+
+    public String getXML(String uuid) {
+        //null si no existe, el recurso si existe, sin errores si peta?
+    }
+
+    public String getXSD(String uuid) {
+        //null si no existe, el recurso si existe, sin errores si peta?
+    }
+
+    public String getXSLT(String uuid) {
+        //null si no existe, el recurso si existe, sin errores si peta?
+    }
+
+
+
+    public List<String> listHTML(String serviceName) {
+        //la lista con lo que tenga, que hacer si falla?
+        //gestionar los hiperlinks y los nombres
+    }
+
+    public List<String> listXML(String serviceName) {
+        //la lista con lo que tenga, que hacer si falla?
+        //gestionar los hiperlinks y los nombres
+    }
+
+    public List<String> listXSD(String serviceName) {
+        //la lista con lo que tenga, que hacer si falla?
+        //gestionar los hiperlinks y los nombres
+    }
+
+    public List<String> listXSLT(String serviceName) {
+        //la lista con lo que tenga, que hacer si falla?
+        //gestionar los hiperlinks y los nombres
+    }
+
+    public Map<String,List<String>> listAllHTML(){
+        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    }
+
+    public Map<String,List<String>> listAllXML(){
+        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    }
+    public Map<String,List<String>> listAllHTML(){
+        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    }
+    public Map<String,List<String>> listAllHTML(){
+        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    }
+
+
+    public String getAddress(String serviceName){
+        //retorna el httpaddress del servicio concreto
+    }
+
+    public String getXSDIdByXSLT(String id) {
+        //null si no existe el XSD, el recuros si existe, errores como?
+        //Si no existe el XSLT no pasa nada?
+    }
+
+
+    private HybridServerService getService(int pos) {
         ServerConfiguration conf = servers.get(pos);
         try {
             URL url = new URL(conf.getWsdl());
@@ -31,10 +103,9 @@ public class ServiceHandler {
             return service.getPort(HybridServerService.class);
 
         } catch (MalformedURLException | WebServiceException e) {
-            return  null;
+            return null; //esto es correcto?
         }
     }
-
 
 
     //para el get list hacer aqui para sacar nombres, hacer algo si esta caido?

@@ -56,6 +56,20 @@ public class HTMLController extends ResourceController {
         return DELETE_PAGE_START + id + PAGE_ENDING;
     }
 
+
+
+
+
+    //Hacer override del get y meterle esto
+   //como getionar las 500
+    /**
+     *         if(toRet == null){ //Use Webservices
+     *             toRet = webservices.get(id);
+     *             //TODO
+     *         }
+     */
+
+
     /**
      * This creates a page where the user can see all the available pages they can go to
      *
@@ -66,6 +80,8 @@ public class HTMLController extends ResourceController {
         StringBuilder sb = new StringBuilder("<br>");
         //Crear hiperlinks
         List<String> ids = super.list();
+        //TODO Webservices
+
         for (String id : ids) {
             sb.append(this.crearHiperLink(id)).append("<br>");
         }

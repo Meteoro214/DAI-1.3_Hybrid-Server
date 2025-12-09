@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
 
@@ -10,6 +11,7 @@ import java.util.List;
  */
 public abstract class ResourceController {
     protected DAO dao;
+    protected ServiceHandler webservices;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
