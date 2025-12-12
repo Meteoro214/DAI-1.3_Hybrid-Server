@@ -310,7 +310,14 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created Pt2.
-     * TODO doc
+     * This function takes care of the processing of an XML file by using the corresponding XSLT.
+     * Creates the following error codes in the following cases:
+     *  - 404 if the XSLT's uuid is null, meaning it does not exist
+     *  - 500 if there's no XSD uuid stored, if this happens I don't know what the hell have you done
+     *  - 400 if the XSD's uuid is null, meaning there's no XSD associated to the XSLT
+     *
+     * @param content The content to process
+     * @param xsltUuid  The XSLT's uuid
      */
     private void procesarXMLconXSLT(String content, String xsltUuid) {
 

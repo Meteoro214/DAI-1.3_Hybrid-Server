@@ -116,10 +116,10 @@ mvn exec:java -D"exec.args='config.props'"
     }
 
     /**
-     * TODO DOC
+     * This functions takes care of parsing the configuration form the xml file so it can be loaded by the launcher.
      *
-     * @param file
-     * @return
+     * @param file name of the xml configuration file
+     * @return Configuration instance or null if something goes ka-boom.
      */
     private static Configuration procesarConfig(String file) {
         XMLConfigurationLoader loader = new XMLConfigurationLoader();
