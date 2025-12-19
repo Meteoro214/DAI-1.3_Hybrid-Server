@@ -30,6 +30,10 @@ public class ServiceHandler {
     //los list les llega 1 servicio concreto por nombre
     //los listAll devuelven el mapa de nombres
 
+
+
+    //si peta algun service no pasa nada
+
     public String getHTML(String uuid) {
         //null si no existe, el recurso si existe, sin errores si peta?
     }
@@ -103,7 +107,7 @@ public class ServiceHandler {
             return service.getPort(HybridServerService.class);
 
         } catch (MalformedURLException | WebServiceException e) {
-            return null; //esto es correcto?
+            return null;
         }
     }
 
