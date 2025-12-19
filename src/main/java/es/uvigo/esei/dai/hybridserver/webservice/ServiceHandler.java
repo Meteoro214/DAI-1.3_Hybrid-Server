@@ -1,12 +1,14 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
 import es.uvigo.esei.dai.hybridserver.ServerConfiguration;
+import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
 import jakarta.xml.ws.Service;
 import jakarta.xml.ws.WebServiceException;
 
 import javax.xml.namespace.QName;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,56 +24,134 @@ public class ServiceHandler {
     }
 
 
-//Si la base de datos remota da un 500 se puede ignorar
-    //Si la local falla y da un 500 se comprueba igual en las otras y se da 404 o el que toque
-    //500 se van a la mierda
-
     //los get recorren todos los servicios
     //los list les llega 1 servicio concreto por nombre
     //los listAll devuelven el mapa de nombres
 
 
-
-    //si peta algun service no pasa nada
-
     /**
-     *  TODO
+     * TODO
+     *          //Returns the page or null if not found
+     *
      * @param uuid
      * @return
      */
     public String getHTML(String uuid) {
-        //null si no existe, el recurso si existe, sin errores si peta?
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getHTML(uuid);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
      * @param uuid
      * @return
      */
     public String getXML(String uuid) {
-        //null si no existe, el recurso si existe, sin errores si peta?
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getXML(uuid);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
+     * @param id
+     * @return
+     */
+    public String getXSDIdByXSLT(String id) {
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getXSDIdByXSLT(id);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
+    }
+    /**
+     * TODO
+     *
      * @param uuid
      * @return
      */
     public String getXSD(String uuid) {
-        //null si no existe, el recurso si existe, sin errores si peta?
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getXSD(uuid);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
      * @param uuid
      * @return
      */
     public String getXSLT(String uuid) {
-        //null si no existe, el recurso si existe, sin errores si peta?
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getXSLT(uuid);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
      * @param serviceName
      * @return
      */
@@ -82,6 +162,7 @@ public class ServiceHandler {
 
     /**
      * TODO
+     *
      * @param serviceName
      * @return
      */
@@ -92,6 +173,7 @@ public class ServiceHandler {
 
     /**
      * TODO
+     *
      * @param serviceName
      * @return
      */
@@ -102,6 +184,7 @@ public class ServiceHandler {
 
     /**
      * TODO
+     *
      * @param serviceName
      * @return
      */
@@ -112,63 +195,101 @@ public class ServiceHandler {
 
     /**
      * TODO
+     *
      * @return
      */
-    public Map<String,List<String>> listAllHTML(){
+    public Map<String, List<String>> listAllHTML() {
+        Map<String, List<String>> toRet = new HashMap<>();
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            String serverName = server.getName();
+            if (hss != null) {
+                toRet.put(serverName, this.listHTMLWithLink(hss,server.getHttpAddress()));
+            }else{
+                toRet.put(serverName,null);
+            }
+        }
+        return toRet;
+        //La lista tiene todos los nombres de servidores registrados
+        //si esta caido asocia null al nombre
+        //si no esta caido asocia la lista preparada con hiperlinks
+
         //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
     }
 
     /**
      * TODO
+     *
      * @return
      */
-    public Map<String,List<String>> listAllXML(){
-        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    public Map<String, List<String>> listAllXML() {
+        Map<String, List<String>> toRet = new HashMap<>();
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            String serverName = server.getName();
+            if (hss != null) {
+                toRet.put(serverName, this.listXMLWithLink(hss,server.getHttpAddress()));
+            }else{
+                toRet.put(serverName,null);
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
      * @return
      */
-    public Map<String,List<String>> listAllHTML(){
-        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    public Map<String, List<String>> listAllXSD() {
+        Map<String, List<String>> toRet = new HashMap<>();
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            String serverName = server.getName();
+            if (hss != null) {
+                toRet.put(serverName, this.listXSDWithLink(hss,server.getHttpAddress()));
+            }else{
+                toRet.put(serverName,null);
+            }
+        }
+        return toRet;
     }
 
     /**
      * TODO
+     *
      * @return
      */
-    public Map<String,List<String>> listAllHTML(){
-        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
-    }
-
-    /**
-     * TODO
-     * @param serviceName
-     * @return
-     */
-    public String getAddress(String serviceName){
-        //retorna el httpaddress del servicio concreto
-    }
-
-    /**
-     * TODO
-     * @param id
-     * @return
-     */
-    public String getXSDIdByXSLT(String id) {
-        //null si no existe el XSD, el recuros si existe, errores como?
-        //Si no existe el XSLT no pasa nada?
+    public Map<String, List<String>> listAllXSLT() {
+        Map<String, List<String>> toRet = new HashMap<>();
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            String serverName = server.getName();
+            if (hss != null) {
+                toRet.put(serverName, this.listXSLTWithLink(hss,server.getHttpAddress()));
+            }else{
+                toRet.put(serverName,null);
+            }
+        }
+        return toRet;
     }
 
 
     /**
      * TODO
+     *
      * @param pos
      * @return
      */
-    private HybridServerService getService(int pos) {
-        ServerConfiguration conf = servers.get(pos);
+    private HybridServerService getService(ServerConfiguration conf) {
         try {
             URL url = new URL(conf.getWsdl());
             QName name = new QName(conf.getNamespace(), conf.getService());
@@ -186,6 +307,8 @@ public class ServiceHandler {
     //devolver un mapa con el nombre  y la lista?
 
 
-    //Tal vez el acceso a los controladores o a los dao hacerlo directamente en esta clase?
-    //mejor no pero pensarlo
+//la list de 1 server dejarlo privado y que devuelva la lista preparada
+    //la list que incluya el hiperlink construido, seria el map con el nombre y los hiperlinks
+
+    //metodo de construir hiperlink
 }
