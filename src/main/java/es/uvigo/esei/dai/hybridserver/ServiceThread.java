@@ -349,11 +349,11 @@ public class ServiceThread implements Runnable {
      */
     private void transformarXML(String xml, String xslt, String xsd) {
         /*
-validar el xml contra el xsd, si no valida 400
-transformar xml con el xslt
-servir el html resultante
-cualquier error 500
-*/
+        validar el xml contra el xsd, si no valida 400
+        transformar xml con el xslt
+        servir el html resultante
+        cualquier error 500
+        */
 
     }
 
