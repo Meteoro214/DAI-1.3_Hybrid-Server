@@ -17,7 +17,7 @@ public interface HybridServerService {
      *  TODO
      *
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listHTML() throws InternalServerErrorException;
 
@@ -25,21 +25,21 @@ public interface HybridServerService {
      *
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXML() throws InternalServerErrorException;
 
     /**
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSD() throws InternalServerErrorException;
 
     /**
      *  TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSLT() throws InternalServerErrorException;
 
@@ -51,7 +51,7 @@ public interface HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getHTML(String id) throws InternalServerErrorException;
 
@@ -68,7 +68,7 @@ public interface HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSD(String id) throws InternalServerErrorException;
 
@@ -76,7 +76,7 @@ public interface HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSLT(String id) throws InternalServerErrorException;
 
@@ -88,7 +88,7 @@ UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSDIdByXSLT(String id) throws InternalServerErrorException;
 

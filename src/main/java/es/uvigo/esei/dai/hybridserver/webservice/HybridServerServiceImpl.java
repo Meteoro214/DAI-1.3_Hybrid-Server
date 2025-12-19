@@ -40,7 +40,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     /**
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listHTML() throws InternalServerErrorException {
@@ -55,7 +55,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     /**
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXML() throws InternalServerErrorException {
@@ -70,7 +70,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     /**
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSD() throws InternalServerErrorException {
@@ -85,7 +85,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     /**
      * TODO
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSLT() throws InternalServerErrorException {
@@ -101,7 +101,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getHTML(String id) throws InternalServerErrorException {
@@ -120,7 +120,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXML(String id) throws InternalServerErrorException {
@@ -139,7 +139,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXSD(String id) throws InternalServerErrorException {
@@ -158,7 +158,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXSLT(String id) throws InternalServerErrorException {
@@ -177,7 +177,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXSDIdByXSLT(String id) throws InternalServerErrorException {
