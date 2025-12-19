@@ -23,6 +23,12 @@ public class HybridServerServiceImpl implements HybridServerService {
     private XSDDAO xsddao;
     private XSLTDAO xsltdao;
 
+    /**
+     * TODO
+     * @param url
+     * @param user
+     * @param pass
+     */
     public HybridServerServiceImpl(String url, String user, String pass) {
         this.htmldao = new DBHTMLDAO(url, user, pass);
         this.xmldao = new DBXMLDAO(url, user, pass);
@@ -32,7 +38,7 @@ public class HybridServerServiceImpl implements HybridServerService {
 
 
     /**
-     *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
@@ -47,7 +53,7 @@ public class HybridServerServiceImpl implements HybridServerService {
         return toRet;    }
 
     /**
-     *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
@@ -62,7 +68,7 @@ public class HybridServerServiceImpl implements HybridServerService {
         return toRet;    }
 
     /**
-     *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
@@ -77,7 +83,7 @@ public class HybridServerServiceImpl implements HybridServerService {
         return toRet;    }
 
     /**
-     *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
@@ -92,7 +98,7 @@ public class HybridServerServiceImpl implements HybridServerService {
         return toRet;    }
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -111,7 +117,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -130,7 +136,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -149,7 +155,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -168,7 +174,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException

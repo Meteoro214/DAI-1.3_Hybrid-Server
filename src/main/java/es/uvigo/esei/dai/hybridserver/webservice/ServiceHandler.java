@@ -30,69 +30,139 @@ public class ServiceHandler {
     //los list les llega 1 servicio concreto por nombre
     //los listAll devuelven el mapa de nombres
 
+    /**
+     *  TODO
+     * @param uuid
+     * @return
+     */
     public String getHTML(String uuid) {
         //null si no existe, el recurso si existe, sin errores si peta?
     }
 
+    /**
+     * TODO
+     * @param uuid
+     * @return
+     */
     public String getXML(String uuid) {
         //null si no existe, el recurso si existe, sin errores si peta?
     }
 
+    /**
+     * TODO
+     * @param uuid
+     * @return
+     */
     public String getXSD(String uuid) {
         //null si no existe, el recurso si existe, sin errores si peta?
     }
 
+    /**
+     * TODO
+     * @param uuid
+     * @return
+     */
     public String getXSLT(String uuid) {
         //null si no existe, el recurso si existe, sin errores si peta?
     }
 
-
-
+    /**
+     * TODO
+     * @param serviceName
+     * @return
+     */
     public List<String> listHTML(String serviceName) {
         //la lista con lo que tenga, que hacer si falla?
         //gestionar los hiperlinks y los nombres
     }
 
+    /**
+     * TODO
+     * @param serviceName
+     * @return
+     */
     public List<String> listXML(String serviceName) {
         //la lista con lo que tenga, que hacer si falla?
         //gestionar los hiperlinks y los nombres
     }
 
+    /**
+     * TODO
+     * @param serviceName
+     * @return
+     */
     public List<String> listXSD(String serviceName) {
         //la lista con lo que tenga, que hacer si falla?
         //gestionar los hiperlinks y los nombres
     }
 
+    /**
+     * TODO
+     * @param serviceName
+     * @return
+     */
     public List<String> listXSLT(String serviceName) {
         //la lista con lo que tenga, que hacer si falla?
         //gestionar los hiperlinks y los nombres
     }
 
+    /**
+     * TODO
+     * @return
+     */
     public Map<String,List<String>> listAllHTML(){
         //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
     }
 
+    /**
+     * TODO
+     * @return
+     */
     public Map<String,List<String>> listAllXML(){
         //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
     }
-    public Map<String,List<String>> listAllHTML(){
-        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
-    }
+
+    /**
+     * TODO
+     * @return
+     */
     public Map<String,List<String>> listAllHTML(){
         //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
     }
 
+    /**
+     * TODO
+     * @return
+     */
+    public Map<String,List<String>> listAllHTML(){
+        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
+    }
 
+    /**
+     * TODO
+     * @param serviceName
+     * @return
+     */
     public String getAddress(String serviceName){
         //retorna el httpaddress del servicio concreto
     }
 
+    /**
+     * TODO
+     * @param id
+     * @return
+     */
     public String getXSDIdByXSLT(String id) {
         //null si no existe el XSD, el recuros si existe, errores como?
         //Si no existe el XSLT no pasa nada?
     }
 
 
+    /**
+     * TODO
+     * @param pos
+     * @return
+     */
     private HybridServerService getService(int pos) {
         ServerConfiguration conf = servers.get(pos);
         try {

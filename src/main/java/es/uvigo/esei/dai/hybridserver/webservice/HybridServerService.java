@@ -14,6 +14,7 @@ import java.util.List;
 public interface HybridServerService {
 
     /**
+     *  TODO
      *
      * @return
      * @throws InternalServerErrorException
@@ -22,20 +23,21 @@ public interface HybridServerService {
 
     /**
      *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
     List<String> listXML() throws InternalServerErrorException;
 
     /**
-     *
+     * TODO
      * @return
      * @throws InternalServerErrorException
      */
     List<String> listXSD() throws InternalServerErrorException;
 
     /**
-     *
+     *  TODO
      * @return
      * @throws InternalServerErrorException
      */
@@ -46,6 +48,7 @@ public interface HybridServerService {
 
     /**
      *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -54,7 +57,7 @@ public interface HybridServerService {
 
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -62,7 +65,7 @@ public interface HybridServerService {
     String getXML(String id) throws InternalServerErrorException;
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -70,7 +73,7 @@ public interface HybridServerService {
     String getXSD(String id) throws InternalServerErrorException;
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
@@ -82,7 +85,7 @@ public interface HybridServerService {
 UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
 
     /**
-     *
+     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException
