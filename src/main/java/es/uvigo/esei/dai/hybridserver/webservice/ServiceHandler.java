@@ -16,18 +16,12 @@ import java.util.Map;
  * TODO Implement & document
  */
 public class ServiceHandler {
-    private List<ServerConfiguration> servers;
 
+    private List<ServerConfiguration> servers;
 
     public ServiceHandler(List<ServerConfiguration> servers) {
         this.servers = servers;
     }
-
-
-    //los get recorren todos los servicios
-    //los list les llega 1 servicio concreto por nombre
-    //los listAll devuelven el mapa de nombres
-
 
     /**
      * TODO
@@ -81,29 +75,6 @@ public class ServiceHandler {
     /**
      * TODO
      *
-     * @param id
-     * @return
-     */
-    public String getXSDIdByXSLT(String id) {
-        String toRet = null;
-        HybridServerService hss;
-        for (ServerConfiguration server : servers) {
-            //Si no se ha creado devuelve null
-            hss = this.getService(server);
-            if (hss != null) {
-                try {
-                    toRet = hss.getXSDIdByXSLT(id);
-                } catch (InternalServerErrorException e) {
-                    toRet = null;
-                }
-                if (toRet != null) break;
-            }
-        }
-        return toRet;
-    }
-    /**
-     * TODO
-     *
      * @param uuid
      * @return
      */
@@ -152,45 +123,25 @@ public class ServiceHandler {
     /**
      * TODO
      *
-     * @param serviceName
+     * @param id
      * @return
      */
-    public List<String> listHTML(String serviceName) {
-        //la lista con lo que tenga, que hacer si falla?
-        //gestionar los hiperlinks y los nombres
-    }
-
-    /**
-     * TODO
-     *
-     * @param serviceName
-     * @return
-     */
-    public List<String> listXML(String serviceName) {
-        //la lista con lo que tenga, que hacer si falla?
-        //gestionar los hiperlinks y los nombres
-    }
-
-    /**
-     * TODO
-     *
-     * @param serviceName
-     * @return
-     */
-    public List<String> listXSD(String serviceName) {
-        //la lista con lo que tenga, que hacer si falla?
-        //gestionar los hiperlinks y los nombres
-    }
-
-    /**
-     * TODO
-     *
-     * @param serviceName
-     * @return
-     */
-    public List<String> listXSLT(String serviceName) {
-        //la lista con lo que tenga, que hacer si falla?
-        //gestionar los hiperlinks y los nombres
+    public String getXSDIdByXSLT(String id) {
+        String toRet = null;
+        HybridServerService hss;
+        for (ServerConfiguration server : servers) {
+            //Si no se ha creado devuelve null
+            hss = this.getService(server);
+            if (hss != null) {
+                try {
+                    toRet = hss.getXSDIdByXSLT(id);
+                } catch (InternalServerErrorException e) {
+                    toRet = null;
+                }
+                if (toRet != null) break;
+            }
+        }
+        return toRet;
     }
 
     /**
@@ -198,7 +149,7 @@ public class ServiceHandler {
      *
      * @return
      */
-    public Map<String, List<String>> listAllHTML() {
+    public Map<String, List<String>> listHTML() {
         Map<String, List<String>> toRet = new HashMap<>();
         HybridServerService hss;
         for (ServerConfiguration server : servers) {
@@ -206,9 +157,9 @@ public class ServiceHandler {
             hss = this.getService(server);
             String serverName = server.getName();
             if (hss != null) {
-                toRet.put(serverName, this.listHTMLWithLink(hss,server.getHttpAddress()));
-            }else{
-                toRet.put(serverName,null);
+                toRet.put(serverName, this.listHTMLWithLink(hss, server.getHttpAddress()));
+            } else {
+                toRet.put(serverName, null);
             }
         }
         return toRet;
@@ -224,7 +175,7 @@ public class ServiceHandler {
      *
      * @return
      */
-    public Map<String, List<String>> listAllXML() {
+    public Map<String, List<String>> listXML() {
         Map<String, List<String>> toRet = new HashMap<>();
         HybridServerService hss;
         for (ServerConfiguration server : servers) {
@@ -232,9 +183,9 @@ public class ServiceHandler {
             hss = this.getService(server);
             String serverName = server.getName();
             if (hss != null) {
-                toRet.put(serverName, this.listXMLWithLink(hss,server.getHttpAddress()));
-            }else{
-                toRet.put(serverName,null);
+                toRet.put(serverName, this.listXMLWithLink(hss, server.getHttpAddress()));
+            } else {
+                toRet.put(serverName, null);
             }
         }
         return toRet;
@@ -245,7 +196,7 @@ public class ServiceHandler {
      *
      * @return
      */
-    public Map<String, List<String>> listAllXSD() {
+    public Map<String, List<String>> listXSD() {
         Map<String, List<String>> toRet = new HashMap<>();
         HybridServerService hss;
         for (ServerConfiguration server : servers) {
@@ -253,9 +204,9 @@ public class ServiceHandler {
             hss = this.getService(server);
             String serverName = server.getName();
             if (hss != null) {
-                toRet.put(serverName, this.listXSDWithLink(hss,server.getHttpAddress()));
-            }else{
-                toRet.put(serverName,null);
+                toRet.put(serverName, this.listXSDWithLink(hss, server.getHttpAddress()));
+            } else {
+                toRet.put(serverName, null);
             }
         }
         return toRet;
@@ -266,7 +217,7 @@ public class ServiceHandler {
      *
      * @return
      */
-    public Map<String, List<String>> listAllXSLT() {
+    public Map<String, List<String>> listXSLT() {
         Map<String, List<String>> toRet = new HashMap<>();
         HybridServerService hss;
         for (ServerConfiguration server : servers) {
@@ -274,14 +225,46 @@ public class ServiceHandler {
             hss = this.getService(server);
             String serverName = server.getName();
             if (hss != null) {
-                toRet.put(serverName, this.listXSLTWithLink(hss,server.getHttpAddress()));
-            }else{
-                toRet.put(serverName,null);
+                toRet.put(serverName, this.listXSLTWithLink(hss, server.getHttpAddress()));
+            } else {
+                toRet.put(serverName, null);
             }
         }
         return toRet;
     }
 
+    /**
+     * TODO
+     *
+     * @return
+     */
+    private List<String> listHTMLWithLink(HybridServerService hss, String address) {
+        //Leer del service y meterle a todos el hiperlink, consultar el otro
+    }
+
+    /**
+     * TODO
+     *
+     * @return
+     */
+    private List<String> listXMLWithLink(HybridServerService hss, String address) {
+    }
+
+    /**
+     * TODO
+     *
+     * @return
+     */
+    private List<String> listXSDWithLink(HybridServerService hss, String address) {
+    }
+
+    /**
+     * TODO
+     *
+     * @return
+     */
+    private List<String> listXSLTWithLink(HybridServerService hss, String address) {
+    }
 
     /**
      * TODO
