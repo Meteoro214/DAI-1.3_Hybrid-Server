@@ -24,11 +24,11 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
-     *          //Returns the page or null if not found
+     * This function returns the HTML content from a specified webService, using the corresponding HTML's uuid
      *
-     * @param uuid
-     * @return
+     * @param uuid ID of the
+     * @return The HTML associated to the corresponding uuid or null if it does not exist
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getHTML(String uuid) {
         String toRet = null;
@@ -49,10 +49,11 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you the XML content from a specified webService, using the corresponding XML's uuid
      *
-     * @param uuid
-     * @return
+     * @param uuid the XML's uuid
+     * @return Returns the XML or null if it does not exist
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXML(String uuid) {
         String toRet = null;
@@ -73,10 +74,11 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you the XSD content from a specified webService, using the corresponding XSD's uuid
      *
-     * @param uuid
-     * @return
+     * @param uuid The XSD's uuid
+     * @return Returns the XSD or null if it does not exist
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSD(String uuid) {
         String toRet = null;
@@ -97,10 +99,11 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you the XSLT content from a specified webService, using the corresponding XSLT's uuid
      *
-     * @param uuid
-     * @return
+     * @param uuid The XSLT's uuid
+     * @return Returns the XSLT or null if it does not exist
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSLT(String uuid) {
         String toRet = null;
@@ -125,6 +128,7 @@ public class ServiceHandler {
      *
      * @param id
      * @return
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSDIdByXSLT(String id) {
         String toRet = null;
@@ -248,6 +252,7 @@ public class ServiceHandler {
      * @return
      */
     private List<String> listXMLWithLink(HybridServerService hss, String address) {
+        return null;
     }
 
     /**
@@ -256,6 +261,7 @@ public class ServiceHandler {
      * @return
      */
     private List<String> listXSDWithLink(HybridServerService hss, String address) {
+        return null;
     }
 
     /**
@@ -264,13 +270,13 @@ public class ServiceHandler {
      * @return
      */
     private List<String> listXSLTWithLink(HybridServerService hss, String address) {
+        return null;
     }
 
     /**
      * TODO
      *
-     * @param pos
-     * @return
+     * @return It returns the specified service or null if it can't find it
      */
     private HybridServerService getService(ServerConfiguration conf) {
         try {

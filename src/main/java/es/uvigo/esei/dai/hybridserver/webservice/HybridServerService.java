@@ -60,7 +60,7 @@ public interface HybridServerService {
      * TODO
      * @param id
      * @return
-     * @throws InternalServerErrorException
+     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXML(String id) throws InternalServerErrorException;
 
