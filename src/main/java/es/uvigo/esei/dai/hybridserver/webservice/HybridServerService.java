@@ -14,41 +14,42 @@ import java.util.List;
 public interface HybridServerService {
 
     /**
-     *  TODO
+     *  This function gives you a list with all the HTML's available
      *
-     * @return
+     * @return Returns a list with all the HTML's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listHTML() throws InternalServerErrorException;
 
     /**
+     *  This function gives you a list with all the XML's available
      *
-     * TODO
-     * @return
+     * @return Returns a list with all the XML's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXML() throws InternalServerErrorException;
 
     /**
-     * TODO
-     * @return
+     * This functions gives you a list with all the XSD's available
+     *
+     * @return Returns a list with all the XSD's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSD() throws InternalServerErrorException;
 
     /**
-     *  TODO
-     * @return
+     * This functions gives you a list with all the XSLT's available
+     *
+     * @return Returns a list with all the XSLT's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSLT() throws InternalServerErrorException;
 
     //Si no existen da null los get
 
-
     /**
+     * This function takes care of giving the HTML code from the specified id
      *
-     * TODO
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom

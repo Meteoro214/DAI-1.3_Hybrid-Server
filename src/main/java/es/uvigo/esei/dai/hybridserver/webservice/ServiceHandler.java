@@ -127,7 +127,7 @@ public class ServiceHandler {
      * TODO
      *
      * @param id
-     * @return
+     * @return The XSD's id from the specified id
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSDIdByXSLT(String id) {
