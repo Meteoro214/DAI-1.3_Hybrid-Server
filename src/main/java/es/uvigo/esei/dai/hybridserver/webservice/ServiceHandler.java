@@ -251,6 +251,7 @@ public class ServiceHandler {
      */
     private List<String> listHTMLWithLink(HybridServerService hss, String address) {
         //Leer del service y meterle a todos el hiperlink, consultar el otro
+        return null;
     }
 
     /**
