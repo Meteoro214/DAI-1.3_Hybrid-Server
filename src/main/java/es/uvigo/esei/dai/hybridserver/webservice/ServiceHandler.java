@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * TODO Implement & document
+ * TODO Implement & correct current docuemntation if needed
  */
 public class ServiceHandler {
 
@@ -124,9 +124,9 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives the XSD's id associated to the provided XSLT's id
      *
-     * @param id
+     * @param id The XSLT's id
      * @return The XSD's id from the specified id
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
@@ -149,9 +149,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you a list with all the HTML links from each available server
+     * If a server is down the list of links will be null
      *
-     * @return
+     * @return A Map (server, HTMLs) containing a list with all the HTMLs available on each server
      */
     public Map<String, List<String>> listHTML() {
         Map<String, List<String>> toRet = new HashMap<>();
@@ -175,9 +176,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you a list with all the available XML files for every available server
+     * If a server is down, it will return null.
      *
-     * @return
+     * @return A Map (server, XMLs) containing a list with all the XMLs available on each server
      */
     public Map<String, List<String>> listXML() {
         Map<String, List<String>> toRet = new HashMap<>();
@@ -196,9 +198,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you a list with all the available XSD files for every available server
+     * If a server is down, it will return null.
      *
-     * @return
+     * @return A Map (server, XSDs) containing a list with all the XSDs available on each server
      */
     public Map<String, List<String>> listXSD() {
         Map<String, List<String>> toRet = new HashMap<>();
@@ -217,9 +220,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * This function gives you a list with all the available XSLT files for every available server
+     * If a server is down, it will return null.
      *
-     * @return
+     * @return A Map (server, XSLTs) containing a list with all the XSLTs available on each server
      */
     public Map<String, List<String>> listXSLT() {
         Map<String, List<String>> toRet = new HashMap<>();
@@ -238,43 +242,55 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO
+     * // TODO Implement
+     * This function gives you a list with all the HTMLs available and linked from an specified server
      *
-     * @return
+     * @param hss The specified Service to get the list from
+     * @param address Idk yet
+     * @return A list with all the HTML pages hyperlinked
      */
     private List<String> listHTMLWithLink(HybridServerService hss, String address) {
         //Leer del service y meterle a todos el hiperlink, consultar el otro
     }
 
     /**
-     * TODO
+     * // TODO Implement
+     * This function gives you a list with all the XMLs available and linked from an specified server
      *
-     * @return
+     * @param hss The specified Service to get the list from
+     * @param address Idk yet
+     * @return A list with all the XML pages hyperlinked
      */
     private List<String> listXMLWithLink(HybridServerService hss, String address) {
         return null;
     }
 
     /**
-     * TODO
+     * // TODO Implement
+     * This function gives you a list with all the XSDs available and linked from an specified server
      *
-     * @return
+     * @param hss The specified Service to get the list from
+     * @param address Idk yet
+     * @return A list with all the XSDs pages hyperlinked
      */
     private List<String> listXSDWithLink(HybridServerService hss, String address) {
         return null;
     }
 
     /**
-     * TODO
+     * // TODO Implement
+     * This function gives you a list with all the XSLTs available and linked from an specified server
      *
-     * @return
+     * @param hss The specified Service to get the list from
+     * @param address Idk yet
+     * @return A list with all the XSLT pages hyperlinked
      */
     private List<String> listXSLTWithLink(HybridServerService hss, String address) {
         return null;
     }
 
     /**
-     * TODO
+     * This function gives you a service based on the server's config
      *
      * @return It returns the specified service or null if it can't find it
      */
