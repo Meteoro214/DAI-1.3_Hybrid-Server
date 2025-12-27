@@ -141,6 +141,21 @@ public abstract class ResourceController {
     abstract public String GETListResponsePage();
 
     /**
+     * TODO doc
+     * @param resource
+     * @return
+     */
+    protected String localList(String resource) {
+        StringBuilder sb = new StringBuilder("<br>");
+        List<String> ids = this.list();
+        for (String id : ids) {
+            sb.append(this.crearHiperLink(resource,id)).append("<br>");
+        }
+        return sb.toString();
+
+    }
+
+    /**
      * TODO DOC
      *
      * @param serverPages
@@ -173,10 +188,13 @@ public abstract class ResourceController {
     /**
      * Creates a URL
      *
+     * @param resource TODO doc
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
-    abstract protected String crearHiperLink(String id);
+    protected String crearHiperLink(String resource,String id) {
+        return "<a href=\""+resource+"?uuid=" + id + "\">" + id + "</a>";
+    }
 
     /**
      * Returns the corresponding MIME type

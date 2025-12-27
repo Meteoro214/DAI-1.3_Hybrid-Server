@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public class XSDController extends ResourceController {
 
-    private ServiceHandler serviceHandler;
+    private final ServiceHandler serviceHandler;
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina XSD con ID: "; // + id
@@ -46,7 +46,7 @@ public class XSDController extends ResourceController {
      */
     @Override
     public String getPostResponsePage(String id) {
-        return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
+        return POST_PAGE_START + crearHiperLink("xsd",id) + PAGE_ENDING;
     }
 
     /**
@@ -69,7 +69,7 @@ public class XSDController extends ResourceController {
     public String GETListResponsePage() {
         StringBuilder sb = new StringBuilder();
         //Local List
-        sb.append(localList());
+        sb.append(super.localList("xsd"));
         // WebService List
         Map<String, List<String>> serverPages = serviceHandler.listXSD();
         sb.append(super.buildRemoteLists(serverPages));
@@ -104,32 +104,6 @@ public class XSDController extends ResourceController {
         if (toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
-    }
-
-    /**
-     * TODO doc
-     *
-     * @return
-     */
-    private String localList() {
-        StringBuilder sb = new StringBuilder("<br>");
-        List<String> ids = super.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
-        return sb.toString();
-
-    }
-
-    /**
-     * Creates a URL
-     *
-     * @param id THe if of the page to create the URL for
-     * @return A new String containing the page's hyperlinked URL
-     */
-    @Override
-    protected String crearHiperLink(String id) {
-        return "<a href=\"xsd?uuid=" + id + "\">" + id + "</a>";
     }
 
     /**

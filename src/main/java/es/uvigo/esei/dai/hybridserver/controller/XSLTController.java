@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public class XSLTController extends ResourceController {
 
-    private ServiceHandler serviceHandler;
+    private final ServiceHandler serviceHandler;
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina XSLT con ID: "; // + id
@@ -47,7 +47,7 @@ public class XSLTController extends ResourceController {
      */
     @Override
     public String getPostResponsePage(String id) {
-        return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
+        return POST_PAGE_START + crearHiperLink("xslt",id) + PAGE_ENDING;
     }
 
 
@@ -71,7 +71,7 @@ public class XSLTController extends ResourceController {
     public String GETListResponsePage() {
         StringBuilder sb = new StringBuilder();
         //Local List
-        sb.append(localList());
+        sb.append(super.localList("xslt"));
         // WebService List
         Map<String, List<String>> serverPages = serviceHandler.listXSLT();
         sb.append(super.buildRemoteLists(serverPages));
@@ -172,32 +172,6 @@ public class XSLTController extends ResourceController {
             toRet = null;
         }
         return toRet;
-    }
-
-    /**
-     * TODO doc
-     *
-     * @return
-     */
-    private String localList() {
-        StringBuilder sb = new StringBuilder("<br>");
-        List<String> ids = super.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
-        return sb.toString();
-
-    }
-
-    /**
-     * Creates a URL
-     *
-     * @param id THe if of the page to create the URL for
-     * @return A new String containing the page's hyperlinked URL
-     */
-    @Override
-    protected String crearHiperLink(String id) {
-        return "<a href=\"xslt?uuid=" + id + "\">" + id + "</a>";
     }
 
     /**
