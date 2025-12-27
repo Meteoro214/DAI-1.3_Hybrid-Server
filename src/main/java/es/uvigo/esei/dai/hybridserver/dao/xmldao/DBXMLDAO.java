@@ -41,7 +41,7 @@ public class DBXMLDAO implements XMLDAO {
                 statement.setString(1, uuid);
                 statement.setString(2, contenido);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new SQLException();
             }
         } catch (SQLException e) {
@@ -62,7 +62,7 @@ public class DBXMLDAO implements XMLDAO {
             try (PreparedStatement statement = conn.prepareStatement("DELETE FROM XML WHERE uuid = ?")) {
                 statement.setString(1, id);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new PageNotFoundException();
             }
         } catch (SQLException e) {
@@ -86,7 +86,7 @@ public class DBXMLDAO implements XMLDAO {
                 // Hacer sets en base a cómo se organiza la base de datos
                 statement.setString(1, id);
                 try (ResultSet res = statement.executeQuery()) {
-                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterador
+                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterator
                         content = res.getString("content");
                     } else { //No ha encontrado paginas
                         throw new PageNotFoundException();

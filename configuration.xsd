@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
-    targetNamespace="http://www.esei.uvigo.es/dai/hybridserver"
-    xmlns:tns="http://www.esei.uvigo.es/dai/hybridserver"
-    elementFormDefault="qualified">
+        targetNamespace="http://www.esei.uvigo.es/dai/hybridserver"
+        xmlns:tns="http://www.esei.uvigo.es/dai/hybridserver"
+        elementFormDefault="qualified">
 
     <complexType name="configuration">
         <sequence>
@@ -31,7 +31,6 @@
 
     <simpleType name="webService">
         <restriction base="string">
-            <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
 
@@ -47,44 +46,39 @@
 
     <simpleType name="url">
         <restriction base="string">
-            <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
 
     <!-- Servers -->
 
     <complexType name="servers">
-        <sequence >
+        <sequence>
             <element name="server" maxOccurs="unbounded" type="tns:server"/>
         </sequence>
     </complexType>
 
     <complexType name="server">
-            <attribute name="name" type="string"/>
-            <attribute name="wsdl" type="tns:wsdl"/>
-            <attribute name="namespace" type="tns:namespace"/>
-            <attribute name="service" type="string"/>
-            <attribute name="httpAddress" type="tns:httpAddress"/>
+        <attribute name="name" type="string"/>
+        <attribute name="wsdl" type="tns:wsdl"/>
+        <attribute name="namespace" type="tns:namespace"/>
+        <attribute name="service" type="string"/>
+        <attribute name="httpAddress" type="tns:httpAddress"/>
     </complexType>
 
     <simpleType name="wsdl">
         <restriction base="string">
-            <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
 
     <simpleType name="namespace">
         <restriction base="string">
-            <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
 
     <simpleType name="httpAddress">
         <restriction base="string">
-            <!--Tal vez meterle un regex?-->
         </restriction>
     </simpleType>
-
 
 
     <element name="configuration" type="tns:configuration"/>

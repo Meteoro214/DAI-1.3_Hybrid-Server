@@ -25,7 +25,7 @@ public class DBXSLTDAO implements XSLTDAO {
 
     /**
      * Creates a new entry for the server's database.
-     * NOTE : It creates a XSLT with no XSD, must be updated with updateXSD() if this method is used
+     * NOTE : It creates an XSLT with no XSD, must be updated with updateXSD() if this method is used
      *
      * @param contenido the XSLT
      * @return the assigned ID
@@ -42,7 +42,7 @@ public class DBXSLTDAO implements XSLTDAO {
                 statement.setString(1, uuid);
                 statement.setString(2, contenido);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new SQLException();
             }
         } catch (SQLException e) {
@@ -63,7 +63,7 @@ public class DBXSLTDAO implements XSLTDAO {
             try (PreparedStatement statement = conn.prepareStatement("DELETE FROM XSLT WHERE uuid = ?")) {
                 statement.setString(1, id);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new PageNotFoundException();
             }
         } catch (SQLException e) {
@@ -87,7 +87,7 @@ public class DBXSLTDAO implements XSLTDAO {
                 // Hacer sets en base a cómo se organiza la base de datos
                 statement.setString(1, id);
                 try (ResultSet res = statement.executeQuery()) {
-                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterador
+                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterator
                         content = res.getString("content");
                     } else { //No ha encontrado paginas
                         throw new PageNotFoundException();
@@ -145,10 +145,10 @@ public class DBXSLTDAO implements XSLTDAO {
     public void updateXSD(String uuid, String xsd) throws PageNotFoundException, RuntimeException {
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
             try (PreparedStatement statement = conn.prepareStatement("UPDATE XSLT SET xsd = ? WHERE uuid=?")) {
-                statement.setString(1, uuid);
-                statement.setString(2, xsd);
+                statement.setString(1, xsd);
+                statement.setString(2, uuid);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new PageNotFoundException();
             }
         } catch (SQLException e) {
@@ -171,7 +171,7 @@ public class DBXSLTDAO implements XSLTDAO {
                 // Hacer sets en base a cómo se organiza la base de datos
                 statement.setString(1, id);
                 try (ResultSet res = statement.executeQuery()) {
-                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterador
+                    if (res.next()) { //Equivalente a la vez a hasNext y next, es un iterator
                         xsd = res.getString("xsd");
                     } else { //No ha encontrado paginas
                         throw new PageNotFoundException();
@@ -204,7 +204,7 @@ public class DBXSLTDAO implements XSLTDAO {
                 statement.setString(2, contenido);
                 statement.setString(3, xsd);
                 int res = statement.executeUpdate();
-                //Retorna el numero de filas afectadas
+                //Retorna el número de filas afectadas
                 if (res != 1) throw new SQLException();
             }
         } catch (SQLException e) {

@@ -27,57 +27,6 @@ import java.io.Reader;
  */
 public class Launcher {
 
-
-    /**
-     * TODO
-     * Hacer scripts SQL por facilidad
-     * Carga y validacion de la configuracion
-     * Conversion de los XML con XSLT y verificacion con XSD
-     * WebServices
-     * Modificar las paginas de Get para usar webservices
-     * Pasar el ServiceHandler a los controllers
-     */
-
-    /**
-     * TODO meter aqui chuletas
-     */
-        /*
-    CREATE DATABASE IF NOT EXISTS hstestdb;
-USE hstestdb;
-CREATE TABLE HTML
-(uuid CHAR(36) NOT NULL,
-content TEXT NOT NULL,
-PRIMARY KEY(uuid));
-
-
-Crear el usuario
-hsdb
-hsdbpass (al meterla se ponen **** mas de la cuenta)
-darle todos los permisos a lo bruto y limite de peticiones enormes
-
-curl -X DELETE url
-curl -X POST -H cabezera de content type -dcontenido url
-mvn exec:java -D"exec.args='config.props'"
-*/
-
-//con los services pueden dar 3 resultados : encontrado, no encontrado, fallo de conexion
-//donde se gestione el tal comprueba si tiene el uuid, si no l otiene pregunta al resto de servidores
-//es como que se lo sirve al server que pregunta, ahora el server es cliente
-//thread pide lo que haga falta, para levantar la pagina de gets igual lo pasa al controllador para montar la pagina
-
-//en la pizarra explica que el service se llama desde el controller
-//la lista de serverconfiguration se le pasa al controladsorr
-
-
-//Controlador cuando le hacen un get, primero comprueba en local y si no comprueba en todos los services
-//los services se crean en el propio metodo por si se caen
-//modificar en el Controller base los metodos que tiene, los actuales son sobre la propia dao se pasan a private y los public comprueban si existen y si no llaman services
-
-//se le pasa la configuracion de los servers para levantarlo
-//en el hybrid server se publican todos los servici
-//HAY QUE LANZAR DISTINTOS CON DISTINTAS CONFIGS
-
-
     /**
      * Implemented.
      * Launches the server so it can start its operations
@@ -89,9 +38,8 @@ mvn exec:java -D"exec.args='config.props'"
         switch (args.length) {
             case 0:
                 System.out.println("Se usara la configuracion por defecto");
-                Configuration conf = new Configuration();
-                System.out.println(printConfig(conf));
-                hybridServer = new HybridServer(conf);
+                System.out.println(printConfig(new Configuration()));
+                hybridServer = new HybridServer();
                 break;
             case 1:
                 System.out.println("Procesando la configuracion proporcionada en " + args[0]);
@@ -168,3 +116,21 @@ mvn exec:java -D"exec.args='config.props'"
     }
 
 }
+
+/**
+ * TODO
+ * Carga y validacion de la configuracion
+ * Conversion de los XML con XSLT y verificacion con XSD
+ * Modificar las paginas de Get para usar webservices
+ */
+
+/**
+ * TODO meter aqui chuletas
+ * Las DB las dan ellos alli (borrame)
+ *
+ * Para WebServices hay que lanzar la aplicacion tantas veces como servidores queramos, con las configuraciones correspondientes
+ *
+ * mvn exec:java -D"exec.args='configuration.xml'"
+ * curl -X DELETE url
+ * curl -X POST -H cabezera de content type -dcontenido url
+ */

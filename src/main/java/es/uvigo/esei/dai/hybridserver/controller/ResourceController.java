@@ -2,7 +2,6 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
-import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
 
@@ -10,8 +9,8 @@ import java.util.List;
  * This class holds the inner logic to the different implemented HTTP methods
  */
 public abstract class ResourceController {
+
     protected DAO dao;
-    protected ServiceHandler webservices;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
@@ -23,23 +22,9 @@ public abstract class ResourceController {
             "</h3></body></html>";
     private static final String ERROR_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Error</title></head><body>" +
-            "<h3>Se ha producido un error con codigo de error: "; //error code
+            "<h3>Se ha producido un error con código de error: "; //error code
     protected static final String PAGE_ENDING = "</h3></body></html>";
 
-    /**
-     * This function returns the Default Page of the Controller (Welcome Page)
-     * @return Welcome Page
-     */
-    public String getDefaultPage() {
-        return DEFAULT_PAGE;
-    }
-    /**
-     * This function returns the Default Page of the Controller (Welcome Page)
-     * @return Error Page
-     */
-    public String getErrorPage(int code) {
-        return ERROR_PAGE_START + code +  PAGE_ENDING;
-    }
 
     /**
      * Creates the content and adds it to the dao
@@ -58,6 +43,24 @@ public abstract class ResourceController {
         return toRet;
     }
 
+    /**
+     * Gets the selected element given by the provided ID
+     *
+     * @param id The uuid of the element to obtain
+     * @return toRet Return whether the action was executed properly or if something failed
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     */
+    public String GET(String id) throws InternalServerErrorException {
+        String toRet;
+        try {
+            toRet = this.dao.get(id);
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
+        }
+        return toRet;
+    }
 
     /**
      * Deletes the selected element given by the provided ID
@@ -80,33 +83,14 @@ public abstract class ResourceController {
 
     /**
      * Gets the selected element given by the provided ID
+     * Creates a list with all the pages available to look around on the server
      *
-     *  @param id The uuid of the element to obtain
-     *  @return toRet Return whether the action was executed properly or if something failed
-     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
-     */
-    public String GET(String id) throws InternalServerErrorException {
-        String toRet;
-        try {
-            toRet = this.dao.get(id);
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
-        }
-        return toRet;
-    }
-
-    /**
-     * Gets the selected element given by the provided ID
-     *  Creates a list with all the pages available to look around on the server
-     *
-     *  @return toRet Returns a list with all the available pages
-     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     * @return toRet Returns a list with all the available pages
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     public List<String> list() throws InternalServerErrorException {
         List<String> toRet;
-        try{
+        try {
             toRet = this.dao.listUUID();
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
@@ -115,7 +99,26 @@ public abstract class ResourceController {
     }
 
     /**
+     * This function returns the Default Page of the Controller (Welcome Page)
+     *
+     * @return Welcome Page
+     */
+    public String getDefaultPage() {
+        return DEFAULT_PAGE;
+    }
+
+    /**
+     * This function returns the Default Page of the Controller (Welcome Page)
+     *
+     * @return Error Page
+     */
+    public String getErrorPage(int code) {
+        return ERROR_PAGE_START + code + PAGE_ENDING;
+    }
+
+    /**
      * This gets the response page after a POST request was performed properly
+     *
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
@@ -138,6 +141,7 @@ public abstract class ResourceController {
 
     /**
      * Creates a URL
+     *
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
@@ -145,6 +149,7 @@ public abstract class ResourceController {
 
     /**
      * Returns the corresponding MIME type
+     *
      * @return the MIME type
      */
     abstract public String getMIME();

@@ -18,13 +18,14 @@ import java.util.List;
         , serviceName = "HybridServerService")
 public class HybridServerServiceImpl implements HybridServerService {
 
-    private HTMLDAO htmldao;
-    private XMLDAO xmldao;
-    private XSDDAO xsddao;
-    private XSLTDAO xsltdao;
+    private final HTMLDAO htmldao;
+    private final XMLDAO xmldao;
+    private final XSDDAO xsddao;
+    private final XSLTDAO xsltdao;
 
     /**
      * TODO
+     *
      * @param url
      * @param user
      * @param pass
@@ -39,66 +40,75 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * TODO
+     *
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listHTML() throws InternalServerErrorException {
         List<String> toRet;
-        try{
+        try {
             toRet = this.htmldao.listUUID();
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
-        return toRet;    }
+        return toRet;
+    }
 
     /**
      * TODO
+     *
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXML() throws InternalServerErrorException {
         List<String> toRet;
-        try{
+        try {
             toRet = this.xmldao.listUUID();
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
-        return toRet;    }
+        return toRet;
+    }
 
     /**
      * TODO
+     *
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSD() throws InternalServerErrorException {
         List<String> toRet;
-        try{
+        try {
             toRet = this.xsddao.listUUID();
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
-        return toRet;    }
+        return toRet;
+    }
 
     /**
      * TODO
+     *
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSLT() throws InternalServerErrorException {
         List<String> toRet;
-        try{
+        try {
             toRet = this.xsltdao.listUUID();
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
-        return toRet;    }
+        return toRet;
+    }
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -118,6 +128,7 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -137,6 +148,7 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -156,6 +168,7 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -175,6 +188,7 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -191,4 +205,5 @@ public class HybridServerServiceImpl implements HybridServerService {
         }
         return toRet;
     }
+
 }

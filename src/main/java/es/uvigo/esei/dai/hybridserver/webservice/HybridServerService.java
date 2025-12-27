@@ -14,7 +14,7 @@ import java.util.List;
 public interface HybridServerService {
 
     /**
-     *  This function gives you a list with all the HTML's available
+     * This function gives you a list with all the HTML's available
      *
      * @return Returns a list with all the HTML's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -22,7 +22,7 @@ public interface HybridServerService {
     List<String> listHTML() throws InternalServerErrorException;
 
     /**
-     *  This function gives you a list with all the XML's available
+     * This function gives you a list with all the XML's available
      *
      * @return Returns a list with all the XML's available
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -59,6 +59,7 @@ public interface HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -67,6 +68,7 @@ public interface HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
@@ -75,18 +77,18 @@ public interface HybridServerService {
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSLT(String id) throws InternalServerErrorException;
 
-    /*
-
-UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
+    /*UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
 
     /**
      * TODO
+     *
      * @param id
      * @return
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
