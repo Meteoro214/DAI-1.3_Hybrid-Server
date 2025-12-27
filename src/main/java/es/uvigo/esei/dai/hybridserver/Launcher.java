@@ -121,16 +121,14 @@ public class Launcher {
  * TODO
  * Carga y validacion de la configuracion
  * Conversion de los XML con XSLT y verificacion con XSD
- * Modificar las paginas de Get List para usar webservices
- * Rehacer las paginas de GetList (el nombre del server en grande el resto entte h3, el page ending tiene un h3)
  */
 
 /**
  * TODO meter aqui chuletas
  * Las DB las dan ellos alli (borrame)
- *
+ * <p>
  * Para WebServices hay que lanzar la aplicacion tantas veces como servidores queramos, con las configuraciones correspondientes
- *
+ * <p>
  * mvn exec:java -D"exec.args='configuration.xml'"
  * curl -X DELETE url
  * curl -X POST -H cabezera de content type -dcontenido url

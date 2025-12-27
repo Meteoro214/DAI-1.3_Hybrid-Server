@@ -5,6 +5,7 @@ import es.uvigo.esei.dai.hybridserver.http.MIME;
 import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created.
@@ -66,20 +67,13 @@ public class XMLController extends ResourceController {
      */
     @Override
     public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder("<br>");
-        //Crear hiperlinks
-        //TODO Webservices
-
-        List<String> ids = super.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
+        StringBuilder sb = new StringBuilder();
+        //Local List
+        sb.append(localList());
+        // WebService List
+        Map<String, List<String>> serverPages = serviceHandler.listXML();
+        sb.append(super.buildRemoteLists(serverPages));
         return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
-
-        //List start + lista local
-        // Por cada server intermedio
-        // </h3> <h2>Nombre del server</h2> <h3> Lista de paginas | No existen paginas | Imposible conectarse
-        // + page ending
     }
 
     /**

@@ -5,6 +5,7 @@ import es.uvigo.esei.dai.hybridserver.http.MIME;
 import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created.
@@ -32,7 +33,7 @@ public class HTMLController extends ResourceController {
      * @param user username to access the database
      * @param pass password to access the database
      */
-    public HTMLController(String url, String user, String pass,ServiceHandler serviceHandler) {
+    public HTMLController(String url, String user, String pass, ServiceHandler serviceHandler) {
         super.dao = new DBHTMLDAO(url, user, pass);
         this.serviceHandler = serviceHandler;
     }
@@ -66,14 +67,12 @@ public class HTMLController extends ResourceController {
      */
     @Override
     public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder("<br>");
-        //Crear hiperlinks
-        List<String> ids = super.list();
-        //TODO Webservices
-
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
+        StringBuilder sb = new StringBuilder();
+        //Local List
+        sb.append(localList());
+        // WebService List
+        Map<String, List<String>> serverPages = serviceHandler.listHTML();
+        sb.append(super.buildRemoteLists(serverPages));
         return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
     }
 
@@ -92,26 +91,27 @@ public class HTMLController extends ResourceController {
         //Local Get
         try {
             toRet = super.GET(id);
-        } catch (InternalServerErrorException e){
+        } catch (InternalServerErrorException e) {
             localError = e;
         }
 
         //WebService Get
-        if(toRet == null) {
+        if (toRet == null) {
             toRet = serviceHandler.getHTML(id);
         }
 
         //If page not found and local error happened, throw the exception
-        if( toRet == null && localError != null) throw localError;
+        if (toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
     }
 
     /**
      * TODO doc
+     *
      * @return
      */
-    private String localList(){
+    private String localList() {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = super.list();
         for (String id : ids) {

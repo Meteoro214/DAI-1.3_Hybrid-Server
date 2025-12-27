@@ -4,6 +4,7 @@ import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * This class holds the inner logic to the different implemented HTTP methods
@@ -138,6 +139,36 @@ public abstract class ResourceController {
      * @return Returns a new String with the code of the response page linking all the available pages
      */
     abstract public String GETListResponsePage();
+
+    /**
+     * TODO DOC
+     *
+     * @param serverPages
+     * @return
+     */
+    protected String buildRemoteLists(Map<String, List<String>> serverPages) {
+        StringBuilder sb = new StringBuilder();
+        for (String serverName : serverPages.keySet()) {
+            sb.append("</h3><h2>");
+            sb.append(serverName);
+            sb.append("</h2><h3><br>");
+
+            List<String> pages = serverPages.get(serverName);
+            if (pages == null) {
+                // Service could not connect
+                sb.append("No ha sido posible conectarse al servidor");
+            } else {
+                if (pages.isEmpty()) {
+                    sb.append("No se han encontrado paginas");
+                } else {
+                    for (String page : pages) {
+                        sb.append(page).append("<br>");
+                    }
+                }
+            }
+        }
+        return sb.toString();
+    }
 
     /**
      * Creates a URL

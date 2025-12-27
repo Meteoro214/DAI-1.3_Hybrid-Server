@@ -5,6 +5,7 @@ import es.uvigo.esei.dai.hybridserver.http.MIME;
 import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created.
@@ -27,17 +28,19 @@ public class XSDController extends ResourceController {
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
-     * @param url url of where the database is located to
+     *
+     * @param url  url of where the database is located to
      * @param user username to access the database
      * @param pass password to access the database
      */
-    public XSDController(String url, String user, String pass,ServiceHandler serviceHandler) {
+    public XSDController(String url, String user, String pass, ServiceHandler serviceHandler) {
         super.dao = new DBXSDDAO(url, user, pass);
         this.serviceHandler = serviceHandler;
     }
 
     /**
      * This gets the response page after a POST request was performed properly
+     *
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
@@ -64,14 +67,12 @@ public class XSDController extends ResourceController {
      */
     @Override
     public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder("<br>");
-        //Crear hiperlinks
-        //TODO Webservices
-
-        List<String> ids = super.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
+        StringBuilder sb = new StringBuilder();
+        //Local List
+        sb.append(localList());
+        // WebService List
+        Map<String, List<String>> serverPages = serviceHandler.listXSD();
+        sb.append(super.buildRemoteLists(serverPages));
         return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
     }
 
@@ -90,26 +91,27 @@ public class XSDController extends ResourceController {
         //Local Get
         try {
             toRet = super.GET(id);
-        } catch (InternalServerErrorException e){
+        } catch (InternalServerErrorException e) {
             localError = e;
         }
 
         //WebService Get
-        if(toRet == null) {
+        if (toRet == null) {
             toRet = serviceHandler.getXSD(id);
         }
 
         //If page not found and local error happened, throw the exception
-        if( toRet == null && localError != null) throw localError;
+        if (toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
     }
 
     /**
      * TODO doc
+     *
      * @return
      */
-    private String localList(){
+    private String localList() {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = super.list();
         for (String id : ids) {
@@ -121,6 +123,7 @@ public class XSDController extends ResourceController {
 
     /**
      * Creates a URL
+     *
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */

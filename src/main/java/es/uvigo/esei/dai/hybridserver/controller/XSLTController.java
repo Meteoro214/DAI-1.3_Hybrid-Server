@@ -6,6 +6,7 @@ import es.uvigo.esei.dai.hybridserver.http.MIME;
 import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created.
@@ -28,17 +29,19 @@ public class XSLTController extends ResourceController {
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
-     * @param url url of where the database is located to
+     *
+     * @param url  url of where the database is located to
      * @param user username to access the database
      * @param pass password to access the database
      */
-    public XSLTController(String url, String user, String pass,ServiceHandler serviceHandler) {
+    public XSLTController(String url, String user, String pass, ServiceHandler serviceHandler) {
         super.dao = new DBXSLTDAO(url, user, pass);
         this.serviceHandler = serviceHandler;
     }
 
     /**
      * This gets the response page after a POST request was performed properly
+     *
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
@@ -66,14 +69,12 @@ public class XSLTController extends ResourceController {
      */
     @Override
     public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder("<br>");
-        //Crear hiperlinks
-        //TODO Webservices
-
-        List<String> ids = super.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
-        }
+        StringBuilder sb = new StringBuilder();
+        //Local List
+        sb.append(localList());
+        // WebService List
+        Map<String, List<String>> serverPages = serviceHandler.listXSLT();
+        sb.append(super.buildRemoteLists(serverPages));
         return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
     }
 
@@ -81,14 +82,14 @@ public class XSLTController extends ResourceController {
      * Creates the content and adds it to the dao
      *
      * @param contenido the content that needs to be added
-     * @param xsd the xsd that needs to be added
+     * @param xsd       the xsd that needs to be added
      * @return returns whether the action was done properly or not
      * @throws InternalServerErrorException in case something goes boom
      */
-    public String POST(String contenido,String xsd) throws InternalServerErrorException {
+    public String POST(String contenido, String xsd) throws InternalServerErrorException {
         String toRet;
         try {
-            toRet = ((XSLTDAO)this.dao).create(contenido,xsd);
+            toRet = ((XSLTDAO) this.dao).create(contenido, xsd);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
@@ -110,17 +111,17 @@ public class XSLTController extends ResourceController {
         //Local Get
         try {
             toRet = super.GET(id);
-        } catch (InternalServerErrorException e){
+        } catch (InternalServerErrorException e) {
             localError = e;
         }
 
         //WebService Get
-        if(toRet == null) {
+        if (toRet == null) {
             toRet = serviceHandler.getXSLT(id);
         }
 
         //If page not found and local error happened, throw the exception
-        if( toRet == null && localError != null) throw localError;
+        if (toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
     }
@@ -128,9 +129,9 @@ public class XSLTController extends ResourceController {
     /**
      * Gets the selected element given by the provided ID
      *
-     *  @param id The uuid of the element to obtain
-     *  @return toRet Return whether the action was executed properly or if something failed
-     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     * @param id The uuid of the element to obtain
+     * @return toRet Return whether the action was executed properly or if something failed
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     public String GETXSD(String id) throws InternalServerErrorException {
         InternalServerErrorException localError = null;
@@ -139,17 +140,17 @@ public class XSLTController extends ResourceController {
         //Local Get
         try {
             toRet = this.localGETXSD(id);
-        } catch (InternalServerErrorException e){
+        } catch (InternalServerErrorException e) {
             localError = e;
         }
 
         //WebService Get
-        if(toRet == null) {
+        if (toRet == null) {
             toRet = serviceHandler.getXSDIdByXSLT(id);
         }
 
         //If page not found and local error happened, throw the exception
-        if( toRet == null && localError != null) throw localError;
+        if (toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
     }
@@ -157,14 +158,14 @@ public class XSLTController extends ResourceController {
     /**
      * Gets the selected element given by the provided ID
      *
-     *  @param id The uuid of the element to obtain
-     *  @return toRet Return whether the action was executed properly or if something failed
-     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     * @param id The uuid of the element to obtain
+     * @return toRet Return whether the action was executed properly or if something failed
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     private String localGETXSD(String id) throws InternalServerErrorException {
         String toRet;
         try {
-            toRet = ((XSLTDAO)this.dao).getXSD(id);
+            toRet = ((XSLTDAO) this.dao).getXSD(id);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         } catch (PageNotFoundException e) {
@@ -175,9 +176,10 @@ public class XSLTController extends ResourceController {
 
     /**
      * TODO doc
+     *
      * @return
      */
-    private String localList(){
+    private String localList() {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = super.list();
         for (String id : ids) {
@@ -186,9 +188,10 @@ public class XSLTController extends ResourceController {
         return sb.toString();
 
     }
-    
+
     /**
      * Creates a URL
+     *
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
