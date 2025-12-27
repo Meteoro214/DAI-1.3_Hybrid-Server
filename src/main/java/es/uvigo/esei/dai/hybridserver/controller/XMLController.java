@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.xmldao.DBXMLDAO;
 import es.uvigo.esei.dai.hybridserver.http.MIME;
+import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ import java.util.List;
  */
 public class XMLController extends ResourceController {
 
+    private ServiceHandler serviceHandler;
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina XML con ID: "; // + id
@@ -24,16 +26,19 @@ public class XMLController extends ResourceController {
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
-     * @param url url of where the database is located to
+     *
+     * @param url  url of where the database is located to
      * @param user username to access the database
      * @param pass password to access the database
      */
-    public XMLController(String url, String user, String pass) {
+    public XMLController(String url, String user, String pass, ServiceHandler serviceHandler) {
         super.dao = new DBXMLDAO(url, user, pass);
+        this.serviceHandler = serviceHandler;
     }
 
     /**
      * This gets the response page after a POST request was performed properly
+     *
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
@@ -74,6 +79,7 @@ public class XMLController extends ResourceController {
 
     /**
      * Creates a URL
+     *
      * @param id THe if of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */

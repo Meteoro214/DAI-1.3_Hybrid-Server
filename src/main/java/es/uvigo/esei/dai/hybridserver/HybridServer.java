@@ -19,6 +19,7 @@ package es.uvigo.esei.dai.hybridserver;
 
 import es.uvigo.esei.dai.hybridserver.controller.*;
 import es.uvigo.esei.dai.hybridserver.webservice.HybridServerServiceImpl;
+import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 import jakarta.xml.ws.Endpoint;
 
 import java.io.*;
@@ -51,10 +52,11 @@ public class HybridServer implements AutoCloseable {
     public HybridServer() {
         this.configuration = new Configuration();
         executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
-        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        ServiceHandler serviceHandler = new ServiceHandler(configuration.getServers());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
     }
 
     /**
@@ -71,10 +73,11 @@ public class HybridServer implements AutoCloseable {
         configuration.setDbUser(properties.getProperty("db.user"));
         configuration.setDbPassword(properties.getProperty("db.password"));
         executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
-        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        ServiceHandler serviceHandler = new ServiceHandler(configuration.getServers());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
     }
 
     /**
@@ -87,10 +90,11 @@ public class HybridServer implements AutoCloseable {
     public HybridServer(Configuration configuration) {
         this.configuration = configuration;
         executor = Executors.newFixedThreadPool(this.configuration.getNumClients());
-        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
-        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword());
+        ServiceHandler serviceHandler = new ServiceHandler(configuration.getServers());
+        htmlController = new HTMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xmlController = new XMLController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsdController = new XSDController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
+        xsltController = new XSLTController(this.configuration.getDbURL(), this.configuration.getDbUser(), this.configuration.getDbPassword(),serviceHandler);
     }
 
     /**

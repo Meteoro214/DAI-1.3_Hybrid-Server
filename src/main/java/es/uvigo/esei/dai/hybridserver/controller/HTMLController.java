@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
 import es.uvigo.esei.dai.hybridserver.http.MIME;
+import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ import java.util.List;
  */
 public class HTMLController extends ResourceController {
 
+    private ServiceHandler serviceHandler;
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina HTML con ID: "; // + id
@@ -29,8 +31,9 @@ public class HTMLController extends ResourceController {
      * @param user username to access the database
      * @param pass password to access the database
      */
-    public HTMLController(String url, String user, String pass) {
+    public HTMLController(String url, String user, String pass,ServiceHandler serviceHandler) {
         super.dao = new DBHTMLDAO(url, user, pass);
+        this.serviceHandler = serviceHandler;
     }
 
     /**
