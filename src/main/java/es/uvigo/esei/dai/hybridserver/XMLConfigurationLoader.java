@@ -17,7 +17,23 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
+
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import java.io.File;
 import java.io.Reader;
+import java.io.StringReader;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * TODO Implement
@@ -25,14 +41,91 @@ import java.io.Reader;
  */
 public class XMLConfigurationLoader {
 
+    private final String xsdURL = "configuration.xsd";
+
     /**
-     *  This function creates an instance of Configuration with the info provided by the reader (XML file)
+     * This function creates an instance of Configuration with the info provided by the reader (XML file)
+     *
      * @param reader The reader that has the XML info
      * @return Returns a Configuration instance with all the info provided by the input reader
      * @throws Exception before something goes ka-put we go ka-boom
      */
     public Configuration load(Reader reader) throws Exception {
-        // TODO Cargar la configuración desde el XML a través del flujo de entrada (reader).
-        return null;
+        //return this.loadWithSAX(reader);
+        return this.loadWithDOM(reader);
     }
+
+    /**
+     * TODO DOC
+     *
+     * @param reader
+     * @return
+     * @throws Exception
+     */
+    private Configuration loadWithDOM(Reader reader) throws Exception {
+        // CREACION DEL SCHEMA PARA VALIDAR
+
+        //Factoria de Schemas
+        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+
+        //Schema de validacion
+        Schema schema = schemaFactory.newSchema(new File(xsdURL));
+
+        // PARSING Y VALIDACION DEL XML
+
+        //Factoria de DocumentBuilders
+        DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
+        builderFactory.setValidating(false); //Not needed, defaults to false
+        builderFactory.setNamespaceAware(true);
+        builderFactory.setSchema(schema);
+
+        //Builder de Document
+        DocumentBuilder documentBuilder = builderFactory.newDocumentBuilder();
+
+        Document parsedConfig = documentBuilder.parse(new InputSource(reader));
+        return parseFromDocument(parsedConfig);
+    }
+
+    /**
+     *
+     * @param document
+     * @return
+     */
+    private Configuration parseFromDocument(Document document) {
+        //Leer el objeto document creado y crear el objeto Configuration
+        int httpPort = Integer.parseInt(document.getElementsByTagName("http").item(0).getTextContent());
+        int numClients = Integer.parseInt(document.getElementsByTagName("numClients").item(0).getTextContent());
+        String webServiceURL = document.getElementsByTagName("webservice").item(0).getTextContent();
+        String dbUser = document.getElementsByTagName("user").item(0).getTextContent();
+        String dbPassword = document.getElementsByTagName("password").item(0).getTextContent();
+        String dbURL = document.getElementsByTagName("url").item(0).getTextContent();
+
+        List<ServerConfiguration> servers = new ArrayList<>();
+        NodeList serverNodes = document.getElementsByTagName("server");
+        for (int i = 0; i < serverNodes.getLength(); i++) {
+            Element serverNode = (Element) serverNodes.item(i);
+            String name = serverNode.getAttribute("name");
+            String wsdl = serverNode.getAttribute("wsdl");
+            String namespace = serverNode.getAttribute("namespace");
+            String service = serverNode.getAttribute("service");
+            String httpAddress = serverNode.getAttribute("httpAddress");
+
+            servers.add(new ServerConfiguration(name, wsdl, namespace, service, httpAddress));
+        }
+
+        //Construir la configuration
+        return new Configuration(httpPort, numClients, webServiceURL,
+                dbUser, dbPassword, dbURL, servers);
+    }
+
+    /**
+     *
+     * @param reader
+     * @return
+     * @throws Exception
+     */
+    private Configuration loadWithSAX(Reader reader) throws Exception {
+
+    }
+
 }

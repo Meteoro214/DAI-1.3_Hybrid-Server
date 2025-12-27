@@ -66,7 +66,7 @@ public class XMLTransformer {
 
             //Builder de Document
             DocumentBuilder documentBuilder = builderFactory.newDocumentBuilder();
-            
+
             try (StringReader reader = new StringReader(xml)) {
                 Document parsedDocument = documentBuilder.parse(new InputSource(reader));
                 //Transforma el XML procesado mediante el xslt
