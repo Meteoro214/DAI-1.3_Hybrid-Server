@@ -8,6 +8,7 @@ import jakarta.xml.ws.WebServiceException;
 import javax.xml.namespace.QName;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,7 @@ import java.util.Map;
  */
 public class ServiceHandler {
 
-    private List<ServerConfiguration> servers;
+    private final List<ServerConfiguration> servers;
 
     public ServiceHandler(List<ServerConfiguration> servers) {
         this.servers = servers;
@@ -28,7 +29,6 @@ public class ServiceHandler {
      *
      * @param uuid ID of the
      * @return The HTML associated to the corresponding uuid or null if it does not exist
-     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getHTML(String uuid) {
         String toRet = null;
@@ -53,7 +53,6 @@ public class ServiceHandler {
      *
      * @param uuid the XML's uuid
      * @return Returns the XML or null if it does not exist
-     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXML(String uuid) {
         String toRet = null;
@@ -78,7 +77,6 @@ public class ServiceHandler {
      *
      * @param uuid The XSD's uuid
      * @return Returns the XSD or null if it does not exist
-     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSD(String uuid) {
         String toRet = null;
@@ -103,7 +101,6 @@ public class ServiceHandler {
      *
      * @param uuid The XSLT's uuid
      * @return Returns the XSLT or null if it does not exist
-     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSLT(String uuid) {
         String toRet = null;
@@ -128,7 +125,6 @@ public class ServiceHandler {
      *
      * @param id The XSLT's id
      * @return The XSD's id from the specified id
-     * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     public String getXSDIdByXSLT(String id) {
         String toRet = null;
@@ -150,7 +146,7 @@ public class ServiceHandler {
 
     /**
      * This function gives you a list with all the HTML links from each available server
-     * If a server is down the list of links will be null
+     * If a server is down the list of links will be null.
      *
      * @return A Map (server, HTMLs) containing a list with all the HTMLs available on each server
      */
@@ -168,16 +164,11 @@ public class ServiceHandler {
             }
         }
         return toRet;
-        //La lista tiene todos los nombres de servidores registrados
-        //si esta caido asocia null al nombre
-        //si no esta caido asocia la lista preparada con hiperlinks
-
-        //devuelve un mapa asociando nombre de servidor y sus recursos, o un mensaje si hay un error, o vacio/mensaje si no hay recursos
     }
 
     /**
      * This function gives you a list with all the available XML files for every available server
-     * If a server is down, it will return null.
+     * If a server is down the list of links will be null.
      *
      * @return A Map (server, XMLs) containing a list with all the XMLs available on each server
      */
@@ -199,7 +190,7 @@ public class ServiceHandler {
 
     /**
      * This function gives you a list with all the available XSD files for every available server
-     * If a server is down, it will return null.
+     * If a server is down the list of links will be null.
      *
      * @return A Map (server, XSDs) containing a list with all the XSDs available on each server
      */
@@ -221,7 +212,7 @@ public class ServiceHandler {
 
     /**
      * This function gives you a list with all the available XSLT files for every available server
-     * If a server is down, it will return null.
+     * If a server is down the list of links will be null.
      *
      * @return A Map (server, XSLTs) containing a list with all the XSLTs available on each server
      */
@@ -242,52 +233,79 @@ public class ServiceHandler {
     }
 
     /**
-     * // TODO Implement
      * This function gives you a list with all the HTMLs available and linked from an specified server
      *
-     * @param hss The specified Service to get the list from
+     * @param hss     The specified Service to get the list from
      * @param address Idk yet
      * @return A list with all the HTML pages hyperlinked
      */
     private List<String> listHTMLWithLink(HybridServerService hss, String address) {
-        //Leer del service y meterle a todos el hiperlink, consultar el otro
-        return null;
+        List<String> toRet = new ArrayList<>();
+        List<String> uuids = hss.listHTML();
+        for (String uuid : uuids) {
+            toRet.add(crearHiperLink(address, "html", uuid));
+        }
+        return toRet;
     }
 
     /**
-     * // TODO Implement
      * This function gives you a list with all the XMLs available and linked from an specified server
      *
-     * @param hss The specified Service to get the list from
+     * @param hss     The specified Service to get the list from
      * @param address Idk yet
      * @return A list with all the XML pages hyperlinked
      */
     private List<String> listXMLWithLink(HybridServerService hss, String address) {
-        return null;
+        List<String> toRet = new ArrayList<>();
+        List<String> uuids = hss.listXML();
+        for (String uuid : uuids) {
+            toRet.add(crearHiperLink(address, "xml", uuid));
+        }
+        return toRet;
     }
 
     /**
-     * // TODO Implement
      * This function gives you a list with all the XSDs available and linked from an specified server
      *
-     * @param hss The specified Service to get the list from
+     * @param hss     The specified Service to get the list from
      * @param address Idk yet
      * @return A list with all the XSDs pages hyperlinked
      */
     private List<String> listXSDWithLink(HybridServerService hss, String address) {
-        return null;
+        List<String> toRet = new ArrayList<>();
+        List<String> uuids = hss.listXSD();
+        for (String uuid : uuids) {
+            toRet.add(crearHiperLink(address, "xsd", uuid));
+        }
+        return toRet;
     }
 
     /**
-     * // TODO Implement
      * This function gives you a list with all the XSLTs available and linked from an specified server
      *
-     * @param hss The specified Service to get the list from
+     * @param hss     The specified Service to get the list from
      * @param address Idk yet
      * @return A list with all the XSLT pages hyperlinked
      */
     private List<String> listXSLTWithLink(HybridServerService hss, String address) {
-        return null;
+        List<String> toRet = new ArrayList<>();
+        List<String> uuids = hss.listXSLT();
+        for (String uuid : uuids) {
+            toRet.add(crearHiperLink(address, "xslt", uuid));
+        }
+        return toRet;
+    }
+
+    /**
+     * TODO DOC
+     *
+     * @param address
+     * @param resource
+     * @param id
+     * @return
+     */
+    private String crearHiperLink(String address, String resource, String id) {
+        return "<a href=" + address + resource + "?uuid=" + id + "\">" + id + "</a>";
     }
 
     /**
@@ -308,13 +326,4 @@ public class ServiceHandler {
         }
     }
 
-
-    //para el get list hacer aqui para sacar nombres, hacer algo si esta caido?
-    //devolver un mapa con el nombre  y la lista?
-
-
-//la list de 1 server dejarlo privado y que devuelva la lista preparada
-    //la list que incluya el hiperlink construido, seria el map con el nombre y los hiperlinks
-
-    //metodo de construir hiperlink
 }
