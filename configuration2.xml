@@ -17,7 +17,7 @@
     <database>
         <user>hsdb</user>
         <password>hsdbpass</password>
-        <url>jdbc:mysql://localhost:3306/hstestdb1</url>
+        <url>jdbc:mysql://localhost:3306/hstestdb2</url>
     </database>
 
     <servers>
@@ -29,10 +29,6 @@
                 namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
                 httpAddress="http://localhost:10003/"/>
 
-        <!--Este es un server de prueba que nunca se lanzara-->
-        <server name="Down Server" wsdl="http://localhost:20010/hs?wsdl"
-                namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
-                httpAddress="http://localhost:10010/"/>
 
     </servers>
 </configuration>
