@@ -20,6 +20,7 @@ public class ServiceThread implements Runnable {
     private final XMLController xmlController;
     private final XSDController xsdController;
     private final XSLTController xsltController;
+    private final XMLTransformer xmlTransformer;
 
 
     /**
@@ -35,6 +36,7 @@ public class ServiceThread implements Runnable {
         this.xmlController = xmlController;
         this.xsdController = xsdController;
         this.xsltController = xsltController;
+        this.xmlTransformer = new XMLTransformer();
     }
 
     /**
@@ -312,12 +314,12 @@ public class ServiceThread implements Runnable {
      * Created Pt2.
      * This function takes care of the processing of an XML file by using the corresponding XSLT.
      * Creates the following error codes in the following cases:
-     *  - 404 if the XSLT's uuid is null, meaning it does not exist
-     *  - 500 if there's no XSD uuid stored, if this happens I don't know what the hell have you done
-     *  - 400 if the XSD's uuid is null, meaning there's no XSD associated to the XSLT
+     * - 404 if the XSLT's uuid is null, meaning it does not exist
+     * - 500 if there's no XSD uuid stored, if this happens I don't know what the hell have you done
+     * - 400 if the XSD's uuid is null, meaning there's no XSD associated to the XSLT
      *
-     * @param content The content to process
-     * @param xsltUuid  The XSLT's uuid
+     * @param content  The content to process
+     * @param xsltUuid The XSLT's uuid
      */
     private void procesarXMLconXSLT(String content, String xsltUuid) {
 
@@ -346,21 +348,25 @@ public class ServiceThread implements Runnable {
     /**
      * Created Pt2.
      * This function takes care of the validation of the XML (via the corresponding XSD) and converts it to and HTML file via the corresponding XSLT
-     * @param xml The XML to convert
-     * @param xsd got knows
+     *
+     * @param xml  The XML to convert
+     * @param xsd  got knows
      * @param xslt god fuckign knows
-     * TODO do and add throws when implemented
+     *                                                                                                             TODO do and add throws when implemented
      */
     private void transformarXML(String xml, String xslt, String xsd) {
-        /*
-        validar el xml contra el xsd, si no valida 400
-        transformar xml con el xslt
-        servir el html resultante
-        cualquier error 500
-        */
-
+        try {
+            String transformed = xmlTransformer.transform(xml, xslt, xsd);
+            if (transformed != null) {
+                crearResponseGET(transformed, htmlController);
+            } else {
+                //No valida
+                crearResponseError(HTTPResponseStatus.S400);
+            }
+        } catch (InternalServerErrorException e) { //Otros errores
+            crearResponseError(HTTPResponseStatus.S500);
+        }
     }
-
 
     /**
      * Created.

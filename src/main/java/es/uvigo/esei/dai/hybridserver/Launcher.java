@@ -121,6 +121,7 @@ public class Launcher {
  * TODO
  * Carga y validacion de la configuracion
  * Conversion de los XML con XSLT y verificacion con XSD
+ * Mejorar codigo duplicado?
  */
 
 /**

@@ -298,9 +298,10 @@ public class ServiceHandler {
 
     /**
      * This function takes care of creating the URL/Hyperlink for an specified file
-     * @param address Location of the file
+     *
+     * @param address  Location of the file
      * @param resource Name of the file/resource
-     * @param id UUID of the file/resource
+     * @param id       UUID of the file/resource
      * @return Returns a formatted hyperlink that will allow you to access the resource
      */
     private String crearHiperLink(String address, String resource, String id) {
