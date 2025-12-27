@@ -345,7 +345,11 @@ public class ServiceThread implements Runnable {
 
     /**
      * Created Pt2.
-     * TODO do and document
+     * This function takes care of the validation of the XML (via the corresponding XSD) and converts it to and HTML file via the corresponding XSLT
+     * @param xml The XML to convert
+     * @param xsd got knows
+     * @param xslt god fuckign knows
+     * TODO do and add throws when implemented
      */
     private void transformarXML(String xml, String xslt, String xsd) {
         /*

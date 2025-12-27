@@ -20,9 +20,17 @@ package es.uvigo.esei.dai.hybridserver;
 import java.io.Reader;
 
 /**
- * TODO Document and implement
+ * TODO Implement
+ * This class takes care of converting the Configuration XML into a Configuration instance so we can load the server with said config
  */
 public class XMLConfigurationLoader {
+
+    /**
+     *  This function creates an instance of Configuration with the info provided by the reader (XML file)
+     * @param reader The reader that has the XML info
+     * @return Returns a Configuration instance with all the info provided by the input reader
+     * @throws Exception before something goes ka-put we go ka-boom
+     */
     public Configuration load(Reader reader) throws Exception {
         // TODO Cargar la configuración desde el XML a través del flujo de entrada (reader).
         return null;

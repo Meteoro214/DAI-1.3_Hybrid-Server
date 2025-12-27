@@ -141,9 +141,9 @@ public abstract class ResourceController {
     abstract public String GETListResponsePage();
 
     /**
-     * TODO doc
-     * @param resource
-     * @return
+     * This function creates a list of URLs from a said resource
+     * @param resource Name of the file/resource
+     * @return A formatted HTML code listing all the available files on the said resource (local)
      */
     protected String localList(String resource) {
         StringBuilder sb = new StringBuilder("<br>");
@@ -156,10 +156,10 @@ public abstract class ResourceController {
     }
 
     /**
-     * TODO DOC
-     *
-     * @param serverPages
-     * @return
+     * This function creates a list of all the URLs available from all the servers
+     * The list will also indicate if a server is down (could not connect to it) or if the server has currently no available pages
+     * @param serverPages A map containing all the pages available for each server
+     * @return A formatted HTML code listing all the available pages from each server
      */
     protected String buildRemoteLists(Map<String, List<String>> serverPages) {
         StringBuilder sb = new StringBuilder();
@@ -188,8 +188,8 @@ public abstract class ResourceController {
     /**
      * Creates a URL
      *
-     * @param resource TODO doc
-     * @param id THe if of the page to create the URL for
+     * @param resource name of the file/resource
+     * @param id The UUID of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
     protected String crearHiperLink(String resource,String id) {

@@ -23,7 +23,6 @@ import java.util.List;
 /**
  * This class hold all the Configuration elements for the HybridServer
  * This allows an easier server configuration
- * TODO reformat and make this documentation better
  */
 public class Configuration {
     private int httpPort;
