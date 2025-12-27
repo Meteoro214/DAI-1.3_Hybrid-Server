@@ -37,6 +37,19 @@ public class XMLTransformer {
         return this.parseXMLWithDOM(xml, xslt, xsd);
     }
 
+
+    private Schema loadSchema(String xsd) throws SAXException {
+        // CREACION DEL SCHEMA PARA VALIDAR
+        //Factoria de Schemas
+        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+
+        //Schema de validacion
+        Schema schema;
+        try (StringReader reader = new StringReader(xsd)) {
+            return schemaFactory.newSchema(new StreamSource(reader));
+        }
+    }
+
     /**
      *
      * @param xml
@@ -46,15 +59,7 @@ public class XMLTransformer {
     private String parseXMLWithDOM(String xml, String xslt, String xsd) throws InternalServerErrorException {
         try {
             // CREACION DEL SCHEMA PARA VALIDAR
-
-            //Factoria de Schemas
-            SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-
-            //Schema de validacion
-            Schema schema;
-            try (StringReader reader = new StringReader(xsd);) {
-                schema = schemaFactory.newSchema(new StreamSource(reader));
-            }
+            Schema schema = loadSchema(xsd);
 
             // PARSING Y VALIDACION DEL XML
 
