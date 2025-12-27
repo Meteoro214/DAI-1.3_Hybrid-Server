@@ -121,7 +121,8 @@ public class Launcher {
  * TODO
  * Carga y validacion de la configuracion
  * Conversion de los XML con XSLT y verificacion con XSD
- * Modificar las paginas de Get para usar webservices
+ * Modificar las paginas de Get List para usar webservices
+ * Rehacer las paginas de GetList (el nombre del server en grande el resto entte h3, el page ending tiene un h3)
  */
 
 /**

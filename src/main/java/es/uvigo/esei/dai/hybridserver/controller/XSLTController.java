@@ -77,17 +77,6 @@ public class XSLTController extends ResourceController {
     }
 
     /**
-     * Creates a URL
-     * @param id THe if of the page to create the URL for
-     * @return A new String containing the page's hyperlinked URL
-     */
-    @Override
-    protected String crearHiperLink(String id) {
-        return "<a href=\"xslt?uuid=" + id + "\">" + id + "</a>";
-    }
-
-
-    /**
      * Creates the content and adds it to the dao
      *
      * @param contenido the content that needs to be added
@@ -108,15 +97,72 @@ public class XSLTController extends ResourceController {
     /**
      * Gets the selected element given by the provided ID
      *
+     * @param id The uuid of the element to obtain
+     * @return toRet Return whether the action was executed properly or if something failed
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     */
+    @Override
+    public String GET(String id) throws InternalServerErrorException {
+        InternalServerErrorException localError = null;
+        String toRet = null;
+
+        //Local get
+        try {
+            toRet = super.GET(id);
+        } catch (InternalServerErrorException e){
+            localError = e;
+        }
+
+        //Webservice get
+        if(toRet == null) {
+            toRet = serviceHandler.getXSLT(id);
+        }
+
+        //If page not found and local error happened, throw the exception
+        if( toRet == null && localError != null) throw localError;
+        // If no local error, return the page OR null
+        return toRet;
+    }
+
+    /**
+     * Gets the selected element given by the provided ID
+     *
      *  @param id The uuid of the element to obtain
      *  @return toRet Return whether the action was executed properly or if something failed
      *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
     public String GETXSD(String id) throws InternalServerErrorException {
+        InternalServerErrorException localError = null;
+        String toRet = null;
+
+        //Local get
+        try {
+            toRet = this.localGETXSD(id);
+        } catch (InternalServerErrorException e){
+            localError = e;
+        }
+
+        //Webservice get
+        if(toRet == null) {
+            toRet = serviceHandler.getXSDIdByXSLT(id);
+        }
+
+        //If page not found and local error happened, throw the exception
+        if( toRet == null && localError != null) throw localError;
+        // If no local error, return the page OR null
+        return toRet;
+    }
+
+    /**
+     * Gets the selected element given by the provided ID
+     *
+     *  @param id The uuid of the element to obtain
+     *  @return toRet Return whether the action was executed properly or if something failed
+     *  @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     */
+    private String localGETXSD(String id) throws InternalServerErrorException {
         String toRet;
         try {
-            //TODO Webservices
-
             toRet = ((XSLTDAO)this.dao).getXSD(id);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
@@ -124,6 +170,16 @@ public class XSLTController extends ResourceController {
             toRet = null;
         }
         return toRet;
+    }
+
+    /**
+     * Creates a URL
+     * @param id THe if of the page to create the URL for
+     * @return A new String containing the page's hyperlinked URL
+     */
+    @Override
+    protected String crearHiperLink(String id) {
+        return "<a href=\"xslt?uuid=" + id + "\">" + id + "</a>";
     }
 
     /**
