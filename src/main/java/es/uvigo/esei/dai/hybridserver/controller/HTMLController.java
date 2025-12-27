@@ -21,8 +21,9 @@ public class HTMLController extends ResourceController {
             "<h3>Se ha creado la pagina HTML con el siguiente ID: "; // + hiperenlace
     private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>GET List</title></head><body>" +
-            "<h3>Paginas HTML disponibles en el servidor:"; // +  crear la lista
-
+            "<h3>Paginas HTML disponibles en los servidores:</h3>" +
+            "<h1>Local Server</h1>" +
+            "<h3>"; // +  crear la lista
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
@@ -88,14 +89,14 @@ public class HTMLController extends ResourceController {
         InternalServerErrorException localError = null;
         String toRet = null;
 
-        //Local get
+        //Local Get
         try {
             toRet = super.GET(id);
         } catch (InternalServerErrorException e){
             localError = e;
         }
 
-        //Webservice get
+        //WebService Get
         if(toRet == null) {
             toRet = serviceHandler.getHTML(id);
         }
@@ -104,6 +105,20 @@ public class HTMLController extends ResourceController {
         if( toRet == null && localError != null) throw localError;
         // If no local error, return the page OR null
         return toRet;
+    }
+
+    /**
+     * TODO doc
+     * @return
+     */
+    private String localList(){
+        StringBuilder sb = new StringBuilder("<br>");
+        List<String> ids = super.list();
+        for (String id : ids) {
+            sb.append(this.crearHiperLink(id)).append("<br>");
+        }
+        return sb.toString();
+
     }
 
     /**

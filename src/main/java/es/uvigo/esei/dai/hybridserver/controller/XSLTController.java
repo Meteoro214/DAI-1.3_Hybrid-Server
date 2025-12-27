@@ -22,8 +22,9 @@ public class XSLTController extends ResourceController {
             "<h3>Se ha creado la pagina XSLT con el siguiente ID: "; // + hiperenlace
     private static final String LIST_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>GET List</title></head><body>" +
-            "<h3>Paginas XSLT disponibles en el servidor:"; // +  crear la lista
-
+            "<h3>Paginas XSLT disponibles en los servidores:</h3>" +
+            "<h1>Local Server</h1>" +
+            "<h3>"; // +  crear la lista
 
     /**
      * This creates a new Instance of the database so we can later on connect to it
@@ -106,14 +107,14 @@ public class XSLTController extends ResourceController {
         InternalServerErrorException localError = null;
         String toRet = null;
 
-        //Local get
+        //Local Get
         try {
             toRet = super.GET(id);
         } catch (InternalServerErrorException e){
             localError = e;
         }
 
-        //Webservice get
+        //WebService Get
         if(toRet == null) {
             toRet = serviceHandler.getXSLT(id);
         }
@@ -135,14 +136,14 @@ public class XSLTController extends ResourceController {
         InternalServerErrorException localError = null;
         String toRet = null;
 
-        //Local get
+        //Local Get
         try {
             toRet = this.localGETXSD(id);
         } catch (InternalServerErrorException e){
             localError = e;
         }
 
-        //Webservice get
+        //WebService Get
         if(toRet == null) {
             toRet = serviceHandler.getXSDIdByXSLT(id);
         }
@@ -172,6 +173,20 @@ public class XSLTController extends ResourceController {
         return toRet;
     }
 
+    /**
+     * TODO doc
+     * @return
+     */
+    private String localList(){
+        StringBuilder sb = new StringBuilder("<br>");
+        List<String> ids = super.list();
+        for (String id : ids) {
+            sb.append(this.crearHiperLink(id)).append("<br>");
+        }
+        return sb.toString();
+
+    }
+    
     /**
      * Creates a URL
      * @param id THe if of the page to create the URL for
