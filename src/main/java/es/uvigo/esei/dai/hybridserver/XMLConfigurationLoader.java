@@ -64,13 +64,7 @@ public class XMLConfigurationLoader {
      */
     private Configuration loadWithDOM(Reader reader) throws Exception {
         // CREACION DEL SCHEMA PARA VALIDAR
-
-        //Factoria de Schemas
-        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-
-        //Schema de validacion
-        Schema schema = schemaFactory.newSchema(new File(xsdURL));
-
+        Schema schema = loadSchema();
         // PARSING Y VALIDACION DEL XML
 
         //Factoria de DocumentBuilders
@@ -84,6 +78,18 @@ public class XMLConfigurationLoader {
 
         Document parsedConfig = documentBuilder.parse(new InputSource(reader));
         return parseFromDocument(parsedConfig);
+    }
+
+    /**
+     * TODO DOC
+      * @return
+     * @throws Exception
+     */
+    private Schema loadSchema() throws Exception{
+        //Factoria de Schemas
+        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        //Schema de validacion
+        return schemaFactory.newSchema(new File(xsdURL));
     }
 
     /**
