@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * TODO Implement & correct current docuemntation if needed
+ * This takes care of Handling everything related to the Services/Servers
  */
 public class ServiceHandler {
 
@@ -25,11 +25,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO OC
-     *
-     * @param resource
-     * @param id
-     * @return
+     * This function gives you a [something] based on the provided resource and UUID
+     * @param resource The kind of resource you want to locate
+     * @param id The UUID of the resource you want to locate
+     * @return Returns the [something] you were trying to look for or null of anything went wrong
      */
     public String get(String resource, String id) {
         String toRet = null;
@@ -50,12 +49,13 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO DOC
+     * This function takes care of calling the corresponding getter based on the resource type and service/server we are in
      *
-     * @param hss
-     * @param resource
-     * @param id
-     * @return
+     * @param hss The current Server/Service we are at or soliciting the resource from
+     * @param resource The kind of resource we want to locate
+     * @param id The UUID of the resource we want to locate
+     * @return Returns the [something] you were trying to look for or null of anything went wrong
+     * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
     private String serviceGet(HybridServerService hss, String resource, String id) throws InternalServerErrorException {
         String toRet;
@@ -103,10 +103,10 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO DOC
-     *
-     * @param resource
-     * @return
+     * This function creates a list with all the available [elements] from a specified type for all the available servers
+     * If a server is down, the list will be null
+     * @param resource Element type
+     * @return A map with a list of elements from a specified resource per server/service available
      */
     public Map<String, List<String>> list(String resource) {
         Map<String, List<String>> toRet = new HashMap<>();
@@ -125,12 +125,12 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO DOC
+     * This function creates a list with all the available [elements] from a selected type and from a selected server/service
      *
-     * @param resource
-     * @param hss
-     * @param address
-     * @return
+     * @param resource The type of [element] we want to create the list for
+     * @param hss The server/service we want to create the list for
+     * @param address address to access the server/service
+     * @return A list with the [elements] from service/server hyperlinked
      */
     private List<String> listWithLink(String resource, HybridServerService hss, String address) {
         List<String> toRet = new ArrayList<>();
@@ -142,10 +142,11 @@ public class ServiceHandler {
     }
 
     /**
-     * TODO DOC
-     * @param resource
-     * @param hss
-     * @return
+     * This functions gives a list with all the elements from a said resource type from the current server/service
+     * @param resource The resource type we want to list the services to
+     * @param hss The service/server we want to list the elements from
+     * @return Returns a list with all the available elements from a said type and from the provided server, or null if anything went wrong
+     * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
     private List<String> serviceList(String resource, HybridServerService hss) {
         List<String> toRet;
