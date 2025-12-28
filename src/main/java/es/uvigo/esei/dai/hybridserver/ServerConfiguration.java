@@ -124,7 +124,7 @@ public class ServerConfiguration {
     }
 
     /**
-     * Getter that gives you the server's HTTP address (a.k.a the URL)
+     * Getter that gives you the server's HTTP address (a.k.a. the URL)
      *
      * @return httpAddress The server's HTTP Address
      */

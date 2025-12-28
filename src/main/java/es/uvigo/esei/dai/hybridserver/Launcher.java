@@ -117,9 +117,9 @@ public class Launcher {
 
 }
 
-/**
- * Para WebServices hay que lanzar la aplicacion tantas veces como servidores queramos, con las configuraciones correspondientes
+/*
+ * Para WebServices hay que lanzar la aplicación tantas veces como servidores queramos, con las configuraciones correspondientes
  * mvn exec:java -D"exec.args='configuration.xml'"
  * curl -X DELETE url
- * curl -X POST -H cabezera de content type -dcontenido url
+ * curl -X POST -H cabecera de content type -dcontenido url
  */
