@@ -4,16 +4,12 @@ import es.uvigo.esei.dai.hybridserver.dao.htmldao.DBHTMLDAO;
 import es.uvigo.esei.dai.hybridserver.http.MIME;
 import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
-import java.util.List;
-import java.util.Map;
-
 /**
  * Created.
  * Class that implements a controller for HTML resources.
  */
 public class HTMLController extends ResourceController {
 
-    private final ServiceHandler serviceHandler;
     private static final String DELETE_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>DELETE</title></head><body>" +
             "<h3>Se ha borrado la pagina HTML con ID: "; // + id
@@ -32,88 +28,11 @@ public class HTMLController extends ResourceController {
      * @param url  url of where the database is located to
      * @param user username to access the database
      * @param pass password to access the database
+     * @param serviceHandler the serviceHandler for webservices
      */
     public HTMLController(String url, String user, String pass, ServiceHandler serviceHandler) {
-        super.dao = new DBHTMLDAO(url, user, pass);
-        this.serviceHandler = serviceHandler;
-    }
-
-    /**
-     * This gets the response page after a POST request was performed properly
-     *
-     * @param id The id of the response page
-     * @return returns a new String with the code of the response page
-     */
-    @Override
-    public String getPostResponsePage(String id) {
-        return POST_PAGE_START + crearHiperLink("html",id) + PAGE_ENDING;
-    }
-
-    /**
-     * This gets the response page after a DELETE request was performed properly
-     *
-     * @param id the id of the response page
-     * @return Returns a new String with the code of the response page
-     */
-    @Override
-    public String getDeleteResponsePage(String id) {
-        return DELETE_PAGE_START + id + PAGE_ENDING;
-    }
-
-    /**
-     * This creates a page where the user can see all the available pages they can go to
-     *
-     * @return Returns a new String with the code of the response page linking all the available pages
-     */
-    @Override
-    public String GETListResponsePage() {
-        StringBuilder sb = new StringBuilder();
-        //Local List
-        sb.append(super.localList("html"));
-        // WebService List
-        Map<String, List<String>> serverPages = serviceHandler.listHTML();
-        sb.append(super.buildRemoteLists(serverPages));
-        return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
-    }
-
-    /**
-     * Gets the selected element given by the provided ID
-     *
-     * @param id The uuid of the element to obtain
-     * @return toRet Return whether the action was executed properly or if something failed
-     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
-     */
-    @Override
-    public String GET(String id) throws InternalServerErrorException {
-        InternalServerErrorException localError = null;
-        String toRet = null;
-
-        //Local Get
-        try {
-            toRet = super.GET(id);
-        } catch (InternalServerErrorException e) {
-            localError = e;
-        }
-
-        //WebService Get
-        if (toRet == null) {
-            toRet = serviceHandler.getHTML(id);
-        }
-
-        //If page not found and local error happened, throw the exception
-        if (toRet == null && localError != null) throw localError;
-        // If no local error, return the page OR null
-        return toRet;
-    }
-
-    /**
-     * Returns the corresponding MIME type
-     *
-     * @return the MIME type
-     */
-    @Override
-    public String getMIME() {
-        return MIME.TEXT_HTML.getMime();
+        super(new DBHTMLDAO(url, user, pass), serviceHandler,MIME.TEXT_HTML,"html"
+                ,DELETE_PAGE_START,POST_PAGE_START, LIST_PAGE_START);
     }
 
 }

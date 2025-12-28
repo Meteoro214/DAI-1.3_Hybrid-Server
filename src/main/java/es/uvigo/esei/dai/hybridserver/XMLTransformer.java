@@ -1,5 +1,6 @@
-package es.uvigo.esei.dai.hybridserver.controller;
+package es.uvigo.esei.dai.hybridserver;
 
+import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -44,7 +45,6 @@ public class XMLTransformer {
         SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
 
         //Schema de validacion
-        Schema schema;
         try (StringReader reader = new StringReader(xsd)) {
             return schemaFactory.newSchema(new StreamSource(reader));
         }

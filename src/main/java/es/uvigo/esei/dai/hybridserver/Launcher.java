@@ -118,18 +118,7 @@ public class Launcher {
 }
 
 /**
- * TODO
- * Carga y validacion de la configuracion
- * Conversion de los XML con XSLT y verificacion con XSD
- * Mejorar codigo duplicado?
- */
-
-/**
- * TODO meter aqui chuletas
- * Las DB las dan ellos alli (borrame)
- * <p>
  * Para WebServices hay que lanzar la aplicacion tantas veces como servidores queramos, con las configuraciones correspondientes
- * <p>
  * mvn exec:java -D"exec.args='configuration.xml'"
  * curl -X DELETE url
  * curl -X POST -H cabezera de content type -dcontenido url

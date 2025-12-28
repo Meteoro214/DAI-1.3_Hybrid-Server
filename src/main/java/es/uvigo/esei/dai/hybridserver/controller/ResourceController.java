@@ -2,6 +2,8 @@ package es.uvigo.esei.dai.hybridserver.controller;
 
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+import es.uvigo.esei.dai.hybridserver.http.MIME;
+import es.uvigo.esei.dai.hybridserver.webservice.ServiceHandler;
 
 import java.util.List;
 import java.util.Map;
@@ -11,7 +13,6 @@ import java.util.Map;
  */
 public abstract class ResourceController {
 
-    protected DAO dao;
     private static final String DEFAULT_PAGE = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Bienvenida</title></head><body>" +
             "<h1>Hybrid Server</h1><br>" +
@@ -19,13 +20,33 @@ public abstract class ResourceController {
             "<h3>Desarrollado por:<br>" +
             "Daniel Fabián Rodríguez Lorenzo<br>" +
             "Tatiana María Quintas Rodríguez<br>" +
-            "<br><br><a href=\"/html\">Listado de Paginas</a>" +
+            "<br><br><a href=\"/html\">Listado de Paginas HTML</a>" +
+            "<br><br><a href=\"/xml\">Listado de Paginas XML</a>" +
+            "<br><br><a href=\"/xsd\">Listado de Paginas XSD</a>" +
+            "<br><br><a href=\"/xslt\">Listado de Paginas XSLT</a>" +
             "</h3></body></html>";
     private static final String ERROR_PAGE_START = "<!DOCTYPE html><html><head><meta charset='UTF-8'>" +
             "<title>Error</title></head><body>" +
             "<h3>Se ha producido un error con código de error: "; //error code
     protected static final String PAGE_ENDING = "</h3></body></html>";
+    protected final DAO dao;
+    protected final ServiceHandler serviceHandler;
+    protected final MIME mimeType;
+    protected final String resourceName;
+    protected final String DELETE_PAGE_START;
+    protected final String POST_PAGE_START;
+    protected final String LIST_PAGE_START;
 
+    protected ResourceController(DAO dao, ServiceHandler serviceHandler, MIME mimeType, String resourceName
+            , String DELETE_PAGE_START, String POST_PAGE_START, String LIST_PAGE_START) {
+        this.dao = dao;
+        this.mimeType = mimeType;
+        this.serviceHandler = serviceHandler;
+        this.resourceName = resourceName;
+        this.DELETE_PAGE_START = DELETE_PAGE_START;
+        this.POST_PAGE_START = POST_PAGE_START;
+        this.LIST_PAGE_START = LIST_PAGE_START;
+    }
 
     /**
      * Creates the content and adds it to the dao
@@ -51,7 +72,7 @@ public abstract class ResourceController {
      * @return toRet Return whether the action was executed properly or if something failed
      * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
      */
-    public String GET(String id) throws InternalServerErrorException {
+    protected String localGET(String id) throws InternalServerErrorException {
         String toRet;
         try {
             toRet = this.dao.get(id);
@@ -62,6 +83,33 @@ public abstract class ResourceController {
         }
         return toRet;
     }
+
+    /**
+     * Gets the selected element given by the provided ID
+     *
+     * @param id The uuid of the element to obtain
+     * @return toRet Return whether the action was executed properly or if something failed
+     * @throws InternalServerErrorException in case something goes wrong so it goes KABOOM
+     */
+    public String GET(String id) throws InternalServerErrorException {
+        InternalServerErrorException localError = null;
+        String toRet = null;
+        //Local Get
+        try {
+            toRet = this.localGET(id);
+        } catch (InternalServerErrorException e) {
+            localError = e;
+        }
+        //WebService Get
+        if (toRet == null) {
+            toRet = serviceHandler.get(resourceName,id);
+        }
+        //If page not found and local error happened, throw the exception
+        if (toRet == null && localError != null) throw localError;
+        // If no local error, return the page OR null
+        return toRet;
+    }
+
 
     /**
      * Deletes the selected element given by the provided ID
@@ -123,7 +171,9 @@ public abstract class ResourceController {
      * @param id The id of the response page
      * @return returns a new String with the code of the response page
      */
-    abstract public String getPostResponsePage(String id);
+    public String getPostResponsePage(String id) {
+        return POST_PAGE_START + crearHiperLink(id) + PAGE_ENDING;
+    }
 
     /**
      * This gets the response page after a DELETE request was performed properly
@@ -131,33 +181,43 @@ public abstract class ResourceController {
      * @param id the id of the response page
      * @return Returns a new String with the code of the response page
      */
-    abstract public String getDeleteResponsePage(String id);
+    public String getDeleteResponsePage(String id) {
+        return DELETE_PAGE_START + id + PAGE_ENDING;
+    }
 
     /**
      * This creates a page where the user can see all the available pages they can go to
      *
      * @return Returns a new String with the code of the response page linking all the available pages
      */
-    abstract public String GETListResponsePage();
+    public String GETListResponsePage(){
+        StringBuilder sb = new StringBuilder();
+        //Local List
+        sb.append(this.buildLocalList());
+        // WebService List
+        Map<String, List<String>> serverPages = serviceHandler.list(resourceName);
+        sb.append(this.buildRemoteLists(serverPages));
+        return LIST_PAGE_START + sb.toString() + PAGE_ENDING;
+    }
 
     /**
      * This function creates a list of URLs from a said resource
-     * @param resource Name of the file/resource
+     *
      * @return A formatted HTML code listing all the available files on the said resource (local)
      */
-    protected String localList(String resource) {
+    protected String buildLocalList() {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = this.list();
         for (String id : ids) {
-            sb.append(this.crearHiperLink(resource,id)).append("<br>");
+            sb.append(this.crearHiperLink(id)).append("<br>");
         }
         return sb.toString();
-
     }
 
     /**
      * This function creates a list of all the URLs available from all the servers
      * The list will also indicate if a server is down (could not connect to it) or if the server has currently no available pages
+     *
      * @param serverPages A map containing all the pages available for each server
      * @return A formatted HTML code listing all the available pages from each server
      */
@@ -188,12 +248,11 @@ public abstract class ResourceController {
     /**
      * Creates a URL
      *
-     * @param resource name of the file/resource
      * @param id The UUID of the page to create the URL for
      * @return A new String containing the page's hyperlinked URL
      */
-    protected String crearHiperLink(String resource,String id) {
-        return "<a href=\""+resource+"?uuid=" + id + "\">" + id + "</a>";
+    protected String crearHiperLink(String id) {
+        return "<a href=\"" + resourceName + "?uuid=" + id + "\">" + id + "</a>";
     }
 
     /**
@@ -201,5 +260,8 @@ public abstract class ResourceController {
      *
      * @return the MIME type
      */
-    abstract public String getMIME();
+    public String getMIME() {
+        return this.mimeType.getMime();
+    }
+
 }
