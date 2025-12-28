@@ -25,14 +25,14 @@ public class HTMLController extends ResourceController {
     /**
      * This creates a new Instance of the database so we can later on connect to it
      *
-     * @param url  url of where the database is located to
-     * @param user username to access the database
-     * @param pass password to access the database
+     * @param url            url of where the database is located to
+     * @param user           username to access the database
+     * @param pass           password to access the database
      * @param serviceHandler the serviceHandler for webservices
      */
     public HTMLController(String url, String user, String pass, ServiceHandler serviceHandler) {
-        super(new DBHTMLDAO(url, user, pass), serviceHandler,MIME.TEXT_HTML,"html"
-                ,DELETE_PAGE_START,POST_PAGE_START, LIST_PAGE_START);
+        super(new DBHTMLDAO(url, user, pass), serviceHandler, MIME.TEXT_HTML, "html"
+                , DELETE_PAGE_START, POST_PAGE_START, LIST_PAGE_START);
     }
 
 }
