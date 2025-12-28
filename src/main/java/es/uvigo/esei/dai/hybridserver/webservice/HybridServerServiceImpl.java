@@ -54,7 +54,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     * This function gives you a list with all the available XML's giving you its UUIDs
+     * This function gives you a list with all the available XMLs giving you its UUIDs
      * @return A list with the UUID's from all the available XML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
@@ -70,7 +70,7 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     * This function gives you a list with all the available XSD's by giving you its UUIDs
+     * This function gives you a list with all the available XSDs by giving you its UUIDs
      * @return A list with the UUIDs from all the available XSD files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */

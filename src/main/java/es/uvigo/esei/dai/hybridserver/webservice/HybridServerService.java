@@ -7,40 +7,37 @@ import jakarta.jws.soap.SOAPBinding;
 import java.util.List;
 
 /**
- * TODO  document
+ * This interface defines the functions that are implemented in HybridServiceImpl, defining
+ * the main logic for the services
  */
 @WebService
 @SOAPBinding(style = SOAPBinding.Style.RPC)
 public interface HybridServerService {
 
     /**
-     * This function gives you a list with all the HTML's available
-     *
-     * @return Returns a list with all the HTML's available
+     * This function gives you a list with all the available HTML's giving you its UUIDs
+     * @return A list with the UUID's from all the available HTML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listHTML() throws InternalServerErrorException;
 
     /**
-     * This function gives you a list with all the XML's available
-     *
-     * @return Returns a list with all the XML's available
+     * This function gives you a list with all the available XMLs giving you its UUIDs
+     * @return A list with the UUID's from all the available XML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXML() throws InternalServerErrorException;
 
     /**
-     * This functions gives you a list with all the XSD's available
-     *
-     * @return Returns a list with all the XSD's available
+     * This function gives you a list with all the available XSDs by giving you its UUIDs
+     * @return A list with the UUIDs from all the available XSD files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSD() throws InternalServerErrorException;
 
     /**
-     * This functions gives you a list with all the XSLT's available
-     *
-     * @return Returns a list with all the XSLT's available
+     * This function gives you a list with all the available XSLTs by giving you its UUIDs
+     * @return A list with the UUIDs from all the available XSLT files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     List<String> listXSLT() throws InternalServerErrorException;
@@ -48,38 +45,34 @@ public interface HybridServerService {
     //Si no existen da null los get
 
     /**
-     * This function takes care of giving the HTML code from the specified id
-     *
-     * @param id
-     * @return
+     * This function gives you the HTML file based on the provided UUID (id)
+     * @param id UUID of the HTML file you want to access to
+     * @return The HTML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getHTML(String id) throws InternalServerErrorException;
 
 
     /**
-     * TODO
-     *
-     * @param id
-     * @return
+     * This function gives you the XML file based on the provided UUID (id)
+     * @param id UUID of the XML file you want access to
+     * @return The XML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXML(String id) throws InternalServerErrorException;
 
     /**
-     * TODO
-     *
-     * @param id
-     * @return
+     * This function gives you the XSD file based on the provided UUID (id)
+     * @param id UUID of the XSD file you want access to
+     * @return The XSD file you want or null if the UUID provided does nto exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSD(String id) throws InternalServerErrorException;
 
     /**
-     * TODO
-     *
-     * @param id
-     * @return
+     * This function gives you the XSLT file based on the provided UUID (id)
+     * @param id UUID of the XSLT file you want access to
+     * @return The XSLT file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSLT(String id) throws InternalServerErrorException;
@@ -87,10 +80,9 @@ public interface HybridServerService {
     /*UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
 
     /**
-     * TODO
-     *
-     * @param id
-     * @return
+     * This function gives you the XSD's UUID associated to the XSLT you are looking for
+     * @param id UUID of the XSLT
+     * @return The UUID from the assigned XSD or null of the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     String getXSDIdByXSLT(String id) throws InternalServerErrorException;
