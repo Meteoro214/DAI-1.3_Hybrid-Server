@@ -84,7 +84,16 @@ public class HybridServer implements AutoCloseable {
     }
 
     /**
-     * TODO DOC
+     * This function takes care of configuring the server with the default configuration
+     * This also takes care of loading all the different controllers that take care of the following logic:
+     *  - [Element] logic
+     *      - HTML
+     *      - XML
+     *      - XSD
+     *      - XSLT
+     *  - Server/Service logic
+     *      - Services/Servers
+     *      - Thread pool to avoid going ka-boom for too many requests
      */
     public void configurar() {
         executor = Executors.newFixedThreadPool(this.configuration.getNumClients());

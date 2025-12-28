@@ -39,10 +39,10 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     * TODO DOC
-     * @param resource
-     * @return
-     * @throws InternalServerErrorException
+     * This function gives the corresponding DAO for the corresponding element we are going to take care of
+     * @param resource The [element] type
+     * @return Returns the dao corresponding to the [element]'s type or null if something goes wrong
+     * @throws InternalServerErrorException Before something goes ka-put we go ka-boom
      */
     private DAO getDAO(String resource) throws InternalServerErrorException{
         DAO dao;
@@ -66,11 +66,11 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     * TODO DOc
+     * This function takes care of returning all the available UUID's for a said [element] type
      *
-     * @param resource
-     * @return
-     * @throws InternalServerErrorException
+     * @param resource The [element] type
+     * @return A list with all the UUID's from a said [element] type
+     * @throws InternalServerErrorException Before something goes ka-put we go ka-boom
      */
     private String[] list(String resource) throws InternalServerErrorException {
         DAO dao = getDAO(resource);
@@ -128,11 +128,11 @@ public class HybridServerServiceImpl implements HybridServerService {
     }
 
     /**
-     * TODO DOC
-     * @param resource
-     * @param id
-     * @return
-     * @throws InternalServerErrorException
+     * This function takes care of providing an element
+     * @param resource The [element] type
+     * @param id The element's UUID
+     * @return The contents from the elements we are looking for or null if anything goes wrong (a.k.a. does not exist)
+     * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
     private String get(String resource, String id) throws InternalServerErrorException {
         DAO dao = getDAO(resource);
