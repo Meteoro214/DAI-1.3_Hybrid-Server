@@ -143,9 +143,9 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO DOC
+     * This function takes care of processing the GET requests
      *
-     * @param controller
+     * @param controller Controller that takes care of the internal logic
      */
     private void procesarGET(ResourceController controller) {
         if (request.getResourceParameters().isEmpty()) {
@@ -206,9 +206,9 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO DOC
+     * This function takes care of processing the POST requests
      *
-     * @param controller
+     * @param controller Controller that takes care of the internal logic
      */
     private void procesarPOST(ResourceController controller, String resource) {
         String content = request.getResourceParameters().get(resource);
@@ -248,9 +248,9 @@ public class ServiceThread implements Runnable {
     }
 
     /**
-     * TODO DOC
+     * This function takes care of processing the DELETE requests
      *
-     * @param controller
+     * @param controller Controller that takes care of the internal logic
      */
     private void procesarDELETE(ResourceController controller) {
         String uuid = request.getResourceParameters().get(("uuid"));
@@ -304,8 +304,8 @@ public class ServiceThread implements Runnable {
      * This function takes care of the validation of the XML (via the corresponding XSD) and converts it to and HTML file via the corresponding XSLT
      *
      * @param xml  The XML to convert
-     * @param xsd  got knows
-     * @param xslt god fuckign knows
+     * @param xsd  The XSD to validate the XML from
+     * @param xslt The XSLT that will take care of converting the damn XML
      *
      */
     private void transformarXML(String xml, String xslt, String xsd) {
