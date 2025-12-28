@@ -45,6 +45,7 @@ public class XSLTController extends ResourceController {
      * @return returns whether the action was done properly or not
      * @throws InternalServerErrorException in case something goes boom
      */
+    @Deprecated
     @Override
     public String POST(String contenido) throws InternalServerErrorException {
         throw new InternalServerErrorException();

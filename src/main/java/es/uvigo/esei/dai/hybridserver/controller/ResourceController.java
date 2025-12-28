@@ -189,7 +189,7 @@ public abstract class ResourceController {
      *
      * @return Returns a new String with the code of the response page linking all the available pages
      */
-    public String GETListResponsePage(){
+    public String GETListResponsePage() throws InternalServerErrorException {
         StringBuilder sb = new StringBuilder();
         //Local List
         sb.append(this.buildLocalList());
@@ -204,7 +204,7 @@ public abstract class ResourceController {
      *
      * @return A formatted HTML code listing all the available files on the said resource (local)
      */
-    protected String buildLocalList() {
+    protected String buildLocalList() throws InternalServerErrorException {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = this.list();
         for (String id : ids) {

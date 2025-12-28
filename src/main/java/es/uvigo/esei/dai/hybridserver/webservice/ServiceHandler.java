@@ -112,7 +112,7 @@ public class ServiceHandler {
      * @param resource Element type
      * @return A map with a list of elements from a specified resource per server/service available
      */
-    public Map<String, List<String>> list(String resource) {
+    public Map<String, List<String>> list(String resource) throws InternalServerErrorException {
         Map<String, List<String>> toRet = new HashMap<>();
         HybridServerService hss;
         for (ServerConfiguration server : servers) {
@@ -136,7 +136,7 @@ public class ServiceHandler {
      * @param address address to access the server/service
      * @return A list with the [elements] from service/server hyperlinked
      */
-    private List<String> listWithLink(String resource, HybridServerService hss, String address) {
+    private List<String> listWithLink(String resource, HybridServerService hss, String address) throws InternalServerErrorException {
         List<String> toRet = new ArrayList<>();
         List<String> uuids = this.serviceList(resource,hss);
         for (String uuid : uuids) {
@@ -152,7 +152,7 @@ public class ServiceHandler {
      * @return Returns a list with all the available elements from a said type and from the provided server, or null if anything went wrong
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
-    private List<String> serviceList(String resource, HybridServerService hss) {
+    private List<String> serviceList(String resource, HybridServerService hss) throws InternalServerErrorException {
         String[] toRet;
         switch (resource) {
             case "html":

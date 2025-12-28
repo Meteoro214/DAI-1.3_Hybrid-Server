@@ -99,7 +99,7 @@ public class ServiceThread implements Runnable {
      * If the resource is an XML or any other kind of file it wil send a ba request answer
      * as we are not allowed to tamper with XML/other files
      */
-    private void GET() {
+    private void GET() throws InternalServerErrorException {
         switch (request.getResourceName()) {
             case "":
                 crearResponseDefault();
@@ -147,7 +147,7 @@ public class ServiceThread implements Runnable {
      *
      * @param controller Controller that takes care of the internal logic
      */
-    private void procesarGET(ResourceController controller) {
+    private void procesarGET(ResourceController controller) throws InternalServerErrorException {
         if (request.getResourceParameters().isEmpty()) {
             crearResponseGETList(controller);
         } else {
@@ -210,7 +210,7 @@ public class ServiceThread implements Runnable {
      *
      * @param controller Controller that takes care of the internal logic
      */
-    private void procesarPOST(ResourceController controller, String resource) {
+    private void procesarPOST(ResourceController controller, String resource) throws InternalServerErrorException {
         String content = request.getResourceParameters().get(resource);
         if (content == null) {
             crearResponseError(HTTPResponseStatus.S400);
@@ -227,7 +227,7 @@ public class ServiceThread implements Runnable {
      * Error 404 if the element we try to delete does not exist
      * Error 400 if the element we are trying to delete is void or is an XML/other kind of file
      */
-    private void DELETE() {
+    private void DELETE() throws InternalServerErrorException {
         switch (request.getResourceName()) {
             case "html":
                 procesarDELETE(htmlController);
@@ -252,7 +252,7 @@ public class ServiceThread implements Runnable {
      *
      * @param controller Controller that takes care of the internal logic
      */
-    private void procesarDELETE(ResourceController controller) {
+    private void procesarDELETE(ResourceController controller) throws InternalServerErrorException {
         String uuid = request.getResourceParameters().get(("uuid"));
         if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
         else {
@@ -276,7 +276,7 @@ public class ServiceThread implements Runnable {
      * @param content  The content to process
      * @param xsltUuid The XSLT's uuid
      */
-    private void procesarXMLconXSLT(String content, String xsltUuid) {
+    private void procesarXMLconXSLT(String content, String xsltUuid) throws InternalServerErrorException {
         //Recuperar el XSLT
         String xslt = xsltController.GET(xsltUuid);
         if (xslt == null) { //No existe el XSLT
@@ -356,7 +356,7 @@ public class ServiceThread implements Runnable {
      * This function creates the corresponding HTTPResponse for the GET method (get list edition)
      * This will be executed only when the get list process has worked properly, giving an OK response
      */
-    private void crearResponseGETList(ResourceController controller) {
+    private void crearResponseGETList(ResourceController controller) throws InternalServerErrorException {
         response = new HTTPResponse();
         this.crearDefaultHeaders(HTTPResponseStatus.S200);
         response.putParameter(HTTPHeaders.CONTENT_TYPE.getHeader(), MIME.TEXT_HTML.getMime());
