@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
 import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import es.uvigo.esei.dai.hybridserver.dao.htmldao.*;
 import es.uvigo.esei.dai.hybridserver.dao.xmldao.*;
@@ -11,7 +12,7 @@ import jakarta.jws.WebService;
 import java.util.List;
 
 /**
- *  This functions implements all the functions from the HybridServerService Interface
+ * This functions implements all the functions from the HybridServerService Interface
  */
 @WebService(endpointInterface = "es.uvigo.esei.dai.hybridserver.webservice.HybridServerService",
         targetNamespace = "http://hybridserver.dai.esei.uvigo.es/"
@@ -25,7 +26,8 @@ public class HybridServerServiceImpl implements HybridServerService {
 
     /**
      * Constructor function that creates a new Service Implementation
-     * @param url URL of the service
+     *
+     * @param url  URL of the service
      * @param user User of the service
      * @param pass Password of the service
      */
@@ -36,149 +38,166 @@ public class HybridServerServiceImpl implements HybridServerService {
         this.xsltdao = new DBXSLTDAO(url, user, pass);
     }
 
+    /**
+     * TODO DOC
+     * @param resource
+     * @return
+     * @throws InternalServerErrorException
+     */
+    private DAO getDAO(String resource) throws InternalServerErrorException{
+        DAO dao;
+        switch (resource) {
+            case "html":
+                dao = this.htmldao;
+                break;
+            case "xml":
+                dao = this.xmldao;
+                break;
+            case "xsd":
+                dao = this.xsddao;
+                break;
+            case "xslt":
+                dao = this.xsltdao;
+                break;
+            default:
+                throw new InternalServerErrorException();
+        }
+        return dao;
+    }
+
+    /**
+     * TODO DOc
+     *
+     * @param resource
+     * @return
+     * @throws InternalServerErrorException
+     */
+    private List<String> list(String resource) throws InternalServerErrorException {
+        DAO dao = getDAO(resource);
+        List<String> toRet;
+        try {
+            toRet = dao.listUUID();
+        } catch (RuntimeException e) {
+            throw new InternalServerErrorException();
+        }
+        return toRet;
+    }
 
     /**
      * This function gives you a list with all the available HTML's giving you its UUIDs
+     *
      * @return A list with the UUID's from all the available HTML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listHTML() throws InternalServerErrorException {
-        List<String> toRet;
-        try {
-            toRet = this.htmldao.listUUID();
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        }
-        return toRet;
+        return this.list("html");
     }
 
     /**
      * This function gives you a list with all the available XMLs giving you its UUIDs
+     *
      * @return A list with the UUID's from all the available XML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXML() throws InternalServerErrorException {
-        List<String> toRet;
-        try {
-            toRet = this.xmldao.listUUID();
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        }
-        return toRet;
+        return this.list("xml");
     }
 
     /**
      * This function gives you a list with all the available XSDs by giving you its UUIDs
+     *
      * @return A list with the UUIDs from all the available XSD files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSD() throws InternalServerErrorException {
-        List<String> toRet;
-        try {
-            toRet = this.xsddao.listUUID();
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        }
-        return toRet;
+        return this.list("xsd");
     }
 
     /**
      * This function gives you a list with all the available XSLTs by giving you its UUIDs
+     *
      * @return A list with the UUIDs from all the available XSLT files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public List<String> listXSLT() throws InternalServerErrorException {
-        List<String> toRet;
+        return this.list("xslt");
+    }
+
+    /**
+     * TODO DOC
+     * @param resource
+     * @param id
+     * @return
+     * @throws InternalServerErrorException
+     */
+    private String get(String resource, String id) throws InternalServerErrorException {
+        DAO dao = getDAO(resource);
+        String toRet;
         try {
-            toRet = this.xsltdao.listUUID();
+            toRet = dao.get(id);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
+        } catch (PageNotFoundException e) {
+            toRet = null;
         }
         return toRet;
     }
 
     /**
      * This function gives you the HTML file based on the provided UUID (id)
+     *
      * @param id UUID of the HTML file you want to access to
      * @return The HTML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getHTML(String id) throws InternalServerErrorException {
-        String toRet;
-        try {
-            toRet = this.htmldao.get(id);
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
-        }
-        return toRet;
+        return this.get("html", id);
     }
 
     /**
      * This function gives you the XML file based on the provided UUID (id)
+     *
      * @param id UUID of the XML file you want access to
      * @return The XML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXML(String id) throws InternalServerErrorException {
-        String toRet;
-        try {
-            toRet = this.xmldao.get(id);
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
-        }
-        return toRet;
+        return this.get("xml", id);
     }
 
     /**
      * This function gives you the XSD file based on the provided UUID (id)
+     *
      * @param id UUID of the XSD file you want access to
      * @return The XSD file you want or null if the UUID provided does nto exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXSD(String id) throws InternalServerErrorException {
-        String toRet;
-        try {
-            toRet = this.xsddao.get(id);
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
-        }
-        return toRet;
+        return this.get("xsd", id);
     }
 
     /**
      * This function gives you the XSLT file based on the provided UUID (id)
+     *
      * @param id UUID of the XSLT file you want access to
      * @return The XSLT file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
     public String getXSLT(String id) throws InternalServerErrorException {
-        String toRet;
-        try {
-            toRet = this.xsltdao.get(id);
-        } catch (RuntimeException e) {
-            throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
-        }
-        return toRet;
+        return this.get("xslt", id);
     }
 
     /**
      * This function gives you the XSD's UUID associated to the XSLT you are looking for
+     *
      * @param id UUID of the XSLT
      * @return The UUID from the assigned XSD or null of the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
