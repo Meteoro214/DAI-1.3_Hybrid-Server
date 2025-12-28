@@ -110,7 +110,6 @@ public abstract class ResourceController {
         return toRet;
     }
 
-
     /**
      * Deletes the selected element given by the provided ID
      *
