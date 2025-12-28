@@ -1,8 +1,8 @@
 package es.uvigo.esei.dai.hybridserver.parsing;
 
 import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.parsing.dom.DOMParser;
 import org.w3c.dom.Document;
-import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import javax.xml.XMLConstants;
@@ -37,7 +37,8 @@ public class ParsingUtils {
 
     /**
      * TODO DOC
-      * @param reader
+     *
+     * @param reader
      * @param xsdURL
      * @return
      * @throws ParserConfigurationException

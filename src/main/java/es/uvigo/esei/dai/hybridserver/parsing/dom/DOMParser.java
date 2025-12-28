@@ -1,4 +1,4 @@
-package es.uvigo.esei.dai.hybridserver.parsing;
+package es.uvigo.esei.dai.hybridserver.parsing.dom;
 
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
@@ -26,7 +26,8 @@ public class DOMParser {
 
         //Builder de Document
         DocumentBuilder documentBuilder = builderFactory.newDocumentBuilder();
-
+        //NECESARIO, por defecto el parser devuelve un arbol aunque no cumpla el schema
+        documentBuilder.setErrorHandler(new SimpleErrorHandler());
         //Parsea el documento
         return documentBuilder.parse(new InputSource(content));
     }
