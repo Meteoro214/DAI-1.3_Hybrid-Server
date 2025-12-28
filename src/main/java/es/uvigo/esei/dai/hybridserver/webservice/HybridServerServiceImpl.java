@@ -72,11 +72,11 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @return
      * @throws InternalServerErrorException
      */
-    private List<String> list(String resource) throws InternalServerErrorException {
+    private String[] list(String resource) throws InternalServerErrorException {
         DAO dao = getDAO(resource);
-        List<String> toRet;
+        String[] toRet;
         try {
-            toRet = dao.listUUID();
+            toRet = dao.listUUID().toArray(new String[0]);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         }
@@ -90,7 +90,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public List<String> listHTML() throws InternalServerErrorException {
+    public String[] listHTML() throws InternalServerErrorException {
         return this.list("html");
     }
 
@@ -101,7 +101,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public List<String> listXML() throws InternalServerErrorException {
+    public String[] listXML() throws InternalServerErrorException {
         return this.list("xml");
     }
 
@@ -112,7 +112,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public List<String> listXSD() throws InternalServerErrorException {
+    public String[] listXSD() throws InternalServerErrorException {
         return this.list("xsd");
     }
 
@@ -123,7 +123,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public List<String> listXSLT() throws InternalServerErrorException {
+    public String[] listXSLT() throws InternalServerErrorException {
         return this.list("xslt");
     }
 

@@ -11,37 +11,38 @@ import java.util.List;
  * the main logic for the services
  */
 @WebService
-//Necesita Style.DOCUMENT (el por defecto actual) sobre RPC para poder usar Listas
-@SOAPBinding(style = SOAPBinding.Style.DOCUMENT)
+@SOAPBinding(style = SOAPBinding.Style.RPC)
 public interface HybridServerService {
+
+    //No puede serializar listas
 
     /**
      * This function gives you a list with all the available HTML's giving you its UUIDs
      * @return A list with the UUID's from all the available HTML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    List<String> listHTML() throws InternalServerErrorException;
+    String[] listHTML() throws InternalServerErrorException;
 
     /**
      * This function gives you a list with all the available XMLs giving you its UUIDs
      * @return A list with the UUID's from all the available XML files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    List<String> listXML() throws InternalServerErrorException;
+    String[] listXML() throws InternalServerErrorException;
 
     /**
      * This function gives you a list with all the available XSDs by giving you its UUIDs
      * @return A list with the UUIDs from all the available XSD files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    List<String> listXSD() throws InternalServerErrorException;
+    String[] listXSD() throws InternalServerErrorException;
 
     /**
      * This function gives you a list with all the available XSLTs by giving you its UUIDs
      * @return A list with the UUIDs from all the available XSLT files
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    List<String> listXSLT() throws InternalServerErrorException;
+    String[] listXSLT() throws InternalServerErrorException;
 
     //Si no existen da null los get
 

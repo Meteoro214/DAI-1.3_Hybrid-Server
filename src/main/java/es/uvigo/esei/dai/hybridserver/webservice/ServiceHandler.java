@@ -148,7 +148,7 @@ public class ServiceHandler {
      * @return
      */
     private List<String> serviceList(String resource, HybridServerService hss) {
-        List<String> toRet;
+        String[] toRet;
         switch (resource) {
             case "html":
                 toRet = hss.listHTML();
@@ -165,7 +165,7 @@ public class ServiceHandler {
             default:
                 throw new InternalServerErrorException();
         }
-        return toRet;
+        return List.of(toRet);
     }
 
     /**
