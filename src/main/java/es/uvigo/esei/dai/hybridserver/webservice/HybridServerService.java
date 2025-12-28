@@ -88,6 +88,6 @@ public interface HybridServerService {
      * @return The UUID from the assigned XSD or null of the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    String getXSDIdByXSLT(String id) throws InternalServerErrorException;
+    String getXSDIdByXSLT(String id) throws InternalServerErrorException, PageNotFoundException;
 
 }

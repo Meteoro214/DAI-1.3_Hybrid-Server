@@ -97,7 +97,7 @@ public class ServiceHandler {
             if (hss != null) {
                 try {
                     toRet = hss.getXSDIdByXSLT(id);
-                } catch (InternalServerErrorException e) {
+                } catch (InternalServerErrorException | PageNotFoundException e) {
                     toRet = null;
                 }
                 if (toRet != null) break;
@@ -182,8 +182,9 @@ public class ServiceHandler {
      * @return Returns a formatted hyperlink that will allow you to access the resource
      */
     private String crearHiperLink(String address, String resource, String id) {
-        return "<a href=" + address + resource + "?uuid=" + id + "\">" + id + "</a>";
+        return "<a href=\"" + address + resource + "?uuid=" + id + "\">" + id + "</a>";
     }
+
 
     /**
      * This function gives you a service based on the server's config

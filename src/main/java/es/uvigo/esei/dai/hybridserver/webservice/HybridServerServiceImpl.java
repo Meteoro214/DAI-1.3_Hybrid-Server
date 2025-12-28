@@ -201,14 +201,12 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public String getXSDIdByXSLT(String id) throws InternalServerErrorException {
+    public String getXSDIdByXSLT(String id) throws InternalServerErrorException,PageNotFoundException {
         String toRet;
         try {
             toRet = this.xsltdao.getXSD(id);
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
-        } catch (PageNotFoundException e) {
-            toRet = null;
         }
         return toRet;
     }
