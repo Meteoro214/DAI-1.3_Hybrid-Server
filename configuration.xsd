@@ -22,7 +22,7 @@
     </complexType>
 
     <simpleType name="port">
-        <restriction base="positiveInteger">
+        <restriction base="nonNegativeInteger">
             <minInclusive value="0"/>
             <maxInclusive value="65535"/>
             <!-- Cualquier puerto es valido -->
