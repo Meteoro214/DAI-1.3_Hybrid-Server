@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
 import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import jakarta.jws.WebService;
 import jakarta.jws.soap.SOAPBinding;
 
@@ -52,7 +53,7 @@ public interface HybridServerService {
      * @return The HTML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    String getHTML(String id) throws InternalServerErrorException;
+    String getHTML(String id) throws InternalServerErrorException, PageNotFoundException;
 
 
     /**
@@ -61,7 +62,7 @@ public interface HybridServerService {
      * @return The XML file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    String getXML(String id) throws InternalServerErrorException;
+    String getXML(String id) throws InternalServerErrorException, PageNotFoundException;
 
     /**
      * This function gives you the XSD file based on the provided UUID (id)
@@ -69,7 +70,7 @@ public interface HybridServerService {
      * @return The XSD file you want or null if the UUID provided does nto exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    String getXSD(String id) throws InternalServerErrorException;
+    String getXSD(String id) throws InternalServerErrorException, PageNotFoundException;
 
     /**
      * This function gives you the XSLT file based on the provided UUID (id)
@@ -77,7 +78,7 @@ public interface HybridServerService {
      * @return The XSLT file you want or null if the UUID provided does not exist
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
-    String getXSLT(String id) throws InternalServerErrorException;
+    String getXSLT(String id) throws InternalServerErrorException, PageNotFoundException;
 
     /*UUID del XSD asociado a un XSLT dado el UUID del XSLT.*/
 

@@ -9,8 +9,6 @@ import es.uvigo.esei.dai.hybridserver.dao.xsddao.*;
 import es.uvigo.esei.dai.hybridserver.dao.xsltdao.*;
 import jakarta.jws.WebService;
 
-import java.util.List;
-
 /**
  * This functions implements all the functions from the HybridServerService Interface
  */
@@ -134,7 +132,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @return The contents from the elements we are looking for or null if anything goes wrong (a.k.a. does not exist)
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
-    private String get(String resource, String id) throws InternalServerErrorException {
+    private String get(String resource, String id) throws InternalServerErrorException,PageNotFoundException {
         DAO dao = getDAO(resource);
         String toRet;
         try {
@@ -142,7 +140,7 @@ public class HybridServerServiceImpl implements HybridServerService {
         } catch (RuntimeException e) {
             throw new InternalServerErrorException();
         } catch (PageNotFoundException e) {
-            toRet = null;
+            throw e;
         }
         return toRet;
     }
@@ -155,7 +153,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public String getHTML(String id) throws InternalServerErrorException {
+    public String getHTML(String id) throws InternalServerErrorException, PageNotFoundException {
         return this.get("html", id);
     }
 
@@ -167,7 +165,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public String getXML(String id) throws InternalServerErrorException {
+    public String getXML(String id) throws InternalServerErrorException, PageNotFoundException {
         return this.get("xml", id);
     }
 
@@ -179,7 +177,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public String getXSD(String id) throws InternalServerErrorException {
+    public String getXSD(String id) throws InternalServerErrorException, PageNotFoundException {
         return this.get("xsd", id);
     }
 
@@ -191,7 +189,7 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException before it goes ka-put we go ka-boom
      */
     @Override
-    public String getXSLT(String id) throws InternalServerErrorException {
+    public String getXSLT(String id) throws InternalServerErrorException, PageNotFoundException {
         return this.get("xslt", id);
     }
 

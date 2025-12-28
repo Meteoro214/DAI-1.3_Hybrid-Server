@@ -2,6 +2,7 @@ package es.uvigo.esei.dai.hybridserver.webservice;
 
 import es.uvigo.esei.dai.hybridserver.ServerConfiguration;
 import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import jakarta.xml.ws.Service;
 import jakarta.xml.ws.WebServiceException;
 
@@ -59,6 +60,7 @@ public class ServiceHandler {
      */
     private String serviceGet(HybridServerService hss, String resource, String id) throws InternalServerErrorException {
         String toRet;
+        try{
         switch (resource) {
             case "html":
                 toRet = hss.getHTML(id);
@@ -74,6 +76,8 @@ public class ServiceHandler {
                 break;
             default:
                 throw new InternalServerErrorException();
+        }}catch(PageNotFoundException e){
+            toRet = null;
         }
         return toRet;
     }
