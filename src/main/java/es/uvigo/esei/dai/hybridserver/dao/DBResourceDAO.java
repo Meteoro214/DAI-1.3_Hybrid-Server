@@ -57,7 +57,7 @@ abstract public class DBResourceDAO implements DAO {
     @Override
     public void delete(String id) throws PageNotFoundException {
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM"+TABLE_NAME+" WHERE uuid = ?")) {
+            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM "+TABLE_NAME+" WHERE uuid = ?")) {
                 statement.setString(1, id);
                 int res = statement.executeUpdate();
                 //Retorna el número de filas afectadas
