@@ -1,6 +1,7 @@
 package es.uvigo.esei.dai.hybridserver;
 
 
+import es.uvigo.esei.dai.hybridserver.parsing.ParsingUtils;
 import es.uvigo.esei.dai.hybridserver.controller.*;
 import es.uvigo.esei.dai.hybridserver.http.*;
 
@@ -20,8 +21,6 @@ public class ServiceThread implements Runnable {
     private final XMLController xmlController;
     private final XSDController xsdController;
     private final XSLTController xsltController;
-    private final XMLTransformer xmlTransformer;
-
 
     /**
      * Created.
@@ -36,7 +35,6 @@ public class ServiceThread implements Runnable {
         this.xmlController = xmlController;
         this.xsdController = xsdController;
         this.xsltController = xsltController;
-        this.xmlTransformer = new XMLTransformer();
     }
 
     /**
@@ -102,29 +100,15 @@ public class ServiceThread implements Runnable {
      * as we are not allowed to tamper with XML/other files
      */
     private void GET() {
-        String uuid;
         switch (request.getResourceName()) {
             case "":
                 crearResponseDefault();
                 break;
             case "html":
-                if (request.getResourceParameters().isEmpty()) {
-                    crearResponseGETList(htmlController);
-                } else {
-                    uuid = request.getResourceParameters().get("uuid");
-                    if (uuid == null) {
-                        crearResponseError(HTTPResponseStatus.S400);
-                    } else {
-                        String content = htmlController.GET(uuid);
-                        if (content == null) {
-                            crearResponseError(HTTPResponseStatus.S404);
-                        } else {
-                            crearResponseGET(content, htmlController);
-                        }
-                    }
-                }
+                procesarGET(htmlController);
                 break;
             case "xml":
+                String uuid;
                 if (request.getResourceParameters().isEmpty()) {
                     crearResponseGETList(xmlController);
                 } else {
@@ -147,44 +131,38 @@ public class ServiceThread implements Runnable {
                 }
                 break;
             case "xsd":
-                if (request.getResourceParameters().isEmpty()) {
-                    crearResponseGETList(xsdController);
-                } else {
-                    uuid = request.getResourceParameters().get("uuid");
-                    if (uuid == null) {
-                        crearResponseError(HTTPResponseStatus.S400);
-                    } else {
-                        String content = xsdController.GET(uuid);
-                        if (content == null) {
-                            crearResponseError(HTTPResponseStatus.S404);
-                        } else {
-                            crearResponseGET(content, xsdController);
-                        }
-                    }
-                }
+                procesarGET(xsdController);
                 break;
             case "xslt":
-                if (request.getResourceParameters().isEmpty()) {
-                    crearResponseGETList(xsltController);
-                } else {
-                    uuid = request.getResourceParameters().get("uuid");
-                    if (uuid == null) {
-                        crearResponseError(HTTPResponseStatus.S400);
-                    } else {
-                        String content = xsltController.GET(uuid);
-                        if (content == null) {
-                            crearResponseError(HTTPResponseStatus.S404);
-                        } else {
-                            crearResponseGET(content, xsltController);
-                        }
-                    }
-                }
+                procesarGET(xsltController);
                 break;
             default:
                 crearResponseError(HTTPResponseStatus.S400);
                 break;
         }
+    }
 
+    /**
+     * TODO DOC
+     *
+     * @param controller
+     */
+    private void procesarGET(ResourceController controller) {
+        if (request.getResourceParameters().isEmpty()) {
+            crearResponseGETList(controller);
+        } else {
+            String uuid = request.getResourceParameters().get("uuid");
+            if (uuid == null) {
+                crearResponseError(HTTPResponseStatus.S400);
+            } else {
+                String content = controller.GET(uuid);
+                if (content == null) {
+                    crearResponseError(HTTPResponseStatus.S404);
+                } else {
+                    crearResponseGET(content, controller);
+                }
+            }
+        }
     }
 
     /**
@@ -196,38 +174,19 @@ public class ServiceThread implements Runnable {
      * @throws InternalServerErrorException In case something goes wrong
      */
     private void POST() throws InternalServerErrorException {
-        String content;
+
         switch (request.getResourceName()) {
             case "html":
-                content = request.getResourceParameters().get("html");
-                if (content == null) {
-                    crearResponseError(HTTPResponseStatus.S400);
-                } else {
-                    String id = htmlController.POST(content);
-                    crearResponsePOST(id, htmlController);
-                }
+                procesarPOST(htmlController, "html");
                 break;
             case "xml":
-                content = request.getResourceParameters().get("xml");
-                if (content == null) {
-                    crearResponseError(HTTPResponseStatus.S400);
-                } else {
-                    String id = xmlController.POST(content);
-                    crearResponsePOST(id, xmlController);
-                }
+                procesarPOST(xmlController, "xml");
                 break;
             case "xsd":
-                content = request.getResourceParameters().get("xsd");
-                if (content == null) {
-                    crearResponseError(HTTPResponseStatus.S400);
-                } else {
-                    String id = xsdController.POST(content);
-                    crearResponsePOST(id, xsdController);
-
-                }
+                procesarPOST(xsdController, "xsd");
                 break;
             case "xslt":
-                content = request.getResourceParameters().get("xslt");
+                String content = request.getResourceParameters().get("xslt");
                 String xsd = request.getResourceParameters().get("xsd");
                 if (content == null || xsd == null) {
                     crearResponseError(HTTPResponseStatus.S400);
@@ -247,6 +206,21 @@ public class ServiceThread implements Runnable {
     }
 
     /**
+     * TODO DOC
+     *
+     * @param controller
+     */
+    private void procesarPOST(ResourceController controller, String resource) {
+        String content = request.getResourceParameters().get(resource);
+        if (content == null) {
+            crearResponseError(HTTPResponseStatus.S400);
+        } else {
+            String id = controller.POST(content);
+            crearResponsePOST(id, controller);
+        }
+    }
+
+    /**
      * Created.
      * Creates the corresponding responses to the DELETE Method
      * Will generate the following responses if the following situations occur:
@@ -254,59 +228,40 @@ public class ServiceThread implements Runnable {
      * Error 400 if the element we are trying to delete is void or is an XML/other kind of file
      */
     private void DELETE() {
-        String uuid;
         switch (request.getResourceName()) {
             case "html":
-                uuid = request.getResourceParameters().get(("uuid"));
-                if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
-                else {
-                    boolean borrado = htmlController.DELETE(uuid);
-                    if (!borrado) {
-                        crearResponseError(HTTPResponseStatus.S404);
-                    } else {
-                        crearResponseDELETE(uuid, htmlController);
-                    }
-                }
+                procesarDELETE(htmlController);
                 break;
             case "xml":
-                uuid = request.getResourceParameters().get(("uuid"));
-                if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
-                else {
-                    boolean borrado = xmlController.DELETE(uuid);
-                    if (!borrado) {
-                        crearResponseError(HTTPResponseStatus.S404);
-                    } else {
-                        crearResponseDELETE(uuid, xmlController);
-                    }
-                }
+                procesarDELETE(xmlController);
                 break;
             case "xsd":
-                uuid = request.getResourceParameters().get(("uuid"));
-                if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
-                else {
-                    boolean borrado = xsdController.DELETE(uuid);
-                    if (!borrado) {
-                        crearResponseError(HTTPResponseStatus.S404);
-                    } else {
-                        crearResponseDELETE(uuid, xsdController);
-                    }
-                }
+                procesarDELETE(xsdController);
                 break;
             case "xslt":
-                uuid = request.getResourceParameters().get(("uuid"));
-                if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
-                else {
-                    boolean borrado = xsltController.DELETE(uuid);
-                    if (!borrado) {
-                        crearResponseError(HTTPResponseStatus.S404);
-                    } else {
-                        crearResponseDELETE(uuid, xsltController);
-                    }
-                }
+                procesarDELETE(xsltController);
                 break;
             default:
                 crearResponseError(HTTPResponseStatus.S400);
                 break;
+        }
+    }
+
+    /**
+     * TODO DOC
+     *
+     * @param controller
+     */
+    private void procesarDELETE(ResourceController controller) {
+        String uuid = request.getResourceParameters().get(("uuid"));
+        if (uuid == null) crearResponseError(HTTPResponseStatus.S400);
+        else {
+            boolean borrado = controller.DELETE(uuid);
+            if (!borrado) {
+                crearResponseError(HTTPResponseStatus.S404);
+            } else {
+                crearResponseDELETE(uuid, controller);
+            }
         }
     }
 
@@ -322,7 +277,6 @@ public class ServiceThread implements Runnable {
      * @param xsltUuid The XSLT's uuid
      */
     private void procesarXMLconXSLT(String content, String xsltUuid) {
-
         //Recuperar el XSLT
         String xslt = xsltController.GET(xsltUuid);
         if (xslt == null) { //No existe el XSLT
@@ -352,11 +306,12 @@ public class ServiceThread implements Runnable {
      * @param xml  The XML to convert
      * @param xsd  got knows
      * @param xslt god fuckign knows
-     * TODO do and add throws when implemented
+     *
      */
     private void transformarXML(String xml, String xslt, String xsd) {
         try {
-            String transformed = xmlTransformer.transform(xml, xslt, xsd);
+            //TODO reorganizar esto
+            String transformed = ParsingUtils.transform(xml, xslt, xsd);
             if (transformed != null) {
                 crearResponseGET(transformed, htmlController);
             } else {

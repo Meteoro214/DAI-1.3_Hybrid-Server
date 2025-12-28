@@ -17,6 +17,8 @@
  */
 package es.uvigo.esei.dai.hybridserver;
 
+import es.uvigo.esei.dai.hybridserver.parsing.DOMParser;
+import es.uvigo.esei.dai.hybridserver.parsing.ParsingUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -51,8 +53,23 @@ public class XMLConfigurationLoader {
      * @throws Exception before something goes ka-put we go ka-boom
      */
     public Configuration load(Reader reader) throws Exception {
-        //return this.loadWithSAX(reader);
+        return this.loadConf(reader);
+    }
+
+    /**
+     * TODO DOC
+     * @param reader
+     * @return
+     * @throws Exception
+     */
+    private Configuration loadConf(Reader reader) throws Exception {
+        //Using DOM
         return this.loadWithDOM(reader);
+
+        //Using SAX
+        // TODO
+
+
     }
 
     /**
@@ -62,33 +79,7 @@ public class XMLConfigurationLoader {
      * @throws Exception before something goes ka-put, we go ka-boom
      */
     private Configuration loadWithDOM(Reader reader) throws Exception {
-        // CREACION DEL SCHEMA PARA VALIDAR
-        Schema schema = loadSchema();
-        // PARSING Y VALIDACION DEL XML
-
-        //Factoria de DocumentBuilders
-        DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
-        builderFactory.setValidating(false); //Not needed, defaults to false
-        builderFactory.setNamespaceAware(true);
-        builderFactory.setSchema(schema);
-
-        //Builder de Document
-        DocumentBuilder documentBuilder = builderFactory.newDocumentBuilder();
-
-        Document parsedConfig = documentBuilder.parse(new InputSource(reader));
-        return parseFromDocument(parsedConfig);
-    }
-
-    /**
-     * This function loads/creates a new XSD to validate an XML file
-     * @return Returns a new Instance of Schema, that will be used to validate the XML file
-     * @throws Exception before something goes ka-put, we go ka-boom
-     */
-    private Schema loadSchema() throws Exception{
-        //Factoria de Schemas
-        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //Schema de validacion
-        return schemaFactory.newSchema(new File(xsdURL));
+        return parseFromDocument(ParsingUtils.loadAndValidateDOM(reader,xsdURL));
     }
 
     /**
@@ -121,16 +112,6 @@ public class XMLConfigurationLoader {
         //Construir la configuration
         return new Configuration(httpPort, numClients, webServiceURL,
                 dbUser, dbPassword, dbURL, servers);
-    }
-
-    /**
-     * This function takes care of loading the XML file using SAX
-     * @param reader The reader that has the XML info
-     * @return Returns a Configuration instance with all the info provided by the input reader
-     * @throws Exception before something goes ka-put, we go ka-boom
-     */
-    private Configuration loadWithSAX(Reader reader) throws Exception {
-        return null;
     }
 
 }
