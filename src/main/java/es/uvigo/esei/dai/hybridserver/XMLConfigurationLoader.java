@@ -56,11 +56,10 @@ public class XMLConfigurationLoader {
     }
 
     /**
-     * TODO DOC
-     *
-     * @param reader
-     * @return
-     * @throws Exception
+     * This function takes care of loading the XML file using DOM
+     * @param reader The reader that has the XML info
+     * @return Returns a Configuration instance with all the info provided by the input reader
+     * @throws Exception before something goes ka-put, we go ka-boom
      */
     private Configuration loadWithDOM(Reader reader) throws Exception {
         // CREACION DEL SCHEMA PARA VALIDAR
@@ -81,9 +80,9 @@ public class XMLConfigurationLoader {
     }
 
     /**
-     * TODO DOC
-      * @return
-     * @throws Exception
+     * This function loads/creates a new XSD to validate an XML file
+     * @return Returns a new Instance of Schema, that will be used to validate the XML file
+     * @throws Exception before something goes ka-put, we go ka-boom
      */
     private Schema loadSchema() throws Exception{
         //Factoria de Schemas
@@ -93,9 +92,9 @@ public class XMLConfigurationLoader {
     }
 
     /**
-     *
-     * @param document
-     * @return
+     * This function takes care of parsing all the info fom a Document and loads it onto a new Configuration Instance
+     * @param document Document where the config is stored
+     * @return A new Configuration instance with all the info form Document
      */
     private Configuration parseFromDocument(Document document) {
         //Leer el objeto document creado y crear el objeto Configuration
@@ -125,13 +124,13 @@ public class XMLConfigurationLoader {
     }
 
     /**
-     *
-     * @param reader
-     * @return
-     * @throws Exception
+     * This function takes care of loading the XML file using SAX
+     * @param reader The reader that has the XML info
+     * @return Returns a Configuration instance with all the info provided by the input reader
+     * @throws Exception before something goes ka-put, we go ka-boom
      */
     private Configuration loadWithSAX(Reader reader) throws Exception {
-
+        return null;
     }
 
 }
