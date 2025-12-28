@@ -11,7 +11,8 @@ import java.util.List;
  * the main logic for the services
  */
 @WebService
-@SOAPBinding(style = SOAPBinding.Style.RPC)
+//Necesita Style.DOCUMENT (el por defecto actual) sobre RPC para poder usar Listas
+@SOAPBinding(style = SOAPBinding.Style.DOCUMENT)
 public interface HybridServerService {
 
     /**
