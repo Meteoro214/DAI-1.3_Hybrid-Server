@@ -14,7 +14,7 @@ import java.util.List;
  * the main logic for the services
  */
 @WebService
-@SOAPBinding(style = SOAPBinding.Style.DOCUMENT)
+@SOAPBinding(style = SOAPBinding.Style.RPC)
 public interface HybridServerService {
 
     //No puede serializar listas
