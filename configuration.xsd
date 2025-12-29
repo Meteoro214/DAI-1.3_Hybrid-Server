@@ -17,7 +17,7 @@
         <sequence>
             <element name="http" type="tns:port"/>
             <element name="webservice" type="tns:webService"/>
-            <element name="numClients" type="positiveInteger"/>
+            <element name="numClients" type="tns:numClients"/>
         </sequence>
     </complexType>
 
@@ -31,21 +31,36 @@
 
     <simpleType name="webService">
         <restriction base="string">
+            <!--Puede ser vacio si no publica services-->
         </restriction>
     </simpleType>
 
+    <simpleType name="numClients">
+        <restriction base="positiveInteger">
+        </restriction>
+    </simpleType>
 
     <!-- Database -->
     <complexType name="database">
         <sequence>
-            <element name="user" type="string"/>
-            <element name="password" type="string"/>
+            <element name="user" type="tns:user"/>
+            <element name="password" type="tns:password"/>
             <element name="url" type="tns:url"/>
         </sequence>
     </complexType>
 
+    <simpleType name="user">
+        <restriction base="tns:nonEmptyString">
+        </restriction>
+    </simpleType>
+
+    <simpleType name="password">
+        <restriction base="tns:nonEmptyString">
+        </restriction>
+    </simpleType>
+
     <simpleType name="url">
-        <restriction base="string">
+        <restriction base="tns:nonEmptyString">
         </restriction>
     </simpleType>
 
@@ -53,33 +68,50 @@
 
     <complexType name="servers">
         <sequence>
-            <element name="server" maxOccurs="unbounded" type="tns:server"/>
+            <element name="server" minOccurs="0" maxOccurs="unbounded" type="tns:server"/>
         </sequence>
     </complexType>
 
     <complexType name="server">
-        <attribute name="name" type="string"/>
+        <attribute name="name" type="tns:name"/>
         <attribute name="wsdl" type="tns:wsdl"/>
         <attribute name="namespace" type="tns:namespace"/>
-        <attribute name="service" type="string"/>
+        <attribute name="service" type="tns:service"/>
         <attribute name="httpAddress" type="tns:httpAddress"/>
     </complexType>
 
+    <simpleType name="name">
+        <restriction base="tns:nonEmptyString">
+        </restriction>
+    </simpleType>
+
     <simpleType name="wsdl">
-        <restriction base="string">
+        <restriction base="tns:nonEmptyString">
         </restriction>
     </simpleType>
 
     <simpleType name="namespace">
-        <restriction base="string">
+        <restriction base="tns:nonEmptyString">
+        </restriction>
+    </simpleType>
+
+    <simpleType name="service">
+        <restriction base="tns:nonEmptyString">
         </restriction>
     </simpleType>
 
     <simpleType name="httpAddress">
-        <restriction base="string">
+        <restriction base="tns:nonEmptyString">
         </restriction>
     </simpleType>
 
+    <simpleType name="nonEmptyString">
+        <restriction base="string">
+            <!--Regex para Strings que no sean blanks-->
+            <!--EL patron esta implicitamente anclado con ^&-->
+            <pattern value=".*\S.*"/>
+        </restriction>
+    </simpleType>
 
     <element name="configuration" type="tns:configuration"/>
 
