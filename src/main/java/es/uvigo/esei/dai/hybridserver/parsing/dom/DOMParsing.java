@@ -1,5 +1,6 @@
 package es.uvigo.esei.dai.hybridserver.parsing.dom;
 
+import es.uvigo.esei.dai.hybridserver.parsing.SimpleErrorHandler;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -11,7 +12,7 @@ import javax.xml.validation.Schema;
 import java.io.IOException;
 import java.io.Reader;
 
-public class DOMParser {
+public class DOMParsing {
 
     public static Document loadAndValidate(Reader content, Schema schema) throws ParserConfigurationException, IOException, SAXException {
         // PARSING Y VALIDACION DEL XML

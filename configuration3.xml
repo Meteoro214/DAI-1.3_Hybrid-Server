@@ -25,7 +25,7 @@
                 namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
                 httpAddress="http://localhost:10001/"/>
 
-        <server name="Server 3" wsdl="http://localhost:20002/hs?wsdl"
+        <server name="Server 2" wsdl="http://localhost:20002/hs?wsdl"
                 namespace="http://hybridserver.dai.esei.uvigo.es/" service="HybridServerService"
                 httpAddress="http://localhost:10002/"/>
 

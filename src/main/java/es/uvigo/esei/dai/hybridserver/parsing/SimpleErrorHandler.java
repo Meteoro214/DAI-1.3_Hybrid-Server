@@ -1,4 +1,4 @@
-package es.uvigo.esei.dai.hybridserver.parsing.dom;
+package es.uvigo.esei.dai.hybridserver.parsing;
 
 import org.xml.sax.ErrorHandler;
 import org.xml.sax.SAXException;
