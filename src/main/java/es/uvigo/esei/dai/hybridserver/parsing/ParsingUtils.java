@@ -1,9 +1,14 @@
 package es.uvigo.esei.dai.hybridserver.parsing;
 
+import es.uvigo.esei.dai.hybridserver.Configuration;
 import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
-import es.uvigo.esei.dai.hybridserver.parsing.dom.DOMParser;
+import es.uvigo.esei.dai.hybridserver.parsing.dom.DOMParsing;
+import es.uvigo.esei.dai.hybridserver.parsing.sax.ConfigurationHandler;
+import es.uvigo.esei.dai.hybridserver.parsing.sax.SAXParsing;
 import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
+import org.xml.sax.helpers.DefaultHandler;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.ParserConfigurationException;
@@ -19,6 +24,9 @@ import javax.xml.validation.SchemaFactory;
 import java.io.*;
 
 public class ParsingUtils {
+
+    //Decide si usa DOM o SAX para validar XML
+    private final static boolean useSAX = true;
 
     /**
      * TODO DOC
@@ -49,9 +57,29 @@ public class ParsingUtils {
         // Crear un schema a partir del xsd almacenado
         Schema schema = loadSchema(new StreamSource(new File(xsdURL)));
         //Crear el documento DOM
-        return DOMParser.loadAndValidate(reader, schema);
+        return DOMParsing.loadAndValidate(reader, schema);
     }
 
+
+    /**
+     * TODO DOC
+     * @param reader
+     * @param xsdURL
+     * @return
+     * @throws ParserConfigurationException
+     * @throws IOException
+     * @throws SAXException
+     */
+    public static Configuration loadAndValidateSAX(Reader reader, String xsdURL) throws ParserConfigurationException, IOException, SAXException {
+        // Crear un schema a partir del xsd almacenado
+        Schema schema = loadSchema(new StreamSource(new File(xsdURL)));
+        //Parsear con SAX y devolver el Configuration
+        //handler para procesar los eventos SAX
+        ConfigurationHandler handler = new ConfigurationHandler();
+        SAXParsing.loadAndValidate(reader,schema,handler);
+        //Si no valida lanza una Exception antes del returl
+        return handler.getConfiguration();
+    }
     /**
      * todo doc
      *
@@ -105,13 +133,17 @@ public class ParsingUtils {
      * @throws SAXException
      */
     private static Source parseAndValidate(String xmlContent, Schema schema) throws ParserConfigurationException, IOException, SAXException {
-        //Using DOM
         try (StringReader reader = new StringReader(xmlContent)) {
-            return new DOMSource(DOMParser.loadAndValidate(reader, schema));
+            if (useSAX) {
+                //Using SAX
+                SAXParsing.loadAndValidate(reader,schema,new DefaultHandler());
+                //Si no valida salta excepcion antes del return
+                return new StreamSource(reader);
+            } else {
+                //Using DOM
+                return new DOMSource(DOMParsing.loadAndValidate(reader, schema));
+            }
         }
-
-        //Using SAX
-        // TODO
     }
 
     /**

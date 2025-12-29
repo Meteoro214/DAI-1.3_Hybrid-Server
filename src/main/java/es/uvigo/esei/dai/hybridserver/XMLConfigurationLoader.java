@@ -32,6 +32,8 @@ import java.util.List;
  */
 public class XMLConfigurationLoader {
 
+    //Decide si usa DOM o SAX para validar XML
+    private final static boolean useSAX = true;
     private final String xsdURL = "configuration.xsd";
 
     /**
@@ -52,13 +54,24 @@ public class XMLConfigurationLoader {
      * @throws Exception
      */
     private Configuration loadConf(Reader reader) throws Exception {
-        //Using DOM
-        return this.loadWithDOM(reader);
+        if(useSAX){
+            //Using SAX
+            return this.loadWithSAX(reader);
+        }
+        else{
+            //Using DOM
+            return this.loadWithDOM(reader);
+        }
+    }
 
-        //Using SAX
-        // TODO
-
-
+    /**
+     * This function takes care of loading the XML file using SAX
+     * @param reader The reader that has the XML info
+     * @return Returns a Configuration instance with all the info provided by the input reader
+     * @throws Exception before something goes ka-put, we go ka-boom
+     */
+    private Configuration loadWithSAX(Reader reader) throws Exception {
+        return ParsingUtils.loadAndValidateSAX(reader,xsdURL);
     }
 
     /**
