@@ -286,7 +286,7 @@ public class ServiceThread implements Runnable {
             String xsdUuid = xsltController.GETXSD(xsltUuid);
             if (xsdUuid == null) { //El UUID del XSD no esta almacenado
                 //Este caso es actualmente imposible
-                crearResponseError(HTTPResponseStatus.S500);
+                throw new InternalServerErrorException();
             } else { //El UUID existe
                 //Recuperar el XSD asociado
                 String xsd = xsdController.GET(xsdUuid);
@@ -308,7 +308,7 @@ public class ServiceThread implements Runnable {
      * @param xslt The XSLT that will take care of converting the damn XML
      *
      */
-    private void transformarXML(String xml, String xslt, String xsd) {
+    private void transformarXML(String xml, String xslt, String xsd) throws InternalServerErrorException {
         try {
             //TODO reorganizar esto
             String transformed = ParsingUtils.transform(xml, xslt, xsd);
@@ -319,7 +319,7 @@ public class ServiceThread implements Runnable {
                 crearResponseError(HTTPResponseStatus.S400);
             }
         } catch (InternalServerErrorException e) { //Otros errores
-            crearResponseError(HTTPResponseStatus.S500);
+            throw e;
         }
     }
 

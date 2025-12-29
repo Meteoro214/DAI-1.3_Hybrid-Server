@@ -63,6 +63,7 @@ public class ParsingUtils {
 
     /**
      * TODO DOC
+     *
      * @param reader
      * @param xsdURL
      * @return
@@ -76,10 +77,11 @@ public class ParsingUtils {
         //Parsear con SAX y devolver el Configuration
         //handler para procesar los eventos SAX
         ConfigurationHandler handler = new ConfigurationHandler();
-        SAXParsing.loadAndValidate(reader,schema,handler);
+        SAXParsing.loadAndValidate(reader, schema, handler);
         //Si no valida lanza una Exception antes del returl
         return handler.getConfiguration();
     }
+
     /**
      * todo doc
      *
@@ -136,9 +138,13 @@ public class ParsingUtils {
         try (StringReader reader = new StringReader(xmlContent)) {
             if (useSAX) {
                 //Using SAX
-                SAXParsing.loadAndValidate(reader,schema,new DefaultHandler());
+                SAXParsing.loadAndValidate(reader, schema, new DefaultHandler());
                 //Si no valida salta excepcion antes del return
-                return new StreamSource(reader);
+
+                //Cannot use the same reader twice, contents get read
+                try (StringReader reader2 = new StringReader(xmlContent)) {
+                    return new StreamSource(reader2);
+                }
             } else {
                 //Using DOM
                 return new DOMSource(DOMParsing.loadAndValidate(reader, schema));
