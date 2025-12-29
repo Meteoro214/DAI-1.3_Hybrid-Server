@@ -71,8 +71,7 @@ public class Launcher {
      */
     private static Configuration procesarConfig(String file) {
         XMLConfigurationLoader loader = new XMLConfigurationLoader();
-        try {
-            Reader reader = new BufferedReader(new FileReader(file));
+        try(Reader reader = new BufferedReader(new FileReader(file))) {
             return loader.load(reader);
         } catch (Exception e) {
             return null;

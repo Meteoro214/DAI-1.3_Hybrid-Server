@@ -30,7 +30,7 @@ public class DOMParsing {
         //NECESARIO, por defecto el parser devuelve un arbol aunque no cumpla el schema
         documentBuilder.setErrorHandler(new SimpleErrorHandler());
         //Parsea el documento
-        return documentBuilder.parse(new InputSource(content));
+        return documentBuilder.parse(new InputSource(content)); //posiblemente cierre el reader, pero no se usa mas
     }
 
 }

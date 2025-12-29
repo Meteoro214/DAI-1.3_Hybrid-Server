@@ -34,7 +34,7 @@ public class SAXParsing {
         xmlReader.setErrorHandler(new SimpleErrorHandler()); //No probado sin, seguramente necesario
 
         // Parsing
-        xmlReader.parse(new InputSource(content));
+        xmlReader.parse(new InputSource(content)); // .parse() cierra el stream
     }
 
 }
