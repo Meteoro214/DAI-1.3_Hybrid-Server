@@ -92,14 +92,14 @@ public class ParsingUtils {
      * @throws InternalServerErrorException
      */
     private static String parseValidateAndTransform(String xmlContent, String xsltContent, String schemaContent) throws InternalServerErrorException {
-        try {
+        try (StringReader xmlReader = new StringReader(xmlContent)) {
             // Crear un schema a partir del xsd
             Schema schema;
-            try (StringReader reader = new StringReader(schemaContent)) {
-                schema = loadSchema(new StreamSource(reader));
+            try (StringReader schemaReader = new StringReader(schemaContent)) {
+                schema = loadSchema(new StreamSource(schemaReader));
             }
             //Obtener un Source parseando y validando el xml
-            Source parsedSource = parseAndValidate(xmlContent, schema);
+            Source parsedSource = parseAndValidate(xmlReader, schema);
 
             //transformar el xml parseado y validado
             return transform(parsedSource, xsltContent);
@@ -128,29 +128,42 @@ public class ParsingUtils {
 
     /**
      *
-     * @param xmlContent
+     * @param xmlReader
      * @return
      * @throws ParserConfigurationException
      * @throws IOException
      * @throws SAXException
      */
-    private static Source parseAndValidate(String xmlContent, Schema schema) throws ParserConfigurationException, IOException, SAXException {
-        try (StringReader reader = new StringReader(xmlContent)) {
-            if (useSAX) {
-                //Using SAX
-                SAXParsing.loadAndValidate(reader, schema, new DefaultHandler());
-                //Si no valida salta excepcion antes del return
+    private static Source parseAndValidate(Reader xmlReader, Schema schema) throws ParserConfigurationException, IOException, SAXException {
+        if (useSAX) {
+            //Using SAX
+            //El reader se va a usar 2 veces, para parsear y para crear el Source resultante
+            // El parser cierra el reader internamente, hay que duplicarlo ANTES de usarlo
 
-                //Cannot use the same reader twice, contents get read
-                try (StringReader reader2 = new StringReader(xmlContent)) {
-                    return new StreamSource(reader2);
-                }
-            } else {
-                //Using DOM
-                return new DOMSource(DOMParsing.loadAndValidate(reader, schema));
+            try (StringReader readerCopy = copyReader(xmlReader)) {
+                SAXParsing.loadAndValidate(readerCopy, schema, new DefaultHandler());
+                //Si no valida salta excepcion antes del return
+                return new StreamSource(xmlReader);
             }
+        } else {
+            //Using DOM
+            return new DOMSource(DOMParsing.loadAndValidate(xmlReader, schema));
         }
+
     }
+
+    /**
+     *
+     * @param reader
+     * @return
+     */
+    private static StringReader copyReader(Reader reader) throws IOException {
+        StringWriter writer = new StringWriter();
+        reader.transferTo(writer);
+        reader.reset();
+        return new StringReader(writer.toString());
+    }
+
 
     /**
      * TODO DOC
