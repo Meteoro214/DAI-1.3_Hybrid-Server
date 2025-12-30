@@ -1,5 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.dao;
 
+import es.uvigo.esei.dai.hybridserver.PageNotFoundException;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

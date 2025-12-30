@@ -1,7 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.dao.xsltdao;
 
 import es.uvigo.esei.dai.hybridserver.dao.DBResourceDAO;
-import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
+import es.uvigo.esei.dai.hybridserver.PageNotFoundException;
 
 import java.sql.*;
 
