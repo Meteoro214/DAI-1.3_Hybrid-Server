@@ -37,19 +37,19 @@ public class Launcher {
         HybridServer hybridServer = null;
         switch (args.length) {
             case 0:
-                System.out.println("Se usara la configuracion por defecto");
+                System.out.println("Se usara la configuración por defecto");
                 System.out.println(printConfig(new Configuration()));
                 hybridServer = new HybridServer();
                 break;
             case 1:
-                System.out.println("Procesando la configuracion proporcionada en " + args[0]);
+                System.out.println("Procesando la configuración proporcionada en " + args[0]);
                 Configuration config = procesarConfig(args[0]);
                 if (config != null) {
-                    System.out.println("Se usara la siguiente configuracion");
+                    System.out.println("Se usara la siguiente configuración");
                     System.out.println(printConfig(config));
                     hybridServer = new HybridServer(config);
                 } else {
-                    System.out.println("Se ha producido un error al procesar la configuracion, abortando ejecucion");
+                    System.out.println("Se ha producido un error al procesar la configuración, abortando ejecución");
                 }
                 break;
             default:
@@ -57,7 +57,7 @@ public class Launcher {
                 break;
         }
         if (hybridServer != null) {
-            System.out.println("Iniciando aplicacion");
+            System.out.println("Iniciando aplicación");
             hybridServer.start();
             System.out.println("Finalizando hilo principal");
         }
@@ -71,7 +71,7 @@ public class Launcher {
      */
     private static Configuration procesarConfig(String file) {
         XMLConfigurationLoader loader = new XMLConfigurationLoader();
-        try(Reader reader = new BufferedReader(new FileReader(file))) {
+        try (Reader reader = new BufferedReader(new FileReader(file))) {
             return loader.load(reader);
         } catch (Exception e) {
             return null;
@@ -108,17 +108,17 @@ public class Launcher {
      * Custom error message that will show in case you start the server with more parameters than expected.
      */
     private static void mensajeError() {
-        System.err.println("El Launcher debe lanzarse con 0-1 parametros");
-        System.err.println("Sin parametros se lanzara el HybridServer con la configuracion por defecto");
-        System.err.println("1 parametro lanzara el HybridServer con la configuracion indicada");
-        System.err.println("El parametro pasado debe ser un archivo con la configuracion");
+        System.err.println("El Launcher debe lanzarse con 0-1 parámetros");
+        System.err.println("Sin parámetros se lanzara el HybridServer con la configuración por defecto");
+        System.err.println("1 parámetro lanzara el HybridServer con la configuración indicada");
+        System.err.println("El parámetro pasado debe ser un archivo con la configuración");
     }
 
 }
 
 /*
- * Para WebServices hay que lanzar la aplicación tantas veces como servidores queramos, con las configuraciones correspondientes
+ * Para WebServices hay que lanzar la aplicación tantas veces como servidores queramos, con las configuraciónes correspondientes
  * mvn exec:java -D"exec.args='configuration.xml'"
  * curl -X DELETE url
- * curl -X POST -H cabecera de content type -dcontenido url
+ * curl -X POST -H cabecera de content type(consultar la clase MIME) -dcontenido url
  */

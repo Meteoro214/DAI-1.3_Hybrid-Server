@@ -48,7 +48,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * Initializes a HybridServer instance with the default parameters and connects to the database.
+     * Initializes a HybridServer instance with the default parameters.
      */
     public HybridServer() {
         this.configuration = new Configuration();
@@ -57,7 +57,7 @@ public class HybridServer implements AutoCloseable {
 
     /**
      * Implemented.
-     * Initializes a HybridServer instance with a set of properties (set by user on a file) and connects to the database (added within the parameters)
+     * Initializes a HybridServer instance with a set of properties (set by user on a file)
      *
      * @param properties all the corresponding properties provided by the properties file
      */
@@ -74,7 +74,6 @@ public class HybridServer implements AutoCloseable {
     /**
      * Implemented Pt2.
      * Initializes a HybridServer instance with a specific Configuration instance.
-     * This function calls the default configuration constructor to configure the file.
      *
      * @param configuration The configuration instance we want to use to configure the HybridServer
      */
@@ -91,8 +90,7 @@ public class HybridServer implements AutoCloseable {
      *      - XML
      *      - XSD
      *      - XSLT
-     *  - Server/Service logic
-     *      - Services/Servers
+     *  - Services logic
      *      - Thread pool to avoid going ka-boom for too many requests
      */
     public void configurar() {
@@ -125,7 +123,7 @@ public class HybridServer implements AutoCloseable {
                 try (final ServerSocket serverSocket = new ServerSocket(getPort())) {
                     while (true) {
                         Socket socket = serverSocket.accept();
-                        //No se hace un try con resources para no cerrar mientras el hilo lo esta procesando
+                        //No se hace un try con resources para no cerrar mientras el hilo lo está procesando
                         if (stop) break;
                         else {
                             ServiceThread client = new ServiceThread(socket, htmlController,
@@ -139,7 +137,7 @@ public class HybridServer implements AutoCloseable {
             }
         };
 
-        //Publish & store WebService
+        //Publish & store WebService if it is configured
         String url;
         if ((url = configuration.getWebServiceURL()) != null) {
             serviceEndpoint = Endpoint.publish(url,
@@ -200,4 +198,5 @@ public class HybridServer implements AutoCloseable {
             e.printStackTrace();
         }
     }
+
 }

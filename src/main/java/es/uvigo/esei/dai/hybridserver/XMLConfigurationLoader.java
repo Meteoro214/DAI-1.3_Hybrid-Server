@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class takes care of converting the Configuration XML into a Configuration instance so we can load the server with said config
+ * This class takes care of converting the Configuration XML into a Configuration instance so we can load the server with said config.
  */
 public class XMLConfigurationLoader {
 
@@ -40,7 +40,7 @@ public class XMLConfigurationLoader {
      *
      * @param reader The reader that has the XML info
      * @return Returns a Configuration instance with all the info provided by the input reader
-     * @throws Exception before something goes ka-put we go ka-boom
+     * @throws Exception before something goes ka-put we go ka-boom (if validation fails)
      */
     public Configuration load(Reader reader) throws Exception {
         return this.loadConf(reader);
@@ -50,7 +50,7 @@ public class XMLConfigurationLoader {
      * This function takes care of parsing the info from the XML (contained on the reader) and turning it into a Configuration instance
      * @param reader The reader that has the XML info
      * @return Returns a Configuration instance with all the info provided by the input reader
-     * @throws Exception before something goes ka-put we go ka-boom
+     * @throws Exception before something goes ka-put we go ka-boom (if validation fails)
      */
     private Configuration loadConf(Reader reader) throws Exception {
         if(useSAX){
@@ -67,7 +67,7 @@ public class XMLConfigurationLoader {
      * This function takes care of loading the XML file using SAX
      * @param reader The reader that has the XML info
      * @return Returns a Configuration instance with all the info provided by the input reader
-     * @throws Exception before something goes ka-put, we go ka-boom
+     * @throws Exception before something goes ka-put, we go ka-boom (if validation fails)
      */
     private Configuration loadWithSAX(Reader reader) throws Exception {
         return ParsingUtils.loadAndValidateSAX(reader,xsdURL);
@@ -77,14 +77,14 @@ public class XMLConfigurationLoader {
      * This function takes care of loading the XML file using DOM
      * @param reader The reader that has the XML info
      * @return Returns a Configuration instance with all the info provided by the input reader
-     * @throws Exception before something goes ka-put, we go ka-boom
+     * @throws Exception before something goes ka-put, we go ka-boom (if validation fails)
      */
     private Configuration loadWithDOM(Reader reader) throws Exception {
         return parseFromDocument(ParsingUtils.loadAndValidateDOM(reader,xsdURL));
     }
 
     /**
-     * This function takes care of parsing all the info fom a Document and loads it onto a new Configuration Instance
+     * This function takes care of parsing all the info fom a DOM Document and loads it onto a new Configuration Instance
      * @param document Document where the config is stored
      * @return A new Configuration instance with all the info form Document
      */

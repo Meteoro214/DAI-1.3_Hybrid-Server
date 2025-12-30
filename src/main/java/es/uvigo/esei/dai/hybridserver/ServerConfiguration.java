@@ -18,7 +18,7 @@
 package es.uvigo.esei.dai.hybridserver;
 
 /**
- * This class takes care of the Server's configuration that will be stores in an instance of this class once it gets
+ * This class takes care of the Server's configuration that will be stored in an instance of this class once it gets
  * converted from the xml configuration files
  */
 public class ServerConfiguration {
