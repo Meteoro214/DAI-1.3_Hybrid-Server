@@ -27,7 +27,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TODO Implement
  * This class takes care of converting the Configuration XML into a Configuration instance so we can load the server with said config
  */
 public class XMLConfigurationLoader {
@@ -48,10 +47,10 @@ public class XMLConfigurationLoader {
     }
 
     /**
-     * TODO DOC
-     * @param reader
-     * @return
-     * @throws Exception
+     * This function takes care of parsing the info from the XML (contained on the reader) and turning it into a Configuration instance
+     * @param reader The reader that has the XML info
+     * @return Returns a Configuration instance with all the info provided by the input reader
+     * @throws Exception before something goes ka-put we go ka-boom
      */
     private Configuration loadConf(Reader reader) throws Exception {
         if(useSAX){

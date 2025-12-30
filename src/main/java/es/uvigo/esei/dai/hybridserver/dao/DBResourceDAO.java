@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * TODO DOC
+ * This class takes care of holding the logic for the different resources currently available
+ * This will allow a major ease when it comes to adding more resources to our server
  */
 abstract public class DBResourceDAO implements DAO {
 
