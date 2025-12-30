@@ -4,9 +4,6 @@ import es.uvigo.esei.dai.hybridserver.dao.DBResourceDAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * Created.
@@ -15,7 +12,7 @@ import java.util.UUID;
 public class DBXSLTDAO extends DBResourceDAO implements XSLTDAO {
 
     public DBXSLTDAO(String url, String user, String pass) {
-        super(url, user, pass,"XSLT");
+        super(url, user, pass, "XSLT");
     }
 
     /**

@@ -33,7 +33,7 @@ abstract public class DBResourceDAO implements DAO {
     public String create(String contenido) {
         String uuid;
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("INSERT INTO "+TABLE_NAME +
+            try (PreparedStatement statement = conn.prepareStatement("INSERT INTO " + TABLE_NAME +
                     "(uuid ,content) VALUES (?,?)")) {
 
                 uuid = this.createUUID();
@@ -58,7 +58,7 @@ abstract public class DBResourceDAO implements DAO {
     @Override
     public void delete(String id) throws PageNotFoundException {
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM "+TABLE_NAME+" WHERE uuid = ?")) {
+            try (PreparedStatement statement = conn.prepareStatement("DELETE FROM " + TABLE_NAME + " WHERE uuid = ?")) {
                 statement.setString(1, id);
                 int res = statement.executeUpdate();
                 //Retorna el número de filas afectadas
@@ -80,7 +80,7 @@ abstract public class DBResourceDAO implements DAO {
     public String get(String id) throws PageNotFoundException {
         String content;
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("SELECT content FROM "+TABLE_NAME+" WHERE uuid = ?")) {
+            try (PreparedStatement statement = conn.prepareStatement("SELECT content FROM " + TABLE_NAME + " WHERE uuid = ?")) {
                 // Hacer sets en base a cómo se organiza la base de datos
                 statement.setString(1, id);
                 try (ResultSet res = statement.executeQuery()) {
@@ -106,7 +106,7 @@ abstract public class DBResourceDAO implements DAO {
     public List<String> listUUID() {
         List<String> list = new ArrayList<>();
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
-            try (PreparedStatement statement = conn.prepareStatement("SELECT * FROM "+TABLE_NAME)) {
+            try (PreparedStatement statement = conn.prepareStatement("SELECT * FROM " + TABLE_NAME)) {
                 try (ResultSet res = statement.executeQuery()) {
                     while (res.next()) {
                         list.add(res.getString("uuid"));
