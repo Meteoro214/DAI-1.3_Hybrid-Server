@@ -51,7 +51,7 @@ public class HTTPRequest {
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
         //Estructura de un HTTP REQUEST
         /*
-            Método Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
+            Method Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
             RequestHeader: Valor\r\n (tantos como toquen)
             \r\n
             Cuerpo (SOLO EN POST, puede contener los resourceParameters)
