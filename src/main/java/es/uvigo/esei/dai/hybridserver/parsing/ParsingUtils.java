@@ -23,7 +23,7 @@ import javax.xml.validation.SchemaFactory;
 import java.io.*;
 
 /**
- * This class takes care of all the parsing functionality(validation/parsing/transformation) for both DOM and SAX
+ * This class takes care of all the parsing functionality(validation/parsing/transformation) for both DOM and SAX.
  */
 public class ParsingUtils {
 
@@ -33,8 +33,8 @@ public class ParsingUtils {
     /**
      * This function takes care of validating and converting an XMl file to an HTML one
      *
-     * @param xmlContent Content from the XML file
-     * @param xsltContent Content from the XSLT file
+     * @param xmlContent    Content from the XML file
+     * @param xsltContent   Content from the XSLT file
      * @param schemaContent Content from the Schema/XSD file
      * @return Returns the XML file converted to an HTML, null if it's not valid and nothing if it somehow went ka-boom
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
@@ -43,16 +43,15 @@ public class ParsingUtils {
         return parseValidateAndTransform(xmlContent, xsltContent, schemaContent);
     }
 
-
     /**
      * This function takes care of loading and validating the XML file using DOM
      *
      * @param reader The input reader that contains the XML content
      * @param xsdURL The URL where the XSD is located to validate the XML
-     * @return Returns a DOM Document instance when the validation is done and valid, or null if the validation fails (not explodes)
+     * @return Returns a DOM Document instance when the validation is done and valid
      * @throws ParserConfigurationException Before it goes ka-put we go ka-boom
-     * @throws IOException Before it goes ka-put we go ka-boom
-     * @throws SAXException Before it goes ka-put we go ka-boom
+     * @throws IOException                  Before it goes ka-put we go ka-boom
+     * @throws SAXException                 When the validation fails
      */
     public static Document loadAndValidateDOM(Reader reader, String xsdURL) throws ParserConfigurationException, IOException, SAXException {
         // Crear un schema a partir del xsd almacenado
@@ -61,15 +60,15 @@ public class ParsingUtils {
         return DOMParsing.loadAndValidate(reader, schema);
     }
 
-
     /**
      * This function takes care of loading and validating the XMl file by using SAX
+     *
      * @param reader The input reader that contains the XML content
      * @param xsdURL The URL where the XSD is located to validate the XML
      * @return Returns a Configuration instance if the XML is validated
      * @throws ParserConfigurationException Before it goes ka-put we go ka-boom
-     * @throws IOException Before it goes ka-put we go ka-boom
-     * @throws SAXException Before it goes ka-put we go ka-boom
+     * @throws IOException                  Before it goes ka-put we go ka-boom
+     * @throws SAXException                 When the validation fails
      */
     public static Configuration loadAndValidateSAX(Reader reader, String xsdURL) throws ParserConfigurationException, IOException, SAXException {
         // Crear un schema a partir del xsd almacenado
@@ -85,10 +84,10 @@ public class ParsingUtils {
     /**
      * This function takes care of holding the logic for all the validation-parsing-transforming process
      *
-     * @param xmlContent The contents from the XML file
-     * @param xsltContent The contents from the XSD file
+     * @param xmlContent    The contents from the XML file
+     * @param xsltContent   The contents from the XSD file
      * @param schemaContent The contents from the XSLT file
-     * @return Returns an HTML file that is the result for the whole process, or null if anything along the process goes wrong
+     * @return Returns an HTML file that is the result for the whole process, or null if validation fails
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
     private static String parseValidateAndTransform(String xmlContent, String xsltContent, String schemaContent) throws InternalServerErrorException {
@@ -128,12 +127,13 @@ public class ParsingUtils {
 
     /**
      * This function takes care of the validation and parsing of XML files using SAX or DOM
+     *
      * @param xmlReader The reader that contains the XML info
-     * @param schema The {@link Schema} instance we are using to validate the XML file
-     * @return A source file containing what's needed for the corresponding transformation
+     * @param schema    The {@link Schema} instance we are using to validate the XML file
+     * @return A source object containing what's needed for the corresponding transformation
      * @throws ParserConfigurationException Before it goes ka-put we go ka-boom
-     * @throws IOException Before it goes ka-put we go ka-boom
-     * @throws SAXException Before it goes ka-put we go ka-boom
+     * @throws IOException                  Before it goes ka-put we go ka-boom
+     * @throws SAXException                 When the validation fails
      */
     private static Source parseAndValidate(Reader xmlReader, Schema schema) throws ParserConfigurationException, IOException, SAXException {
         if (useSAX) {
@@ -155,6 +155,7 @@ public class ParsingUtils {
 
     /**
      * This function takes care of grabbing the information from the {@link Reader} so we can use it on other functions
+     *
      * @param reader {@link Reader} that contains the XML info
      * @return Returns a {@link StringReader} with the contents of the XML file (a.k.a. The original reader)
      * @throws IOException Before it goes ka-put we go ka-boom
@@ -170,10 +171,10 @@ public class ParsingUtils {
      * This function takes care of the transformation of the XML to an HTML file
      *
      * @param parsedSource A {@link Source} Instance with the parsed XML (by DOM or SAX)
-     * @param xslt The contents of the XSLT file that will be used for the conversion
+     * @param xslt         The contents of the XSLT file that will be used for the conversion
      * @return Returns an HTMl file, being the result of the conversion from XML by the XSLT
      * @throws TransformerException Before it goes ka-put we go ka-boom
-     * @throws IOException Before it goes ka-put we go ka-boom
+     * @throws IOException          Before it goes ka-put we go ka-boom
      */
     private static String transform(Source parsedSource, String xslt) throws TransformerException, IOException {
         // TRANSFORMACIÓN DEL XML A HTML

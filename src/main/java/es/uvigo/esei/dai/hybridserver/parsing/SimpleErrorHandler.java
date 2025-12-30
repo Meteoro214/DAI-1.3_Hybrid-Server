@@ -5,10 +5,11 @@ import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
 /**
- * This class takes care of handling the error that can occur during SAX parsing.
- * This is needed as the parser won't crash if an error occurs during parsing/validation.
+ * This class takes care of handling the errors that can occur during any parsing.
+ * This is needed as the parser won't crash if an error occurs during validation.
  */
 public class SimpleErrorHandler implements ErrorHandler {
+
     /**
      * This function takes care of creating an exception that tells you a warning got thrown during the parsing.
      *

@@ -13,14 +13,27 @@ import javax.xml.validation.Schema;
 import java.io.IOException;
 import java.io.Reader;
 
+/**
+ * Contains Utility methods to parse with SAX.
+ */
 public class SAXParsing {
 
+    /**
+     * Parses the file contained in content, and validates it with schema.
+     * Parsing will be done according to the handler used
+     *
+     * @param content An XML file to be parsed and validated, passes as a reader
+     * @param schema The XSD used to validate, passes as a Schema object
+     * @param handler The ContentHandler to parse the file. Use DefaultHandler if you only want to validate
+     * @throws ParserConfigurationException if something went really wrong (won´t happen)
+     * @throws IOException if something went wrong (may happen if the Reader is closed)
+     * @throws SAXException if Validation fails
+     */
     public static void loadAndValidate(Reader content, Schema schema, ContentHandler handler)
             throws ParserConfigurationException, SAXException, IOException {
+        // Parsing y validación del xml
 
-        // Parsing y validacion del xml
-
-        //Factoria de parsers
+        //Factoría de parsers
         final SAXParserFactory parserFactory = SAXParserFactory.newInstance();
         parserFactory.setValidating(false);
         parserFactory.setNamespaceAware(true); //Necesario

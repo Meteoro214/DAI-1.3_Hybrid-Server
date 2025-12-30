@@ -27,11 +27,9 @@ public class ConfigurationHandler extends DefaultHandler {
     private String currentContent;
     private ServerConfiguration currentServerConfig;
 
-    //Gestionar nulls
-    //webservice puede ser null
-
     /**
      * This function is a getter that gives you the current {@link Configuration} instance
+     *
      * @return Returns the current {@link Configuration} instance
      */
     public Configuration getConfiguration() {
@@ -39,8 +37,10 @@ public class ConfigurationHandler extends DefaultHandler {
     }
 
     /**
-     * This function loads all the parameters to null or  null-like values to emulate an empty config doc
-     * @throws SAXException Before it goes ka-put we go ka-boom
+     * Callback used when parsing starts.
+     * This function loads all the internal parameters to null or  null-like values to emulate an empty config doc when a document starts being parsed
+     *
+     * @throws SAXException Before it goes ka-put we go ka-boom (Not currently thrown)
      */
     @Override
     public void startDocument() throws SAXException {
@@ -58,8 +58,10 @@ public class ConfigurationHandler extends DefaultHandler {
     }
 
     /**
-     * This function takes care of ending the "fake document" that we start in the startDocument function
-     * @throws SAXException Before it goes ka-put we go ka-boom
+     * Callback used when parsing ends.
+     * Creates the {@link Configuration} instance that the Handler exposes.
+     *
+     * @throws SAXException Before it goes ka-put we go ka-boom (Not currently thrown)
      */
     @Override
     public void endDocument() throws SAXException {
@@ -68,18 +70,20 @@ public class ConfigurationHandler extends DefaultHandler {
     }
 
     /**
-     * This function takes care of loading some of the elements into the {@link Configuration} instance
-     * @param uri The Namespace URI, or the empty string if the
-     *        element has no Namespace URI or if Namespace
-     *        processing is not being performed.
-     * @param localName The local name (without prefix), or the
-     *        empty string if Namespace processing is not being
-     *        performed.
-     * @param qName The qualified name (with prefix), or the
-     *        empty string if qualified names are not available.
+     * Callback used when parsing detects a new element tag opening.
+     * Processes the attributes for the server element, and stores the current opened tag for processing its content.
+     *
+     * @param uri        The Namespace URI, or the empty string if the
+     *                   element has no Namespace URI or if Namespace
+     *                   processing is not being performed.
+     * @param localName  The local name (without prefix), or the
+     *                   empty string if Namespace processing is not being
+     *                   performed.
+     * @param qName      The qualified name (with prefix), or the
+     *                   empty string if qualified names are not available.
      * @param attributes The attributes attached to the element.  If
-     *        there are no attributes, it shall be an empty
-     *        Attributes object.
+     *                   there are no attributes, it shall be an empty
+     *                   Attributes object.
      * @throws SAXException Before it goes ka-put we go ka-boom
      */
     @Override
@@ -100,7 +104,7 @@ public class ConfigurationHandler extends DefaultHandler {
             case "server":
                 currentTag = localName;
                 currentServerConfig = new ServerConfiguration(
-                    attributes.getValue("name"),
+                        attributes.getValue("name"),
                         attributes.getValue("wsdl"),
                         attributes.getValue("namespace"),
                         attributes.getValue("service"),
@@ -113,15 +117,17 @@ public class ConfigurationHandler extends DefaultHandler {
     }
 
     /**
-     * This function adds info to the end of the Element (Configuration Instance) we are working on
-     * @param uri The Namespace URI, or the empty string if the
-     *        element has no Namespace URI or if Namespace
-     *        processing is not being performed.
+     * Callback used when parsing detects a new element tag closing.
+     * Stores the processed content of the ended element on the given internal variable.
+     *
+     * @param uri       The Namespace URI, or the empty string if the
+     *                  element has no Namespace URI or if Namespace
+     *                  processing is not being performed.
      * @param localName The local name (without prefix), or the
-     *        empty string if Namespace processing is not being
-     *        performed.
-     * @param qName The qualified name (with prefix), or the
-     *        empty string if qualified names are not available.
+     *                  empty string if Namespace processing is not being
+     *                  performed.
+     * @param qName     The qualified name (with prefix), or the
+     *                  empty string if qualified names are not available.
      * @throws SAXException Before it goes ka-put we go ka-boom
      */
     @Override
@@ -165,9 +171,11 @@ public class ConfigurationHandler extends DefaultHandler {
     }
 
     /**
-     * This function adds the current content to the URL section
-     * @param ch The characters.
-     * @param start The start position in the character array.
+     * Callback used when parsing detects a content inside an element tag.
+     * This function processes and stores the current tag´s content.
+     *
+     * @param ch     The characters.
+     * @param start  The start position in the character array.
      * @param length The number of characters to use from the
      *               character array.
      * @throws SAXException Before it goes ka-put we go ka-boom
@@ -181,7 +189,10 @@ public class ConfigurationHandler extends DefaultHandler {
             case "database":
             case "servers":
                 break;
-            case "server": break;
+            // Only has attributes
+            case "server":
+                break;
+            //Tags with content
             case "http":
             case "webservice":
             case "numClients":
