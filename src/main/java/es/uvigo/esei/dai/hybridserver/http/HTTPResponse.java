@@ -194,7 +194,7 @@ public class HTTPResponse {
 
        Version es HTTP/1.1, Código 200 por ejemplo, Status se corresponde al código, por ejemplo OK
        Puede haber muchos headers
-       La línea en blanco antes del contenido  es obligatoria aun sin contenido
+       La línea en blanco antes del contenido es obligatoria aun sin contenido
        */
 
         //First line

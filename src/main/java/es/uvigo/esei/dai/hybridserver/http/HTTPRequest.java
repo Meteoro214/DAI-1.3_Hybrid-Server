@@ -51,7 +51,7 @@ public class HTTPRequest {
     public HTTPRequest(Reader reader) throws IOException, HTTPParseException {
         //Estructura de un HTTP REQUEST
         /*
-            Metodo Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
+            Método Objetivo(Una URL, propiamente es la resourceChain)  version\r\n   (la request-line)
             RequestHeader: Valor\r\n (tantos como toquen)
             \r\n
             Cuerpo (SOLO EN POST, puede contener los resourceParameters)
@@ -76,7 +76,7 @@ public class HTTPRequest {
         headerParameters = new LinkedHashMap<>();
 
         //Nunca salta null porque nunca hay EOF a menos que se cierre
-        //Si se bloquea es porque esta esperando a recibir datos, y la request deberia llegar junta
+        //Si se bloquea es porque está esperando a recibir datos, y la request debería llegar junta
         try {
             BufferedReader br = new BufferedReader(reader);
             //Leer Request Line
@@ -100,7 +100,7 @@ public class HTTPRequest {
 
                 StringBuilder sb = new StringBuilder();
                 char[] read = new char[4096];
-                int leido = 0;
+                int leido;
                 int longitud = contentLength;
                 while (longitud > 0 && br.ready() && (leido = br.read(read)) != -1) {
                     sb.append(new String(read, 0, leido));
@@ -170,12 +170,12 @@ public class HTTPRequest {
         this.resourceChain = requestParts[1];
 
         String[] resourceSplit = resourceChain.substring(1).split("\\?");
-        // hay demasiados ?, solo puede haber 1 para separar los resourceHeaders
+        // hay demasiados?, solo puede haber 1 para separar los resourceHeaders
         if (resourceSplit.length > 2) throw new HTTPParseException();
         this.resourceName = resourceSplit[0];
         if (resourceSplit.length == 2) {
             //Hay resourceParameters
-            //Se esperan pero estan vacios
+            //Se esperan pero están vacíos
             if (resourceSplit[1].isEmpty()) throw new HTTPParseException();
             this.procesarResourceParameters(resourceSplit[1]);
         }
@@ -205,7 +205,7 @@ public class HTTPRequest {
 
         for (String param : params) {
             String[] paramSplit = param.split("=");
-            //El parametro campo=valor esta mal formateado
+            //El parámetro campo=valor esta mal formateado
             if (paramSplit.length != 2) throw new HTTPParseException();
             resourceParameters.put(paramSplit[0], paramSplit[1]);
         }
@@ -308,7 +308,7 @@ public class HTTPRequest {
      * Getter that gives you the Request's content length
      * Will give 0 if the request came with no content, meaning there is no content length
      *
-     * @return Request's content length as a int or 0 if there's no content
+     * @return Request's content length as an int or 0 if there's no content
      */
     public int getContentLength() {
         return this.contentLength;
