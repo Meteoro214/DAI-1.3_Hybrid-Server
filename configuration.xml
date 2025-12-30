@@ -9,26 +9,26 @@
     <connections> <!--Entrega 1-2, Configuraciones del Servidor-->
         <http>10001</http> <!--Entrega 1, port Puerto del Servidor-->
         <webservice>http://localhost:20001/hs
-        </webservice> <!-- Entrega 2,  URL donde el servidor despliega services con publish-->
+        </webservice> <!-- Entrega 2, URL donde el servidor despliega services con publish, puede ser vacío-->
         <numClients>20</numClients> <!--Entrega 1, numClients Hilos del Servidor-->
     </connections>
 
-    <database> <!--Entrega 1, Configuracion de la DB-->
+    <database> <!--Entrega 1, Configuración de la DB-->
         <user>hsdb</user> <!--Entrega 1, db.user Usuario DB-->
         <password>hsdbpass</password> <!--Entrega 1, db.pass Password DB-->
         <url>jdbc:mysql://localhost:3306/hstestdb1</url> <!--Entrega 1, db.url URL DB-->
     </database>
 
-    <servers> <!--Entrega 2, lista de servidores para el P2P-->
+    <servers> <!--Entrega 2, lista de servidores para el P2P, puede estar vacía-->
         <!--ESTOS DATOS SON LOS ServerConfiguration, Y SE USAN DESDE EL SERVIDOR DE ARRIBA PARA CONECTARSE COMO CLIENTE-->
 
-        <!--Entrega 2, server es un servidor Hibrido para P2P
+        <!--Entrega 2, server es un servidor híbrido para P2P
 
             name = El nombre del servidor a secas para usar en el Get List
             wsdl = La URL donde se publica el wsdl en el servidor
             namespace = Para crear el QName a la hora de conectarse desde el cliente al servicio (hay que configurarlo con target namespace)
-            service = Para crear el QName a la hora de conectarse desde el cliente al servicio (esto hay que configurarlo en la clase de implementacion, en el @WebService serviceName=esto)
-            httpAddress = La direccion donde sirve como server HTTP (usado para links)
+            service = Para crear el QName a la hora de conectarse desde el cliente al servicio (esto hay que configurarlo en la clase de implementación, en el @WebService serviceName=esto)
+            httpAddress = La dirección donde sirve como server HTTP (usado para links)
             -->
 
         <server name="Server 2" wsdl="http://localhost:20002/hs?wsdl"

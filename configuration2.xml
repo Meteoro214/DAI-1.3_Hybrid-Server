@@ -6,7 +6,7 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://www.esei.uvigo.es/dai/hybridserver ./configuration.xsd">
 
-    <!--Este archivo de configuracion levanta el servidor 2-->
+    <!--Este archivo de configuración levanta el servidor 2-->
 
     <connections>
         <http>10002</http>

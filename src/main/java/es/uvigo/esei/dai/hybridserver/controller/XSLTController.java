@@ -1,5 +1,6 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
+import es.uvigo.esei.dai.hybridserver.InternalServerErrorException;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import es.uvigo.esei.dai.hybridserver.dao.xsltdao.*;
 import es.uvigo.esei.dai.hybridserver.http.MIME;
@@ -40,10 +41,10 @@ public class XSLTController extends ResourceController {
      * Creates the content and adds it to the dao
      * For XSLTController, include xsd parameter.
      *
-     * @deprecated
      * @param contenido the content that needs to be added
      * @return returns whether the action was done properly or not
      * @throws InternalServerErrorException in case something goes boom
+     * @deprecated
      */
     @Deprecated
     @Override

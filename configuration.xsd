@@ -25,13 +25,13 @@
         <restriction base="nonNegativeInteger">
             <minInclusive value="0"/>
             <maxInclusive value="65535"/>
-            <!-- Cualquier puerto es valido -->
+            <!-- Cualquier puerto es válido -->
         </restriction>
     </simpleType>
 
     <simpleType name="webService">
         <restriction base="string">
-            <!--Puede ser vacio si no publica services-->
+            <!--Puede ser vacío si no publica services-->
         </restriction>
     </simpleType>
 
@@ -108,7 +108,7 @@
     <simpleType name="nonEmptyString">
         <restriction base="string">
             <!--Regex para Strings que no sean blanks-->
-            <!--EL patron esta implicitamente anclado con ^&-->
+            <!--El patron está implícitamente anclado con ^&-->
             <pattern value=".*\S.*"/>
         </restriction>
     </simpleType>

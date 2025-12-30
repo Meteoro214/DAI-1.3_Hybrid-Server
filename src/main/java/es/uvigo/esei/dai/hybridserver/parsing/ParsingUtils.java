@@ -1,7 +1,7 @@
 package es.uvigo.esei.dai.hybridserver.parsing;
 
 import es.uvigo.esei.dai.hybridserver.Configuration;
-import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.InternalServerErrorException;
 import es.uvigo.esei.dai.hybridserver.parsing.dom.DOMParsing;
 import es.uvigo.esei.dai.hybridserver.parsing.sax.ConfigurationHandler;
 import es.uvigo.esei.dai.hybridserver.parsing.sax.SAXParsing;

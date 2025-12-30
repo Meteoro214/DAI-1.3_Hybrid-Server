@@ -1,5 +1,6 @@
 package es.uvigo.esei.dai.hybridserver.controller;
 
+import es.uvigo.esei.dai.hybridserver.InternalServerErrorException;
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import es.uvigo.esei.dai.hybridserver.http.MIME;
@@ -102,7 +103,7 @@ public abstract class ResourceController {
         }
         //WebService Get
         if (toRet == null) {
-            toRet = serviceHandler.get(resourceName,id);
+            toRet = serviceHandler.get(resourceName, id);
         }
         //If page not found and local error happened, throw the exception
         if (toRet == null && localError != null) throw localError;
@@ -207,8 +208,12 @@ public abstract class ResourceController {
     protected String buildLocalList() throws InternalServerErrorException {
         StringBuilder sb = new StringBuilder("<br>");
         List<String> ids = this.list();
-        for (String id : ids) {
-            sb.append(this.crearHiperLink(id)).append("<br>");
+        if (ids.isEmpty()) {
+            sb.append("No se han encontrado paginas");
+        } else {
+            for (String id : ids) {
+                sb.append(this.crearHiperLink(id)).append("<br>");
+            }
         }
         return sb.toString();
     }
@@ -223,9 +228,9 @@ public abstract class ResourceController {
     protected String buildRemoteLists(Map<String, List<String>> serverPages) {
         StringBuilder sb = new StringBuilder();
         for (String serverName : serverPages.keySet()) {
-            sb.append("</h3><h2>");
+            sb.append("</h3><h1>");
             sb.append(serverName);
-            sb.append("</h2><h3><br>");
+            sb.append("</h1><h3><br>");
 
             List<String> pages = serverPages.get(serverName);
             if (pages == null) {

@@ -1,6 +1,6 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
-import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.InternalServerErrorException;
 import es.uvigo.esei.dai.hybridserver.dao.DAO;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import es.uvigo.esei.dai.hybridserver.dao.htmldao.*;

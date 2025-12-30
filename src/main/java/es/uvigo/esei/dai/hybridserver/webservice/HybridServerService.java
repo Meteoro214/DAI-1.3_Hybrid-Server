@@ -1,13 +1,10 @@
 package es.uvigo.esei.dai.hybridserver.webservice;
 
-import es.uvigo.esei.dai.hybridserver.controller.InternalServerErrorException;
+import es.uvigo.esei.dai.hybridserver.InternalServerErrorException;
 import es.uvigo.esei.dai.hybridserver.dao.PageNotFoundException;
 import jakarta.jws.WebMethod;
-import jakarta.jws.WebParam;
 import jakarta.jws.WebService;
 import jakarta.jws.soap.SOAPBinding;
-
-import java.util.List;
 
 /**
  * This interface defines the functions that are implemented in HybridServiceImpl, defining

@@ -27,17 +27,17 @@
                     <th>webservice</th>
                     <th>numClients</th>
                 </tr>
-                    <tr>
-                        <td>
-                            <xsl:value-of select="l:http"/>
-                        </td>
-                        <td>
-                            <xsl:value-of select="l:webservice"/>
-                        </td>
-                        <td>
-                            <xsl:value-of select="l:numClients"/>
-                        </td>
-                    </tr>
+                <tr>
+                    <td>
+                        <xsl:value-of select="l:http"/>
+                    </td>
+                    <td>
+                        <xsl:value-of select="l:webservice"/>
+                    </td>
+                    <td>
+                        <xsl:value-of select="l:numClients"/>
+                    </td>
+                </tr>
             </table>
         </div>
     </xsl:template>
@@ -51,17 +51,17 @@
                     <th>password</th>
                     <th>url</th>
                 </tr>
-                    <tr>
-                        <td>
-                            <xsl:value-of select="l:user"/>
-                        </td>
-                        <td>
-                            <xsl:value-of select="l:password"/>
-                        </td>
-                        <td>
-                            <xsl:value-of select="l:url"/>
-                        </td>
-                    </tr>
+                <tr>
+                    <td>
+                        <xsl:value-of select="l:user"/>
+                    </td>
+                    <td>
+                        <xsl:value-of select="l:password"/>
+                    </td>
+                    <td>
+                        <xsl:value-of select="l:url"/>
+                    </td>
+                </tr>
             </table>
         </div>
 
