@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * This takes care of Handling everything related to the Services/Servers
+ * This takes care of Handling everything related to the Services/Servers.
  */
 public class ServiceHandler {
 
@@ -27,9 +27,10 @@ public class ServiceHandler {
 
     /**
      * This function gives you a [something] based on the provided resource and UUID
+     *
      * @param resource The kind of resource you want to locate
-     * @param id The UUID of the resource you want to locate
-     * @return Returns the [something] you were trying to look for or null of anything went wrong
+     * @param id       The UUID of the resource you want to locate
+     * @return Returns the [something] you were trying to look for or null if anything went wrong (Internal errors or not found)
      */
     public String get(String resource, String id) {
         String toRet = null;
@@ -40,8 +41,8 @@ public class ServiceHandler {
             if (hss != null) {
                 try {
                     toRet = this.serviceGet(hss, resource, id);
-                } catch (InternalServerErrorException e) {
-                    toRet = null;
+                } catch (InternalServerErrorException ignored) {
+                    //toRet remains null
                 }
                 if (toRet != null) break;
             }
@@ -52,31 +53,32 @@ public class ServiceHandler {
     /**
      * This function takes care of calling the corresponding getter based on the resource type and service/server we are in
      *
-     * @param hss The current Server/Service we are at or soliciting the resource from
+     * @param hss      The current Server/Service we are at or soliciting the resource from
      * @param resource The kind of resource we want to locate
-     * @param id The UUID of the resource we want to locate
+     * @param id       The UUID of the resource we want to locate
      * @return Returns the [something] you were trying to look for or null of anything went wrong
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
     private String serviceGet(HybridServerService hss, String resource, String id) throws InternalServerErrorException {
         String toRet;
-        try{
-        switch (resource) {
-            case "html":
-                toRet = hss.getHTML(id);
-                break;
-            case "xml":
-                toRet = hss.getXML(id);
-                break;
-            case "xsd":
-                toRet = hss.getXSD(id);
-                break;
-            case "xslt":
-                toRet = hss.getXSLT(id);
-                break;
-            default:
-                throw new InternalServerErrorException();
-        }}catch(PageNotFoundException e){
+        try {
+            switch (resource) {
+                case "html":
+                    toRet = hss.getHTML(id);
+                    break;
+                case "xml":
+                    toRet = hss.getXML(id);
+                    break;
+                case "xsd":
+                    toRet = hss.getXSD(id);
+                    break;
+                case "xslt":
+                    toRet = hss.getXSLT(id);
+                    break;
+                default:
+                    throw new InternalServerErrorException();
+            }
+        } catch (PageNotFoundException e) {
             toRet = null;
         }
         return toRet;
@@ -97,8 +99,8 @@ public class ServiceHandler {
             if (hss != null) {
                 try {
                     toRet = hss.getXSDIdByXSLT(id);
-                } catch (InternalServerErrorException | PageNotFoundException e) {
-                    toRet = null;
+                } catch (InternalServerErrorException | PageNotFoundException ignored) {
+                    //toRet remains null
                 }
                 if (toRet != null) break;
             }
@@ -109,6 +111,7 @@ public class ServiceHandler {
     /**
      * This function creates a list with all the available [elements] from a specified type for all the available servers
      * If a server is down, the list will be null
+     *
      * @param resource Element type
      * @return A map with a list of elements from a specified resource per server/service available
      */
@@ -132,13 +135,13 @@ public class ServiceHandler {
      * This function creates a list with all the available [elements] from a selected type and from a selected server/service
      *
      * @param resource The type of [element] we want to create the list for
-     * @param hss The server/service we want to create the list for
-     * @param address address to access the server/service
+     * @param hss      The server/service we want to create the list for
+     * @param address  address to access the server/service
      * @return A list with the [elements] from service/server hyperlinked
      */
     private List<String> listWithLink(String resource, HybridServerService hss, String address) throws InternalServerErrorException {
         List<String> toRet = new ArrayList<>();
-        List<String> uuids = this.serviceList(resource,hss);
+        List<String> uuids = this.serviceList(resource, hss);
         for (String uuid : uuids) {
             toRet.add(crearHiperLink(address, resource, uuid));
         }
@@ -147,8 +150,9 @@ public class ServiceHandler {
 
     /**
      * This functions gives a list with all the elements from a said resource type from the current server/service
+     *
      * @param resource The resource type we want to list the services to
-     * @param hss The service/server we want to list the elements from
+     * @param hss      The service/server we want to list the elements from
      * @return Returns a list with all the available elements from a said type and from the provided server, or null if anything went wrong
      * @throws InternalServerErrorException Before it goes ka-put we go ka-boom
      */
@@ -174,7 +178,7 @@ public class ServiceHandler {
     }
 
     /**
-     * This function takes care of creating the URL/Hyperlink for an specified file
+     * This function takes care of creating the URL/Hyperlink for a specified file
      *
      * @param address  Location of the file
      * @param resource Name of the file/resource
@@ -184,7 +188,6 @@ public class ServiceHandler {
     private String crearHiperLink(String address, String resource, String id) {
         return "<a href=\"" + address + resource + "?uuid=" + id + "\">" + id + "</a>";
     }
-
 
     /**
      * This function gives you a service based on the server's config

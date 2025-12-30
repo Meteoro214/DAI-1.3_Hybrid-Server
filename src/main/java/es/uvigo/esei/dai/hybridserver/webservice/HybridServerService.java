@@ -8,7 +8,8 @@ import jakarta.jws.soap.SOAPBinding;
 
 /**
  * This interface defines the functions that are implemented in HybridServiceImpl, defining
- * the main logic for the services
+ * the main logic for the services.
+ * This is the Service Endpoint Interface (SEI)
  */
 @WebService
 @SOAPBinding(style = SOAPBinding.Style.RPC)
