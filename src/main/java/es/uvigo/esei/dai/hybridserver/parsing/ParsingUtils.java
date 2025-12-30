@@ -161,10 +161,11 @@ public class ParsingUtils {
      * @throws IOException Before it goes ka-put we go ka-boom
      */
     private static StringReader copyReader(Reader reader) throws IOException {
-        StringWriter writer = new StringWriter();
-        reader.transferTo(writer);
-        reader.reset();
-        return new StringReader(writer.toString());
+        try(StringWriter writer = new StringWriter()){
+            reader.transferTo(writer);
+            reader.reset();
+            return new StringReader(writer.toString());
+        }
     }
 
     /**
