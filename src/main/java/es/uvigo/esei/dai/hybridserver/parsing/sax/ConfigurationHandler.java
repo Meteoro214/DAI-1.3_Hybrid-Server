@@ -10,7 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TODO DOC este hay que documentar mucho xd
+ * This class takes care of everything related to the Configurations
+ * This also adds extra functionalities to the {@link DefaultHandler} from SAX
  */
 public class ConfigurationHandler extends DefaultHandler {
 
@@ -28,10 +29,19 @@ public class ConfigurationHandler extends DefaultHandler {
 
     //Gestionar nulls
     //webservice puede ser null
+
+    /**
+     * This function is a getter that gives you the current {@link Configuration} instance
+     * @return Returns the current {@link Configuration} instance
+     */
     public Configuration getConfiguration() {
         return conf;
     }
 
+    /**
+     * This function loads all the parameters to null or  null-like values to emulate an empty config doc
+     * @throws SAXException Before it goes ka-put we go ka-boom
+     */
     @Override
     public void startDocument() throws SAXException {
         this.conf = null;
@@ -47,12 +57,31 @@ public class ConfigurationHandler extends DefaultHandler {
         this.currentContent = "";
     }
 
+    /**
+     * This function takes care of ending the "fake document" that we start in the startDocument function
+     * @throws SAXException Before it goes ka-put we go ka-boom
+     */
     @Override
     public void endDocument() throws SAXException {
         this.conf = new Configuration(httpPort, numClients, webServiceURL,
                 dbUser, dbPassword, dbURL, servers);
     }
 
+    /**
+     * This function takes care of loading some of the elements into the {@link Configuration} instance
+     * @param uri The Namespace URI, or the empty string if the
+     *        element has no Namespace URI or if Namespace
+     *        processing is not being performed.
+     * @param localName The local name (without prefix), or the
+     *        empty string if Namespace processing is not being
+     *        performed.
+     * @param qName The qualified name (with prefix), or the
+     *        empty string if qualified names are not available.
+     * @param attributes The attributes attached to the element.  If
+     *        there are no attributes, it shall be an empty
+     *        Attributes object.
+     * @throws SAXException Before it goes ka-put we go ka-boom
+     */
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) throws SAXException {
         switch (localName) {
@@ -83,6 +112,18 @@ public class ConfigurationHandler extends DefaultHandler {
         }
     }
 
+    /**
+     * This function adds info to the end of the Element (Configuration Instance) we are working on
+     * @param uri The Namespace URI, or the empty string if the
+     *        element has no Namespace URI or if Namespace
+     *        processing is not being performed.
+     * @param localName The local name (without prefix), or the
+     *        empty string if Namespace processing is not being
+     *        performed.
+     * @param qName The qualified name (with prefix), or the
+     *        empty string if qualified names are not available.
+     * @throws SAXException Before it goes ka-put we go ka-boom
+     */
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
         try {
@@ -123,6 +164,14 @@ public class ConfigurationHandler extends DefaultHandler {
         }
     }
 
+    /**
+     * This function adds the current content to the URL section
+     * @param ch The characters.
+     * @param start The start position in the character array.
+     * @param length The number of characters to use from the
+     *               character array.
+     * @throws SAXException Before it goes ka-put we go ka-boom
+     */
     @Override
     public void characters(char[] ch, int start, int length) throws SAXException {
         switch (currentTag) {
