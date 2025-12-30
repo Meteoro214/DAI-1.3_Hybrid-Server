@@ -90,14 +90,12 @@ public class ServiceThread implements Runnable {
                 crearResponseError(HTTPResponseStatus.S400);
                 break;
             default:  //should never happen
-                throw new InternalServerErrorException();
+                crearResponseError(HTTPResponseStatus.S400);
         }
     }
 
     /**
      * This defines the logic for how a GET response gets treated
-     * If the resource is an XML or any other kind of file it wil send a ba request answer
-     * as we are not allowed to tamper with XML/other files
      */
     private void GET() throws InternalServerErrorException {
         switch (request.getResourceName()) {
@@ -168,8 +166,6 @@ public class ServiceThread implements Runnable {
     /**
      * Created.
      * Creates the corresponding response for the POST Method
-     * The corresponding result if the resource is a html
-     * 400 (bad response) error code if it's an XML or any other kind of file
      *
      * @throws InternalServerErrorException In case something goes wrong
      */
@@ -225,7 +221,7 @@ public class ServiceThread implements Runnable {
      * Creates the corresponding responses to the DELETE Method
      * Will generate the following responses if the following situations occur:
      * Error 404 if the element we try to delete does not exist
-     * Error 400 if the element we are trying to delete is void or is an XML/other kind of file
+     * Error 400 if the element we are trying to delete is void or is an unsupported kind of file
      */
     private void DELETE() throws InternalServerErrorException {
         switch (request.getResourceName()) {
@@ -284,7 +280,7 @@ public class ServiceThread implements Runnable {
         } else { //El XSLT existe
             //Recuperar el XSD asociado
             String xsdUuid = xsltController.GETXSD(xsltUuid);
-            if (xsdUuid == null) { //El UUID del XSD no esta almacenado
+            if (xsdUuid == null) { //El UUID del XSD no está almacenado
                 //Este caso es actualmente imposible
                 throw new InternalServerErrorException();
             } else { //El UUID existe
@@ -309,8 +305,6 @@ public class ServiceThread implements Runnable {
      *
      */
     private void transformarXML(String xml, String xslt, String xsd) throws InternalServerErrorException {
-        try {
-            //TODO reorganizar esto
             String transformed = ParsingUtils.transform(xml, xslt, xsd);
             if (transformed != null) {
                 crearResponseGET(transformed, htmlController);
@@ -318,9 +312,6 @@ public class ServiceThread implements Runnable {
                 //No valida
                 crearResponseError(HTTPResponseStatus.S400);
             }
-        } catch (InternalServerErrorException e) { //Otros errores
-            throw e;
-        }
     }
 
     /**
