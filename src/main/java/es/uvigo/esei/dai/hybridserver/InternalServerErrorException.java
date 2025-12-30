@@ -6,6 +6,11 @@ package es.uvigo.esei.dai.hybridserver;
  */
 public class InternalServerErrorException extends Exception {
 
+    //Posiblemente usado por SOAP internamente?
+    public InternalServerErrorException(String message) {
+        super(message);
+    }
+
     public InternalServerErrorException() {
         super();
     }
