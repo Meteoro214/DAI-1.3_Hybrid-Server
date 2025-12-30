@@ -6,6 +6,11 @@ package es.uvigo.esei.dai.hybridserver.dao;
  */
 public class PageNotFoundException extends Exception {
 
+    //Usado por SOAP internamente NO BORRAR O FALLAN TESTS
+    public PageNotFoundException(String message) {
+        super(message);
+    }
+
     public PageNotFoundException() {
         super();
     }
