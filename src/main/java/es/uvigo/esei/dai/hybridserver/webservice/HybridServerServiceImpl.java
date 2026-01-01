@@ -45,6 +45,9 @@ public class HybridServerServiceImpl implements HybridServerService {
      * @throws InternalServerErrorException If there is no dao for the resource given
      */
     private DAO getDAO(String resource) throws InternalServerErrorException{
+        //Sin esta linea al ejecutar manualmente los servidores habra fallos al usar webservices por no poder encontrar una clase concreta
+        Thread.currentThread().setContextClassLoader(jakarta.xml.bind.JAXBContext.class.getClassLoader());
+
         DAO dao;
         switch (resource) {
             case "html":
