@@ -205,9 +205,8 @@ public class HTTPRequest {
 
         for (String param : params) {
             String[] paramSplit = param.split("=");
-            //El parámetro campo=valor esta mal formateado
-            if (paramSplit.length != 2) throw new HTTPParseException();
-            resourceParameters.put(paramSplit[0], paramSplit[1]);
+            // Los archivos pueden contener =
+            resourceParameters.put(paramSplit[0], param.substring(paramSplit[0].length() + 1));
         }
     }
 
