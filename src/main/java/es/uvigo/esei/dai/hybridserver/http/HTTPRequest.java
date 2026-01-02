@@ -112,8 +112,12 @@ public class HTTPRequest {
 
                 if (content.length() != contentLength) throw new HTTPParseException();
 
-                if (headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
-                        && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).startsWith(MIME.FORM.getMime())) {
+                //Hay navegadores que lo mandan con minusculas
+                if ((headerParameters.containsKey(HTTPHeaders.CONTENT_TYPE.getHeader())
+                        && headerParameters.get(HTTPHeaders.CONTENT_TYPE.getHeader()).startsWith(MIME.FORM.getMime()))
+                        || (headerParameters.containsKey("content-type")
+                        && headerParameters.get("content-type").startsWith(MIME.FORM.getMime()))
+                ) {
                     //Parsear caracteres no alfanuméricos
                     //Si aparece un %, es un carácter escapado
                     //los espacios se convierten a +
